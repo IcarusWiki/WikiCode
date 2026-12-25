@@ -70,7 +70,7 @@ SCALE = {
     "Workshop":  0.4,
     "Blueprint": 0.5,
     "Creature":  0.65,
-    "Prospect":  0.25,
+    "Prospect":  1 / 3,
 }
 
 NODE_SIZE = {
@@ -79,7 +79,7 @@ NODE_SIZE = {
     "Workshop":  100,
     "Blueprint": 100,
     "Creature":  80,
-    "Prospect":  150,
+    "Prospect":  200,
 }
 
 GENERIC_PROSPECT_WORLD_IMAGE = "T_Prospect_Forest_ExtractorExpedition01_Large"
@@ -437,7 +437,10 @@ def extract_duration_parts(duration):
             return int(minimum or 0)
         return int(part_info or 0)
 
-    return pick("Days"), pick("Hours"), pick("Mins")
+    # The game shows 24 hours as one day
+    hours, mins = divmod(pick("Mins"), 60)
+    days, hours = divmod(pick("Hours") + hours, 24)
+    return pick("Days") + days, hours, mins
 
 
 def format_duration_label(duration):
@@ -700,6 +703,14 @@ def main():
     account_flags_data = load_json("Flags", "D_AccountFlags.json")
     item_templates_data = load_json("Items", "D_ItemTemplate.json")
     talent_modifiers_data = load_json("Talents", "D_PlayerTalentModifiers.json")
+    dlc_packages_data = load_json("DLC", "D_DLCPackageData.json")
+    dlc_packages = {
+        row["Name"]: {
+            "label": parse_nsloctext(row.get("DLCName", "")).strip() or row["Name"].replace("_", " "),
+            "icon": clean_icon_path(row.get("Icon", "None")),
+        }
+        for row in dlc_packages_data.get("Rows", [])
+    }
 
     # ── Build archetype lookup from D_TalentArchetypes ─────────────────────
     # archetype_info: name → { model, display_name, icon, row_index }
@@ -1036,6 +1047,10 @@ def main():
             "extra_table": extra_data.get("DataTableName", ""),
             "feature_level": (row.get("Metadata", {}) or {}).get("RequiredFeatureLevel", {}).get("RowName", ""),
             "default_unlocked": bool(row.get("bDefaultUnlocked", False)),
+            "dlc": next((
+                dlc_packages[flag["RowName"]] for flag in row.get("RequiredFlags", [])
+                if flag.get("DataTableName") == "D_DLCPackageData" and flag.get("RowName") in dlc_packages
+            ), None),
         })
 
     print(f"Parsed {len(all_nodes)} nodes, {len(all_connections)} connections")
@@ -1980,6 +1995,11 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
             lines.append(f"        feature = {lua_string(feature_label)},")
             lines.append(f"        effect = {lua_string(prospect.get('effect', ''))},")
             lines.append(f"        prospect_key = {lua_string(extra_key)},")
+            if node.get("dlc"):
+                lines.append("        dlc = {")
+                lines.append(f"            label = {lua_string(node['dlc']['label'])},")
+                lines.append(f"            icon = {lua_string(node['dlc']['icon'])},")
+                lines.append("        },")
             lines.append("        types = {")
             for mission_type in type_entries:
                 lines.append("            {")

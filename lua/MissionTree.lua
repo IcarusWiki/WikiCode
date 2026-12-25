@@ -7,22 +7,14 @@ local FEATURE_ICONS = {
     ["Dangerous Horizons"] = "T_FeatureLevel_DH",
 }
 
+local LINE_COLOR = "#b4c78d"
+
 local function file_redirect_url(file_name)
     if not file_name or file_name == "" then
         return ""
     end
 
     return "/wiki/Special:Redirect/file/" .. file_name .. ".png"
-end
-
-local function set_preview_background(node, image_name)
-    if not image_name or image_name == "" then
-        return
-    end
-
-    node
-        :addClass("has-image")
-        :css("--iww-tree-mission-image-url", "url('" .. file_redirect_url(image_name) .. "')")
 end
 
 local function make_file_icon(file_name, size, alt_text)
@@ -42,39 +34,42 @@ local function css_key(value)
     return tostring(value or ""):lower():gsub("[^%w]+", "-"):gsub("^%-+", ""):gsub("%-+$", "")
 end
 
-local function add_world_skulls(parent, active_count, total_count, theme)
-    if not active_count or active_count <= 0 then
-        return
+local SKULLS = 4
+
+--- Four skulls, the first `active` ones colored. The skull shape is drawn by the gadget CSS.
+-- `level` picks the color: a map theme ("styx") or a mission difficulty ("hard").
+local function add_skulls(parent, active, level, label)
+    active = tonumber(active) or 1
+    local wrap = parent:tag("span")
+        :addClass("iww-mission-tree-skulls")
+        :attr("role", "img")
+        :attr("aria-label", label)
+    if css_key(level) ~= "" then
+        wrap:addClass("is-" .. css_key(level))
     end
 
-    local wrap = parent:tag("span"):addClass("iww-mission-tree-world-danger")
-    if theme and theme ~= "" then
-        wrap:addClass("is-" .. css_key(theme))
-    end
-
-    for i = 1, total_count or 4 do
-        local skull = wrap:tag("span"):addClass("iww-mission-tree-world-skull")
-        if i <= active_count then
+    for i = 1, SKULLS do
+        local skull = wrap:tag("span"):addClass("iww-mission-tree-skull")
+        if i <= active then
             skull:addClass("is-active")
         end
-        skull:wikitext(make_file_icon("ICON_MISSION_Dangerous", "18x18px", "Difficulty"))
     end
 end
 
-local function add_mission_skulls(parent, difficulty_rank, difficulty)
-    local wrap = parent:tag("span"):addClass("iww-mission-tree-node-danger")
-    local diff_key = css_key(difficulty)
-    if diff_key ~= "" then
-        wrap:addClass("is-" .. diff_key)
-    end
+--- An icon that shows its name on hover and keyboard focus.
+local function add_tooltip_icon(parent, class, icon, size, label)
+    parent:tag("span")
+        :addClass(class)
+        :addClass("iww-tree-hover-tip")
+        :attr("data-iww-tree-tooltip", label)
+        :wikitext(make_file_icon(icon, size, label))
+end
 
-    difficulty_rank = tonumber(difficulty_rank) or 1
-    for i = 1, 5 do
-        local skull = wrap:tag("span"):addClass("iww-mission-tree-node-danger-skull"):wikitext("&#9760;")
-        if i <= difficulty_rank then
-            skull:addClass("is-active")
-        end
+local function label_of(entry)
+    if entry.label and entry.label ~= "" then
+        return entry.label
     end
+    return entry.name or ""
 end
 
 local function make_mission_node(node_id, data)
@@ -84,89 +79,108 @@ local function make_mission_node(node_id, data)
             :css({ ["position"] = "absolute", ["width"] = "0", ["height"] = "0" })
     end
 
+    local display_name = data.name ~= "" and data.name or node_id
+    local page_name = data.page_name ~= "" and data.page_name or display_name
+
     local node = mw.html.create("div")
         :addClass("iww-tree-node")
         :addClass("iww-mission-tree-node")
         :attr("data-iww-tree-node-id", node_id)
-
-    local display_name = data.name ~= "" and data.name or node_id
-    local page_name = data.page_name ~= "" and data.page_name or display_name
-    local tooltip_text = data.mission ~= "" and data.mission
-        or data.background ~= "" and data.background
-        or display_name
+        :attr("data-iww-mission-tree-name", mw.ustring.lower(display_name))
 
     local card = node:tag("div"):addClass("iww-mission-tree-node-card")
 
-    local tab = card:tag("div"):addClass("iww-mission-tree-node-tab")
-    if data.tech and data.tech ~= "" then
-        tab:tag("span"):addClass("iww-mission-tree-node-tech"):wikitext(data.tech)
-    else
-        tab:tag("span"):addClass("iww-mission-tree-node-tech"):addClass("is-empty")
-    end
-    tab:tag("span")
-        :addClass("iww-mission-tree-node-title")
-        :wikitext(display_name)
-    add_mission_skulls(tab, data.difficulty_rank, data.difficulty)
+    card:tag("div"):addClass("iww-mission-tree-node-title"):wikitext(display_name)
 
     local body = card:tag("div"):addClass("iww-mission-tree-node-body")
-    local image = body:tag("span"):addClass("iww-mission-tree-node-image")
-    if data.image and data.image ~= "" then
-        set_preview_background(image, data.image)
-    else
-        image:addClass("is-empty")
+    body:tag("div")
+        :addClass("iww-mission-tree-node-image")
+        :wikitext(make_file_icon(data.image, "240px", ""))
+
+    local top = body:tag("div"):addClass("iww-mission-tree-node-top")
+    if data.tech and data.tech ~= "" then
+        top:tag("span")
+            :addClass("iww-mission-tree-node-tier")
+            :wikitext(data.tech:sub(1, 1))
+            :tag("span"):addClass("iww-mission-tree-node-tier-number"):wikitext(data.tech:sub(2))
+    end
+    add_skulls(top, data.difficulty_rank, data.difficulty, "Difficulty: " .. (data.difficulty or ""))
+    if data.dlc then
+        add_tooltip_icon(top, "iww-mission-tree-node-dlc", data.dlc.icon, "36x36px", "Requires DLC: " .. data.dlc.label)
     end
 
-    local mission_types = data.types or {}
-    if #mission_types > 0 then
-        local rail = body:tag("div"):addClass("iww-mission-tree-node-rail")
-        for _, mission_type in ipairs(mission_types) do
-            if mission_type.icon and mission_type.icon ~= "" then
-                local label = mission_type.label ~= "" and mission_type.label or mission_type.name or ""
-                rail:tag("span")
-                    :addClass("iww-mission-tree-node-type")
-                    :addClass("iww-tree-hover-tip")
-                    :attr("data-iww-tree-tooltip", label)
-                    :attr("tabindex", "0")
-                    :wikitext(make_file_icon(mission_type.icon, "15x15px", label))
-            end
+    local left = body:tag("div"):addClass("iww-mission-tree-node-left")
+    if data.unlocks and #data.unlocks > 0 then
+        local unlocks = left:tag("div"):addClass("iww-mission-tree-node-unlocks")
+        for _, unlock in ipairs(data.unlocks) do
+            local prefix = unlock.kind == "talent" and "" or (unlock.kind == "workshop" and "Workshop: " or "Blueprint: ")
+            add_tooltip_icon(unlocks, "iww-mission-tree-node-unlock", unlock.icon, "36x36px", prefix .. unlock.label)
         end
     end
-
-    if data.effect and data.effect ~= "" then
-        body:tag("div"):addClass("iww-mission-tree-node-effect"):wikitext(data.effect)
-    end
-
-    local footer = card:tag("div"):addClass("iww-mission-tree-node-footer")
-    local rewards = data.rewards or {}
-    local reward_wrap = footer:tag("div"):addClass("iww-mission-tree-node-rewards")
-    for _, reward in ipairs(rewards) do
-        local label = reward.label ~= "" and reward.label or reward.name or ""
-        local chip = reward_wrap:tag("span")
+    for _, reward in ipairs(data.rewards or {}) do
+        local row = left:tag("div")
             :addClass("iww-mission-tree-node-reward")
             :addClass("iww-mission-tree-node-reward--" .. css_key(reward.name))
-            :attr("title", label)
-
-        if reward.icon and reward.icon ~= "" then
-            chip:tag("span")
-                :addClass("iww-mission-tree-node-reward-icon")
-                :wikitext(make_file_icon(reward.icon, "13x13px", label))
-        end
-
-        chip:tag("span")
-            :addClass("iww-mission-tree-node-reward-amount")
-            :wikitext(tostring(reward.amount or ""))
+        add_tooltip_icon(row, "iww-mission-tree-node-reward-icon", reward.icon, "26x26px", label_of(reward))
+        row:tag("span"):wikitext(tostring(reward.amount or ""))
     end
 
-    local duration = footer:tag("div"):addClass("iww-mission-tree-node-duration")
-    duration:tag("span"):addClass("iww-mission-tree-node-duration-value"):wikitext(data.duration or "00 00 00")
-    duration:tag("span"):addClass("iww-mission-tree-node-duration-label"):wikitext("DAYS HOURS MINS")
+    local duration = body:tag("div"):addClass("iww-mission-tree-node-duration")
+    if data.short_duration then
+        duration:addClass("is-short")
+        duration:tag("span")
+            :addClass("iww-mission-tree-node-duration-warning")
+            :wikitext(make_file_icon("Icon_WarningTime", "26x26px", "Short mission"))
+    end
+    for _, part in ipairs({ { "duration_days", "Days" }, { "duration_hours", "Hours" }, { "duration_mins", "Mins" } }) do
+        local column = duration:tag("span"):addClass("iww-mission-tree-node-duration-part")
+        column:tag("span")
+            :addClass("iww-mission-tree-node-duration-value")
+            :wikitext(string.format("%02d", tonumber(data[part[1]]) or 0))
+        column:tag("span"):addClass("iww-mission-tree-node-duration-label"):wikitext(part[2])
+    end
+
+    if data.types and #data.types > 0 then
+        local types = body:tag("div"):addClass("iww-mission-tree-node-types")
+        for _, mission_type in ipairs(data.types) do
+            add_tooltip_icon(types, "iww-mission-tree-node-type", mission_type.icon, "36x36px", label_of(mission_type))
+        end
+    end
+
+    local strip = card:tag("div"):addClass("iww-mission-tree-node-strip")
+    if data.effect and data.effect ~= "" then
+        strip:wikitext(mw.text.trim(data.effect))
+    end
 
     node:tag("span"):addClass("iww-tree-page-link")
-        :wikitext(string.format("[[%s|&#8203;]]", page_name))
-    node:tag("span"):addClass("iww-tree-glow")
-    node:tag("span"):addClass("iww-tree-tooltip"):wikitext(tooltip_text)
+        :wikitext(string.format("[[%s|%s]]", page_name, display_name))
 
     return node
+end
+
+--- Zoom, search and Back. common.js makes them work and puts a text field in the search box.
+local function add_toolbar(parent)
+    local toolbar = parent:tag("div"):addClass("iww-mission-tree-toolbar")
+
+    local function add_button(target, class, text, label)
+        target:tag("div")
+            :addClass("iww-mission-tree-button")
+            :addClass(class)
+            :attr("role", "button")
+            :attr("tabindex", "0")
+            :attr("aria-label", label)
+            :wikitext(text)
+    end
+
+    add_button(toolbar, "iww-mission-tree-zoom-out", "&minus;", "Zoom out")
+    add_button(toolbar, "iww-mission-tree-zoom-in", "+", "Zoom in")
+
+    local box = toolbar:tag("div"):addClass("iww-mission-tree-search-box")
+    box:tag("span"):addClass("iww-mission-tree-search")
+    box:tag("span"):addClass("iww-mission-tree-search-status"):attr("aria-live", "polite")
+    add_button(box, "iww-mission-tree-search-clear", "&times;", "Clear search")
+
+    add_button(toolbar, "iww-mission-tree-back-button", "Back", "Back to the maps")
 end
 
 function p.render(frame)
@@ -224,15 +238,10 @@ function p.render(frame)
             local top = copy:tag("span"):addClass("iww-mission-tree-selector-top")
             local count = top:tag("span"):addClass("iww-mission-tree-selector-count")
             local count_icon = count:tag("span"):addClass("iww-mission-tree-selector-count-icon")
-            count_icon:wikitext(make_file_icon("Icon_Missions", "13x13px", "Missions"))
+            count_icon:wikitext(make_file_icon("Icon_Missions", "26x26px", "Missions"))
             count:tag("span"):addClass("iww-mission-tree-selector-count-text")
-                :wikitext(region.mission_count_label or (tostring(region.mission_count) .. "/" .. tostring(region.mission_count)))
-            add_world_skulls(
-                top,
-                tonumber(region.selector_difficulty) or 0,
-                4,
-                region.theme or ""
-            )
+                :wikitext(tostring(region.mission_count))
+            add_skulls(top, region.selector_difficulty, region.theme, "Map difficulty")
 
             if region.selector_description and region.selector_description ~= "" then
                 copy:tag("span"):addClass("iww-mission-tree-selector-desc")
@@ -257,11 +266,7 @@ function p.render(frame)
 
     local detail = wrapper:tag("div"):addClass("iww-mission-tree-detail-surface")
     detail:tag("div"):addClass("iww-mission-tree-detail-corners")
-    detail:tag("div")
-        :addClass("iww-mission-tree-back-button")
-        :attr("role", "button")
-        :attr("tabindex", "0")
-        :wikitext("BACK")
+    add_toolbar(detail)
 
     local content_area = detail:tag("div"):addClass("iww-tree-content-area")
 
@@ -284,13 +289,15 @@ function p.render(frame)
                 :addClass("iww-tree-view")
                 :addClass("iww-mission-tree-view")
                 :attr("data-iww-tree-tab", core.make_tab_id(tree_name, i))
-                :attr("data-iww-mission-tree-bg-image", region.background_image or "")
-                :attr("data-iww-mission-tree-bg-url", file_redirect_url(region.background_image or ""))
+                :attr("data-iww-mission-tree-bg-image", region.tree_background or "")
+                :attr("data-iww-mission-tree-bg-url", file_redirect_url(region.tree_background or ""))
                 :attr("data-iww-mission-tree-theme", region.theme or "")
 
             if i == 1 then
                 view:addClass("active")
             end
+
+            view:tag("div"):addClass("iww-tree-section-title"):wikitext(region.label)
 
             local canvas = core.create_canvas(region.canvas_w, region.canvas_h)
             local tree_nodes = {}
@@ -317,6 +324,16 @@ function p.render(frame)
                 end
             end
 
+            -- Left to right, so keyboard users move through the tree in reading order
+            table.sort(tree_nodes, function(a, b)
+                if a.x ~= b.x then
+                    return a.x < b.x
+                elseif a.y ~= b.y then
+                    return a.y < b.y
+                end
+                return a.id < b.id
+            end)
+
             local tree_conns = conns_by_tree[tree_name] or {}
             if #tree_conns > 0 then
                 core.add_connection_fallback(
@@ -326,7 +343,8 @@ function p.render(frame)
                     tree_nodes,
                     tree_conns,
                     region.line_method,
-                    region.node_size
+                    region.node_size,
+                    LINE_COLOR
                 )
             end
 

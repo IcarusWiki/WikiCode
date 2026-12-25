@@ -309,116 +309,58 @@
 }
 
 .iww-mission-tree-ui-wrapper {
-    --iww-tree-theme-text: var(--iww-tree-heading-text);
-    --iww-tree-theme-line-color: var(--iww-tree-theme-accent);
-    --iww-tree-mission-shell-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 94%, var(--iww-tree-surface-bg-alt) 6%);
-    --iww-tree-mission-shell-border: color-mix(in srgb, var(--iww-tree-theme-accent) 30%, transparent);
-    --iww-tree-mission-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 92%, var(--iww-tree-surface-bg-alt) 8%);
-    --iww-tree-mission-bg-overlay: radial-gradient(
-        circle at 50% 18%,
-        color-mix(in srgb, var(--iww-tree-theme-text) 12%, transparent),
-        transparent 22%
-    ), linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 16%, transparent) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 52%, transparent) 48%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 82%, transparent) 100%
-    );
-    --iww-tree-mission-card-border: color-mix(in srgb, var(--iww-tree-theme-accent) 28%, transparent);
-    --iww-tree-mission-card-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 82%, transparent);
-    --iww-tree-mission-card-border-hover: color-mix(in srgb, var(--iww-tree-theme-text) 46%, transparent);
-    --iww-tree-mission-card-border-active: color-mix(in srgb, var(--iww-tree-theme-text) 52%, transparent);
-    --iww-tree-mission-card-bg-hover: color-mix(in srgb, var(--iww-tree-theme-accent) 74%, var(--iww-tree-surface-bg) 26%);
-    --iww-tree-mission-card-bg-active: color-mix(in srgb, var(--iww-tree-theme-accent) 82%, var(--iww-tree-surface-bg) 18%);
-    --iww-tree-mission-card-shadow-hover: inset 0 0 0 1px color-mix(in srgb, var(--iww-tree-theme-text) 10%, transparent), 0 24px 44px -32px color-mix(in srgb, var(--iww-tree-theme-accent) 62%, transparent);
-    --iww-tree-mission-card-shadow-active: inset 0 0 0 1px color-mix(in srgb, var(--iww-tree-theme-text) 12%, transparent), 0 24px 44px -32px color-mix(in srgb, var(--iww-tree-theme-accent) 78%, transparent);
-    --iww-tree-mission-preview-border: color-mix(in srgb, var(--iww-tree-theme-accent) 48%, transparent);
-    --iww-tree-mission-preview-border-hover: color-mix(in srgb, var(--iww-tree-theme-text) 84%, transparent);
-    --iww-tree-mission-preview-border-active: color-mix(in srgb, var(--iww-tree-theme-text) 92%, transparent);
-    --iww-tree-mission-preview-shadow-hover: inset 0 0 0 999px color-mix(in srgb, var(--iww-tree-theme-accent) 8%, transparent), 0 0 20px color-mix(in srgb, var(--iww-tree-theme-accent) 10%, transparent);
-    --iww-tree-mission-preview-shadow-active: inset 0 0 0 999px color-mix(in srgb, var(--iww-tree-theme-accent) 9%, transparent), 0 0 28px color-mix(in srgb, var(--iww-tree-theme-accent) 14%, transparent);
-    --iww-tree-mission-preview-empty-bg: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 88%, var(--iww-tree-surface-bg-alt)) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 96%, var(--iww-tree-surface-bg-alt) 4%) 100%
-    ), linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--iww-tree-theme-accent) 12%, transparent),
-        transparent 62%
-    );
-    --iww-tree-mission-copy-bg: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 2%, transparent) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 8%, transparent) 18%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 24%, transparent) 52%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 76%, transparent) 100%
-    );
-    --iww-tree-mission-count-border: color-mix(in srgb, var(--iww-tree-theme-accent-dim) 80%, transparent);
-    --iww-tree-mission-count-bg: color-mix(in srgb, var(--iww-tree-theme-accent) 78%, var(--iww-tree-surface-text-strong) 22%);
-    --iww-tree-mission-count-text: var(--iww-tree-theme-accent-contrast);
-    --iww-tree-mission-count-diamond: color-mix(in srgb, var(--iww-tree-surface-bg) 74%, var(--iww-tree-theme-accent-dim) 26%);
-    --iww-tree-mission-desc-text: color-mix(in srgb, var(--iww-tree-theme-text) 86%, var(--iww-tree-surface-text) 14%);
-    --iww-tree-mission-desc-shadow: 0 1px 6px color-mix(in srgb, var(--iww-tree-surface-border) 52%, transparent);
-    --iww-tree-mission-feature-border: color-mix(in srgb, var(--iww-tree-theme-text) 24%, transparent);
-    --iww-tree-mission-feature-bg: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 84%, transparent) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 92%, var(--iww-tree-surface-bg-alt) 8%) 100%
-    );
-    --iww-tree-mission-feature-shadow: inset 0 0 0 1px color-mix(in srgb, var(--iww-tree-surface-text-strong) 3%, transparent);
-    --iww-tree-mission-feature-text: color-mix(in srgb, var(--iww-tree-theme-text) 88%, var(--iww-tree-surface-text) 12%);
-    --iww-tree-mission-detail-overlay: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 22%, transparent) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 48%, transparent) 100%
-    );
-    --iww-tree-mission-detail-corner: color-mix(in srgb, var(--iww-tree-theme-text) 82%, transparent);
-    --iww-tree-mission-button-border: color-mix(in srgb, var(--iww-tree-theme-text) 32%, transparent);
-    --iww-tree-mission-button-border-hover: color-mix(in srgb, var(--iww-tree-theme-text) 50%, transparent);
-    --iww-tree-mission-button-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 72%, transparent);
-    --iww-tree-mission-button-bg-hover: color-mix(in srgb, var(--iww-tree-surface-bg) 78%, var(--iww-tree-theme-accent) 22%);
-    --iww-tree-mission-button-text: color-mix(in srgb, var(--iww-tree-theme-text) 90%, transparent);
-    --iww-tree-mission-node-title: var(--iww-tree-surface-text-strong, #ffffff);
-    --iww-tree-mission-node-border: color-mix(in srgb, var(--iww-tree-theme-text) 8%, transparent);
-    --iww-tree-mission-node-image-overlay: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 0%, transparent) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 12%, transparent) 70%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 22%, transparent) 100%
-    );
-    --iww-tree-mission-node-effect-bg: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 0%, transparent) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 82%, transparent) 40%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 92%, transparent) 100%
-    );
-    --iww-tree-mission-node-image-empty: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 84%, var(--iww-tree-surface-bg-alt)) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 96%, var(--iww-tree-surface-bg-alt) 4%) 100%
-    ), linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--iww-tree-theme-accent) 12%, transparent),
-        transparent 70%
-    );
-    --iww-tree-mission-tech-accent: #3ea0c8;
-    --iww-tree-mission-tech-border: color-mix(in srgb, var(--iww-tree-mission-tech-accent) 70%, transparent);
-    --iww-tree-mission-tech-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 30%, var(--iww-tree-mission-tech-accent) 70%);
-    --iww-tree-mission-tech-text: #ffffff;
-    --iww-tree-mission-danger-inactive: color-mix(in srgb, var(--iww-tree-theme-text) 30%, transparent);
-    --iww-tree-mission-danger-success-shadow: 0 0 8px color-mix(in srgb, var(--iww-tree-theme-success) 44%, transparent);
-    --iww-tree-mission-danger-neutral-shadow: 0 0 8px color-mix(in srgb, var(--iww-tree-theme-neutral) 44%, transparent);
-    --iww-tree-mission-danger-warning-shadow: 0 0 8px color-mix(in srgb, var(--iww-tree-theme-warning) 44%, transparent);
-    --iww-tree-mission-danger-alert-shadow: 0 0 8px color-mix(in srgb, var(--iww-tree-theme-alert) 44%, transparent);
-    --iww-tree-mission-node-type-border: color-mix(in srgb, var(--iww-tree-theme-text) 18%, transparent);
-    --iww-tree-mission-node-type-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 74%, transparent);
-    --iww-tree-mission-node-type-shadow: inset 0 0 0 1px color-mix(in srgb, var(--iww-tree-surface-text-strong) 2%, transparent);
-    --iww-tree-reward-credits: var(--iww-tree-theme-warning);
-    --iww-tree-reward-exotic1: var(--iww-tree-theme-neutral);
-    --iww-tree-reward-exotic-red: var(--iww-tree-theme-alert);
-    --iww-tree-duration-text: color-mix(in srgb, var(--iww-tree-theme-text) 90%, var(--iww-tree-surface-text-strong) 10%);
-    --iww-tree-duration-label: color-mix(in srgb, var(--iww-tree-theme-text) 55%, var(--iww-tree-surface-text) 45%);
-    --iww-tree-mission-tooltip-bg: color-mix(in srgb, var(--iww-tree-theme-tooltip-bg) 96%, transparent);
+    /* Colors measured in the game's mission menu */
+    --iww-tree-mission-frame: #cbdfa0;
+    --iww-tree-mission-frame-text: #1b2014;
+    --iww-tree-mission-text: #eef2df;
+    --iww-tree-mission-panel: #14180f;
+    --iww-tree-theme-text: var(--iww-tree-mission-text);
+    --iww-tree-theme-accent: var(--iww-tree-mission-frame);
+    --iww-tree-theme-line-color: #b4c78d;
+    --iww-tree-theme-tooltip-bg: var(--iww-tree-mission-panel);
+    --iww-tree-theme-tooltip-text: var(--iww-tree-mission-text);
+}
+
+/* The rules below belong to css/mission.css, but TemplateStyles doesn't allow
+   zoom, masks, :focus-visible or :has() */
+@media (max-width: 768px) {
+    .iww-mission-tree-ui-wrapper .iww-tree-canvas {
+        zoom: 0.65;
+    }
+}
+
+.iww-mission-tree-selector-card:focus-visible {
+    border-color: #ffffff;
+    background: #ffffff;
+    outline: none;
+}
+
+.iww-mission-tree-selector-card:focus-visible::before {
+    opacity: 1;
+}
+
+.iww-mission-tree-button:focus-visible,
+.iww-mission-tree-search input:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+}
+
+/* Keyboard users get the same enlarged card as on hover */
+.iww-mission-tree-node:has(.iww-tree-page-link a:focus-visible) {
+    z-index: 30;
+}
+
+.iww-mission-tree-node:has(.iww-tree-page-link a:focus-visible) .iww-mission-tree-node-card {
+    transform: scale(1.2);
+}
+
+.iww-mission-tree-zoomed-out .iww-mission-tree-node:has(.iww-tree-page-link a:focus-visible) .iww-mission-tree-node-card {
+    transform: scale(1.9);
+}
+
+.iww-mission-tree-skull {
+    -webkit-mask: url('/wiki/Special:Redirect/file/Icon_Skull.png') center / contain no-repeat;
+    mask: url('/wiki/Special:Redirect/file/Icon_Skull.png') center / contain no-repeat;
 }
 
 /* =====================================================================

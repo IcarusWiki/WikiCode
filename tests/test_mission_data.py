@@ -12,7 +12,7 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 GAME_DATA = REPO.parent / "Data" / "InGameFiles"
 DATA_DIRS = ["Talents", "Traits", "Items", "MetaWorkshop", "Stats", "Prospects",
-             "Factions", "Currency", "Flags"]
+             "Factions", "Currency", "Flags", "DLC"]
 OTHER_FILES = ["TalentData.lua", "TechData.lua", "AnimalTalentData.lua", "WorkshopData.lua"]
 MAPS = ["Prospect_Olympus", "Prospect_Styx", "Prospect_Prometheus", "Prospect_Elysium"]
 
@@ -91,6 +91,26 @@ def test_short_missions_are_the_ones_of_a_day_or_less(lua):
             for part in ("days", "hours", "mins"))
         is_short = days * 1440 + hours * 60 + mins <= 1440
         assert f"short_duration = {str(is_short).lower()}," in text, name
+
+
+def test_full_days_are_shown_as_days(lua):
+    # The game shows Highrise's 24 hours as 01 00 00
+    assert 'duration = "01 00 00",' in nodes(lua)["Prospect_Styx_A_Construction"]
+    assert all(int(hours) < 24 for hours in re.findall(r"duration_hours = (\d+),", lua))
+
+
+def test_missions_that_need_a_dlc_say_which(lua):
+    packages = {row["Name"] for row in rows("DLC", "D_DLCPackageData.json")}
+    expected = {
+        row["Name"] for row in expected_missions()
+        if any(flag["RowName"] in packages for flag in row.get("RequiredFlags", [])
+               if flag["DataTableName"] == "D_DLCPackageData")
+    }
+    all_nodes = nodes(lua)
+    assert {name for name, text in all_nodes.items() if "dlc = {" in text} == expected
+    text = all_nodes["Prospect_Styx_A_Research"]
+    assert 'label = "Matariki Mission",' in text
+    assert 'icon = "T_ICON_Money_Symbol_Double",' in text
 
 
 def test_every_unlock_text_is_included(lua):

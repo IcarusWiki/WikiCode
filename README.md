@@ -56,7 +56,7 @@ common.js                   MediaWiki gadget: tabs, tooltips, SVG lines, pan
 | `lua/TalentTree.lua` | Talent tree renderer with top-bar tabs, talents/solo mode toggle, rank badges, level counters, and rich JSON tooltips |
 | `lua/AnimalTalentTree.lua` | Animal talent renderer using the same talent presentation patterns |
 | `lua/WorkshopTree.lua` | Workshop tree renderer with sidebar navigation and wiki page links |
-| `lua/MissionTree.lua` | Mission tree renderer with region selector cards and pannable prospect graphs |
+| `lua/MissionTree.lua` | Mission tree renderer that follows the in-game mission menu: map selection, mission cards, zoom and search |
 | `lua/TechTree.lua` | Blueprint tree renderer with tier tab bar (Tier 1-5) |
 
 ### Generated Data
@@ -78,7 +78,7 @@ All files in `generated/` are auto-generated. Do not edit them manually; re-run 
 | `css/shared.css` | All trees: layout, nodes, tooltips, shared mobile behavior | n/a |
 | `css/talent.css` | Talent tree tabs, mode toggle, rank badges, sub-sections | `#d4a832` |
 | `css/workshop.css` | Workshop sidebar and category buttons | `#b580c9` |
-| `css/mission.css` | Mission selector cards, topographical backdrop, prospect card chrome | `#a7c96d` |
+| `css/mission.css` | Map selection, mission cards, toolbar. Rules that TemplateStyles rejects (masks, `zoom`, `:focus-visible`, `:has()`) are in `css/shared.css` | `#cbdfa0` |
 | `css/tech.css` | Blueprint tier top bar and tier buttons | `#59bfff` |
 
 ### JavaScript
@@ -89,7 +89,8 @@ All files in `generated/` are auto-generated. Do not edit them manually; re-run 
 - Floating tooltips: simple text for workshop, mission, and tech; rich structured tooltips for talents
 - SVG connection drawing from `data-iww-tree-connections`
 - Drag-to-pan on `.iww-tree-content-area`
-- Mobile behavior: workshop and tech nodes are scaled to 50 percent on small viewports; mission and talent trees keep their native sizing; JS panning is disabled so native scrolling takes over
+- Mission tree zoom (two levels) and mission search
+- Mobile behavior: workshop and tech nodes are scaled to 50 percent and mission cards to 65 percent on small viewports; talent trees keep their native sizing; JS panning is disabled so native scrolling takes over
 
 ### Scripts
 
@@ -146,6 +147,12 @@ All files live under `InGameFiles/` in subdirectories matching the pak's directo
 | File | Key fields | Used for |
 |------|-----------|----------|
 | `D_ProspectList.json` | `DropName`, `Description`, `FlavourText`, `ProspectImage`, `Difficulty`, `RequiredTech`, `TimeDuration`, `OnProspectAvailability`, `Metadata.RequiredFeatureLevel` | Mission card content: player-facing titles, descriptions, preview art, difficulty, timers, feature gates, and structured flavor text such as operator, biome, mission, and terms |
+
+### DLC/
+
+| File | Key fields | Used for |
+|------|-----------|----------|
+| `D_DLCPackageData.json` | `DLCName`, `Icon` | Badge on missions whose `RequiredFlags` name a DLC package |
 
 ### Items/
 
@@ -211,7 +218,7 @@ Transformation steps:
 For icons and prospect art to display correctly on the wiki, uploaded files should match the cleaned asset names with `.png` appended.
 
 - Workshop and tech item nodes resolve icons from `D_Itemable.Icon`, unless a direct `D_Talents.Icon` is present.
-- Mission cards resolve preview art from `D_ProspectList.ProspectImage`.
+- Mission cards use `D_Talents.Icon` when a mission has one, otherwise `D_ProspectList.ProspectImage`.
 - Talent nodes use the wiki convention `Talent <Display Name>.png`.
 - Archetype and tier icons come from `D_TalentArchetypes.Icon`.
 - Nodes without a resolved icon fall back to `OrbitalNode_Unlocked_Normal.png`.
@@ -228,7 +235,13 @@ These values are set in the generator and control how game coordinates translate
 | Workshop | 0.40 | 100 |
 | Blueprint | 0.50 | 100 |
 | Creature | 0.65 | 80 |
-| Prospect | 0.25 | 150 |
+| Prospect | 1/3 | 200 |
+
+## Mission Data Checks
+
+`MissionData.lua` is only written when every mission has the data its card needs and every map has a background. If something is missing, the previous file is kept, the other trees are still updated, and the workflow run ends as failed with the reason. The script then exits with code 3.
+
+Run the tests with `python -m pytest tests`. They need [IcarusWiki/Data](https://github.com/IcarusWiki/Data) cloned next to this repo.
 
 ## Connection Line Methods
 
@@ -247,7 +260,8 @@ On viewports at or below 768px:
 - All tabs/views are unfolded vertically with section headers
 - Navigation bars and sidebars are hidden
 - Workshop and tech trees are scaled to 50 percent
-- Mission and talent trees keep their native node/card sizing
+- Mission trees are scaled to 65 percent (in `css/shared.css`)
+- Talent trees keep their native node sizing
 - JS panning is disabled and native scroll takes over
 
 ## Remaining Hardcoding
@@ -256,5 +270,6 @@ On viewports at or below 768px:
 |------|-------|--------------------------|
 | Rank badge filenames | `lua/TalentTree.lua` | Wiki-uploaded files with custom naming; would need `D_TalentRanks.json` |
 | Scale factors and node sizes | `scripts/generate_tree_data.py` | Presentation choices, not raw game data |
+| Map backgrounds, colors and difficulty | `scripts/generate_tree_data.py` | Set in the game's interface files, not in its data |
 | Line colors | `*Tree.lua` | Presentation choices per tree type |
 | Talent icon naming convention | `scripts/generate_tree_data.py` | Wiki convention, not game icon paths |

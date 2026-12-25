@@ -49,6 +49,9 @@ mw.loader.using(['jquery'], function () {
         }
 
         function resetContentPan($wrapper) {
+            // The mission tree keeps its place; panToMissionStart() runs when a map is opened
+            if ($wrapper.hasClass('iww-mission-tree-ui-wrapper')) return;
+
             var contentEl = $wrapper.find('.iww-tree-content-area').get(0);
             if (!contentEl) {
                 return;
@@ -364,18 +367,141 @@ mw.loader.using(['jquery'], function () {
             $wrapper.attr('data-iww-mission-tree-active-tab', tab);
             $wrapper.attr('data-iww-mission-tree-active-bg-image', bgImage);
             $wrapper.attr('data-iww-mission-tree-active-bg-url', bgImage);
-            $wrapper.attr('data-iww-mission-tree-selector-bg-image', bgImage);
-            $wrapper.attr('data-iww-mission-tree-selector-bg-url', bgImage);
+            $wrapper.attr('data-iww-mission-tree-selector-bg-image', $targetCard.attr('data-iww-mission-tree-bg-image') || '');
+            $wrapper.attr('data-iww-mission-tree-selector-bg-url', $targetCard.attr('data-iww-mission-tree-bg-url') || '');
             setMissionBackground($wrapper, bgImage);
             $wrapper.addClass('iww-mission-tree-view-detail');
             hideFloatingTooltip();
+            resetMissionTools($wrapper);
             refreshTreeLayout($wrapper);
+            panToMissionStart($wrapper);
+        }
+
+        // -- Mission tree: zoom and search -------------------------------
+        var MISSION_ZOOM_LEVELS = [0.5, 1];
+
+        function getActiveMissionCanvas($wrapper) {
+            return $wrapper.find('.iww-tree-view.active .iww-tree-canvas').get(0);
+        }
+
+        function getMissionZoom($wrapper) {
+            return $wrapper.data('iwwMissionZoom') || 1;
+        }
+
+        // Scrolls so that a point given in viewport coordinates moves to another one
+        function shiftMissionView($wrapper, fromX, fromY, toX, toY) {
+            var contentEl = $wrapper.find('.iww-tree-content-area').get(0);
+            contentEl.scrollLeft += fromX - toX;
+            contentEl.scrollTop += fromY - toY;
+        }
+
+        function getMissionViewCenter($wrapper) {
+            var rect = $wrapper.find('.iww-tree-content-area').get(0).getBoundingClientRect();
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+        }
+
+        function centerMissionNode($wrapper, nodeEl) {
+            var rect = nodeEl.getBoundingClientRect();
+            var center = getMissionViewCenter($wrapper);
+            shiftMissionView($wrapper, rect.left + rect.width / 2, rect.top + rect.height / 2, center.x, center.y);
+        }
+
+        // Cards are in left-to-right order, so the first one starts the map
+        function panToMissionStart($wrapper) {
+            var canvas = getActiveMissionCanvas($wrapper);
+            var firstNode = canvas && $(canvas).find('.iww-mission-tree-node').get(0);
+            if (!firstNode) {
+                return;
+            }
+            centerMissionNode($wrapper, firstNode);
+            $wrapper.find('.iww-tree-content-area').scrollLeft(0);
+        }
+
+        function setMissionZoom($wrapper, level) {
+            var canvas = getActiveMissionCanvas($wrapper);
+            var center = getMissionViewCenter($wrapper);
+            var oldLevel = getMissionZoom($wrapper);
+            var oldRect = canvas ? canvas.getBoundingClientRect() : null;
+
+            $wrapper.data('iwwMissionZoom', level);
+            $wrapper.find('.iww-tree-canvas').css('zoom', level === 1 ? '' : level);
+            $wrapper.toggleClass('iww-mission-tree-zoomed-out', level < 1);
+            $wrapper.find('.iww-mission-tree-zoom-out')
+                .toggleClass('is-disabled', level === MISSION_ZOOM_LEVELS[0])
+                .attr('aria-disabled', level === MISSION_ZOOM_LEVELS[0]);
+            $wrapper.find('.iww-mission-tree-zoom-in')
+                .toggleClass('is-disabled', level === MISSION_ZOOM_LEVELS[MISSION_ZOOM_LEVELS.length - 1])
+                .attr('aria-disabled', level === MISSION_ZOOM_LEVELS[MISSION_ZOOM_LEVELS.length - 1]);
+
+            if (oldRect && oldRect.width) {
+                // Keep whatever was in the middle of the view in the middle
+                var newRect = canvas.getBoundingClientRect();
+                var ratio = level / oldLevel;
+                shiftMissionView(
+                    $wrapper,
+                    newRect.left + (center.x - oldRect.left) * ratio,
+                    newRect.top + (center.y - oldRect.top) * ratio,
+                    center.x,
+                    center.y
+                );
+            }
+        }
+
+        function stepMissionZoom($wrapper, step) {
+            var index = MISSION_ZOOM_LEVELS.indexOf(getMissionZoom($wrapper)) + step;
+            if (MISSION_ZOOM_LEVELS[index]) {
+                hideFloatingTooltip();
+                setMissionZoom($wrapper, MISSION_ZOOM_LEVELS[index]);
+            }
+        }
+
+        function applyMissionSearch($wrapper, query) {
+            var text = $.trim(String(query || '')).toLowerCase().replace(/[\u2018\u2019]/g, "'");
+            var $nodes = $wrapper.find('.iww-tree-view.active .iww-mission-tree-node');
+            var $matches = $nodes.filter(function() {
+                return (this.getAttribute('data-iww-mission-tree-name') || '').indexOf(text) !== -1;
+            });
+
+            $wrapper.find('.iww-mission-tree-node').removeClass('is-dimmed');
+            if (!text) {
+                $wrapper.find('.iww-mission-tree-search-status').text('');
+                return;
+            }
+
+            $nodes.not($matches).addClass('is-dimmed');
+            $wrapper.find('.iww-mission-tree-search-status').text(
+                $matches.length ? $matches.length + ' found' : 'No matches'
+            );
+            if ($matches.length) {
+                centerMissionNode($wrapper, $matches.get(0));
+            }
+        }
+
+        function clearMissionSearch($wrapper) {
+            $wrapper.find('.iww-mission-tree-search input').val('');
+            applyMissionSearch($wrapper, '');
+        }
+
+        function resetMissionTools($wrapper) {
+            clearMissionSearch($wrapper);
+            setMissionZoom($wrapper, 1);
+        }
+
+        // Wiki text can't contain input fields, so the search field is added here
+        function addMissionSearchField($wrapper) {
+            var $slot = $wrapper.find('.iww-mission-tree-search');
+            if (!$slot.length || $slot.find('input').length) {
+                return;
+            }
+            $('<input type="text" placeholder="Search" aria-label="Search missions" autocomplete="off">').appendTo($slot);
         }
 
         function initMissionWrapper($wrapper) {
             if (!$wrapper.hasClass('iww-mission-tree-ui-wrapper')) {
                 return;
             }
+
+            addMissionSearchField($wrapper);
 
             var defaultTab = sanitizeTabId(
                 $wrapper.attr('data-iww-mission-tree-default-tab')
@@ -628,7 +754,8 @@ mw.loader.using(['jquery'], function () {
                 // Only set data-iww-tree-tooltip for non-talent nodes (talent nodes use data-iww-talent-tree-info)
                 if (!this.hasAttribute('data-iww-talent-tree-info')) {
                     var text = $.trim($node.find('.iww-tree-tooltip').first().text());
-                    if (!text) {
+                    // Mission cards show everything themselves and grow on hover, as in the game
+                    if (!text && !$node.hasClass('iww-mission-tree-node')) {
                         text = $.trim($node.find('[title]').first().attr('title') || '');
                     }
                     this.setAttribute('data-iww-tree-tooltip', text);
@@ -737,6 +864,8 @@ mw.loader.using(['jquery'], function () {
 
                 var nodeSize = parseInt($canvas.attr('data-iww-tree-node-size')) || 80;
                 var lineMethod = $canvas.attr('data-iww-tree-line-method') || 'YThenX';
+                var isMissionTree = $wrapper.hasClass('iww-mission-tree-ui-wrapper');
+                var lineWidth = isMissionTree ? '3' : '2';
                 var lineColor = String($canvas.attr('data-iww-tree-line-color') || '').trim();
                 if (!lineColor) {
                     var wrapperEl = $canvas.closest('.iww-tree-ui-wrapper').get(0);
@@ -786,7 +915,8 @@ mw.loader.using(['jquery'], function () {
                     var left = parseInt($n.css('left')) || 0;
                     var top = parseInt($n.css('top')) || 0;
                     var w = parseInt($n.css('width')) || nodeSize;
-                    var h = parseInt($n.css('height')) || nodeSize;
+                    // Mission cards are taller than wide, but lines meet them at the middle of a square
+                    var h = isMissionTree ? w : parseInt($n.css('height')) || nodeSize;
                     nodeVisibility[$n.attr('data-iww-tree-node-id')] = $n.hasClass('iww-tree-node');
                     centers[$n.attr('data-iww-tree-node-id')] = {
                         x: left + w / 2,
@@ -854,7 +984,7 @@ mw.loader.using(['jquery'], function () {
                         line.setAttribute('x2', x);
                         line.setAttribute('y2', segs[s][1]);
                         line.setAttribute('stroke', lineColor);
-                        line.setAttribute('stroke-width', '2');
+                        line.setAttribute('stroke-width', lineWidth);
                         line.setAttribute('stroke-linecap', 'round');
                         svg.appendChild(line);
                     }
@@ -869,7 +999,7 @@ mw.loader.using(['jquery'], function () {
                         line2.setAttribute('x2', segs2[s2][1]);
                         line2.setAttribute('y2', y);
                         line2.setAttribute('stroke', lineColor);
-                        line2.setAttribute('stroke-width', '2');
+                        line2.setAttribute('stroke-width', lineWidth);
                         line2.setAttribute('stroke-linecap', 'round');
                         svg.appendChild(line2);
                     }
@@ -881,7 +1011,7 @@ mw.loader.using(['jquery'], function () {
                     dline.setAttribute('x2', diagonals[d].x2);
                     dline.setAttribute('y2', diagonals[d].y2);
                     dline.setAttribute('stroke', lineColor);
-                    dline.setAttribute('stroke-width', '2');
+                    dline.setAttribute('stroke-width', lineWidth);
                     dline.setAttribute('stroke-linecap', 'round');
                     svg.appendChild(dline);
                 }
@@ -1318,7 +1448,7 @@ mw.loader.using(['jquery'], function () {
                 activateMissionView($wrapper, tab);
             });
 
-            $doc.on('keydown' + EVENT_NS, '.iww-mission-tree-selector-card, .iww-mission-tree-back-button', function(e) {
+            $doc.on('keydown' + EVENT_NS, '.iww-mission-tree-selector-card, .iww-mission-tree-button', function(e) {
                 if (e.key !== 'Enter' && e.key !== ' ') {
                     return;
                 }
@@ -1354,9 +1484,34 @@ mw.loader.using(['jquery'], function () {
 
             $doc.on('click' + EVENT_NS, '.iww-mission-tree-back-button', function() {
                 var $wrapper = $(this).closest('.iww-mission-tree-ui-wrapper');
+                resetMissionTools($wrapper);
                 $wrapper.removeClass('iww-mission-tree-view-detail');
                 hideFloatingTooltip();
                 restoreMissionBackground($wrapper);
+                $wrapper.find('.iww-mission-tree-selector-card.active').trigger('focus');
+            });
+
+            $doc.on('click' + EVENT_NS, '.iww-mission-tree-zoom-in, .iww-mission-tree-zoom-out', function() {
+                stepMissionZoom(
+                    $(this).closest('.iww-mission-tree-ui-wrapper'),
+                    $(this).hasClass('iww-mission-tree-zoom-in') ? 1 : -1
+                );
+            });
+
+            $doc.on('input' + EVENT_NS, '.iww-mission-tree-search input', function() {
+                applyMissionSearch($(this).closest('.iww-mission-tree-ui-wrapper'), this.value);
+            });
+
+            $doc.on('keydown' + EVENT_NS, '.iww-mission-tree-search input', function(e) {
+                if (e.key === 'Escape') {
+                    clearMissionSearch($(this).closest('.iww-mission-tree-ui-wrapper'));
+                }
+            });
+
+            $doc.on('click' + EVENT_NS, '.iww-mission-tree-search-clear', function() {
+                var $wrapper = $(this).closest('.iww-mission-tree-ui-wrapper');
+                clearMissionSearch($wrapper);
+                $wrapper.find('.iww-mission-tree-search input').trigger('focus');
             });
 
             // -- Talent tree interactions --------------------------------
