@@ -2,8 +2,8 @@
 
 .iww-tree-tier-ui-wrapper {
     --iww-tree-pan-buffer-top: 0px;
-    --iww-tree-node-frame-image: url('/wiki/Special:Redirect/file/BlueprintNode_Unlocked_Normal.png');
-    --iww-tree-node-frame-image-hover: url('/wiki/Special:Redirect/file/BlueprintNode_Unlocked_Hovered.png');
+    --iww-tree-node-frame-image: url('/images/BlueprintNode_Unlocked_Normal.png');
+    --iww-tree-node-frame-image-hover: url('/images/BlueprintNode_Unlocked_Hovered.png');
     --iww-tree-node-frame-filter:
         brightness(1)
         saturate(1.02)

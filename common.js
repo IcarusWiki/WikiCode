@@ -3,7 +3,8 @@ mw.loader.using(['jquery'], function () {
     $(function() {
         var MOBILE_BP = 768;  // Must match CSS @media breakpoint
         var DEFAULT_TREE_LINE_COLOR = '#808080';
-        var WIKI_FILE_REDIRECT_PATH = '/wiki/Special:Redirect/file/';
+        // Not Special:Redirect/file: the wiki sometimes answers it with 403
+        var WIKI_IMAGE_PATH = '/images/';
         var EVENT_NS = '.iwwTreeUi';
         var observedWrapperEntries = [];
         var preloadedTreeAssets = Object.create(null);
@@ -219,11 +220,11 @@ mw.loader.using(['jquery'], function () {
                 if (parsed.search || parsed.hash) {
                     return '';
                 }
-                if (parsed.pathname.indexOf(WIKI_FILE_REDIRECT_PATH) !== 0) {
+                if (parsed.pathname.indexOf(WIKI_IMAGE_PATH) !== 0) {
                     return '';
                 }
 
-                var fileName = decodeURIComponent(parsed.pathname.slice(WIKI_FILE_REDIRECT_PATH.length));
+                var fileName = decodeURIComponent(parsed.pathname.slice(WIKI_IMAGE_PATH.length));
                 fileName = fileName.replace(/\.png$/i, '');
                 if (!fileName || /[\\/<>"'\u0000-\u001F]/.test(fileName)) {
                     return '';
@@ -240,7 +241,7 @@ mw.loader.using(['jquery'], function () {
                 return '';
             }
 
-            return WIKI_FILE_REDIRECT_PATH + encodeURIComponent(fileName) + '.png';
+            return WIKI_IMAGE_PATH + encodeURIComponent(fileName) + '.png';
         }
 
         function isSafeSvgColor(value) {

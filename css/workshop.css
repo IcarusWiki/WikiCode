@@ -5,8 +5,8 @@
    1. THEME VARIABLES
    ===================================================================== */
 .iww-workshop-tree-ui-wrapper {
-    --iww-tree-node-frame-image: url('/wiki/Special:Redirect/file/OrbitalNode_Unlocked_Normal.png');
-    --iww-tree-node-frame-image-hover: url('/wiki/Special:Redirect/file/OrbitalNode_Unlocked_Hovered.png');
+    --iww-tree-node-frame-image: url('/images/OrbitalNode_Unlocked_Normal.png');
+    --iww-tree-node-frame-image-hover: url('/images/OrbitalNode_Unlocked_Hovered.png');
     --iww-tree-node-frame-filter:
         brightness(0.98)
         saturate(1.03)

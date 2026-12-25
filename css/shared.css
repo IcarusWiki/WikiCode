@@ -102,7 +102,7 @@
         transparent 70%
     ), color-mix(in srgb, var(--iww-tree-surface-bg) 86%, var(--iww-tree-theme-tooltip-bg));
     --iww-tree-node-outline: inset 0 0 0 1px color-mix(in srgb, var(--iww-tree-theme-text) 18%, transparent);
-    --iww-tree-node-frame-image: url('/wiki/Special:Redirect/file/OrbitalNode_Unlocked_Normal.png');
+    --iww-tree-node-frame-image: url('/images/OrbitalNode_Unlocked_Normal.png');
     --iww-tree-node-frame-image-hover: var(--iww-tree-node-frame-image);
     --iww-tree-node-frame-filter:
         brightness(0.98)
@@ -359,8 +359,8 @@
 }
 
 .iww-mission-tree-skull {
-    -webkit-mask: url('/wiki/Special:Redirect/file/Icon_Skull.png') center / contain no-repeat;
-    mask: url('/wiki/Special:Redirect/file/Icon_Skull.png') center / contain no-repeat;
+    -webkit-mask: url('/images/Icon_Skull.png') center / contain no-repeat;
+    mask: url('/images/Icon_Skull.png') center / contain no-repeat;
 }
 
 /* =====================================================================
@@ -511,7 +511,7 @@
 .iww-tree-node-frame {
     position: absolute;
     inset: 0;
-    background-image: var(--iww-tree-node-frame-image, url('/wiki/Special:Redirect/file/OrbitalNode_Unlocked_Normal.png'));
+    background-image: var(--iww-tree-node-frame-image, url('/images/OrbitalNode_Unlocked_Normal.png'));
     background-position: center;
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -613,7 +613,7 @@
 }
 
 .iww-tree-node:hover .iww-tree-node-frame {
-    background-image: var(--iww-tree-node-frame-image-hover, var(--iww-tree-node-frame-image, url('/wiki/Special:Redirect/file/OrbitalNode_Unlocked_Normal.png')));
+    background-image: var(--iww-tree-node-frame-image-hover, var(--iww-tree-node-frame-image, url('/images/OrbitalNode_Unlocked_Normal.png')));
     filter: var(--iww-tree-node-frame-filter-hover, var(--iww-tree-node-frame-filter, none));
 }
 

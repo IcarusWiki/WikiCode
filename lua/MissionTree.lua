@@ -9,12 +9,12 @@ local FEATURE_ICONS = {
 
 local LINE_COLOR = "#b4c78d"
 
-local function file_redirect_url(file_name)
+local function file_url(file_name)
     if not file_name or file_name == "" then
         return ""
     end
 
-    return "/wiki/Special:Redirect/file/" .. file_name .. ".png"
+    return "/images/" .. file_name:gsub(" ", "_") .. ".png"
 end
 
 local function make_file_icon(file_name, size, alt_text)
@@ -197,7 +197,7 @@ function p.render(frame)
     local default_region = missionData.regions[default_tree] or {}
     wrapper:attr("data-iww-mission-tree-default-tab", core.make_tab_id(default_tree, 1))
     wrapper:attr("data-iww-mission-tree-default-bg-image", default_region.background_image or "")
-    wrapper:attr("data-iww-mission-tree-default-bg-url", file_redirect_url(default_region.background_image or ""))
+    wrapper:attr("data-iww-mission-tree-default-bg-url", file_url(default_region.background_image or ""))
 
     wrapper:tag("div"):addClass("iww-mission-tree-ui-background")
 
@@ -219,7 +219,7 @@ function p.render(frame)
                 :attr("tabindex", "0")
                 :attr("data-iww-mission-tree-tab", core.make_tab_id(tree_name, i))
                 :attr("data-iww-mission-tree-bg-image", region.background_image or "")
-                :attr("data-iww-mission-tree-bg-url", file_redirect_url(region.background_image or ""))
+                :attr("data-iww-mission-tree-bg-url", file_url(region.background_image or ""))
 
             if i == 1 then
                 selector_card:addClass("active")
@@ -290,7 +290,7 @@ function p.render(frame)
                 :addClass("iww-mission-tree-view")
                 :attr("data-iww-tree-tab", core.make_tab_id(tree_name, i))
                 :attr("data-iww-mission-tree-bg-image", region.tree_background or "")
-                :attr("data-iww-mission-tree-bg-url", file_redirect_url(region.tree_background or ""))
+                :attr("data-iww-mission-tree-bg-url", file_url(region.tree_background or ""))
                 :attr("data-iww-mission-tree-theme", region.theme or "")
 
             if i == 1 then
