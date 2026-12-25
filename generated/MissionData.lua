@@ -6094,7 +6094,7 @@ data.nodes = {
     },
     ["Prospect_Pro_Nullsector_Story"] = {
         name = "NULL SECTOR",
-        page_name = "Null Sector",
+        page_name = "Null Sector (Mission)",
         tree = "Prospect_Prometheus",
         x = 3663,
         y = 263,

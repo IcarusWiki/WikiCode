@@ -271,5 +271,6 @@ On viewports at or below 768px:
 | Rank badge filenames | `lua/TalentTree.lua` | Wiki-uploaded files with custom naming; would need `D_TalentRanks.json` |
 | Scale factors and node sizes | `scripts/generate_tree_data.py` | Presentation choices, not raw game data |
 | Map backgrounds, colors and difficulty | `scripts/generate_tree_data.py` | Set in the game's interface files, not in its data |
+| Mission links that would open a disambiguation page | `scripts/generate_tree_data.py` | Wiki page names, not game data |
 | Line colors | `*Tree.lua` | Presentation choices per tree type |
 | Talent icon naming convention | `scripts/generate_tree_data.py` | Wiki convention, not game icon paths |

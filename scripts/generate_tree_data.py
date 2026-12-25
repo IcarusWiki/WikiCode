@@ -82,6 +82,11 @@ NODE_SIZE = {
     "Prospect":  200,
 }
 
+# Missions whose name is a disambiguation page on the wiki
+MISSION_PAGE_TITLES = {
+    "Null Sector": "Null Sector (Mission)",
+}
+
 GENERIC_PROSPECT_WORLD_IMAGE = "T_Prospect_Forest_ExtractorExpedition01_Large"
 
 # Exit code when only the mission data could not be generated. The workflow still
@@ -1942,6 +1947,7 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
             or format_page_title(format_mission_fallback_name(node["name"], extra_key))
             or node["name"]
         )
+        page_name = MISSION_PAGE_TITLES.get(page_name, page_name)
         description = prospect.get("description") or node_description
         flavour = prospect.get("flavour", "")
         difficulty = prospect.get("difficulty") or "Easy"

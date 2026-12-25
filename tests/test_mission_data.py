@@ -113,6 +113,10 @@ def test_missions_that_need_a_dlc_say_which(lua):
     assert 'icon = "T_ICON_Money_Symbol_Double",' in text
 
 
+def test_link_avoids_the_disambiguation_page(lua):
+    assert 'page_name = "Null Sector (Mission)",' in nodes(lua)["Prospect_Pro_Nullsector_Story"]
+
+
 def test_every_unlock_text_is_included(lua):
     by_name = {row["Name"]: row for row in rows("Factions", "D_FactionMissions.json")}
     prospects = {row["Name"]: row for row in rows("Prospects", "D_ProspectList.json")}
