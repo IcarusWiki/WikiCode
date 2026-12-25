@@ -75,11 +75,19 @@ jobs:
           python-version: "3.12"
 
       - name: Generate Lua data
+        id: generate
         shell: bash
         run: |
+          # Exit code 3: only the mission data failed. Its last good version is kept,
+          # the other trees are still committed, and the last step fails the run.
+          code=0
           python scripts/generate_tree_data.py \
             --in-dir ./upstream-data/InGameFiles \
-            --out-dir ./generated
+            --out-dir ./generated || code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then
+            exit "$code"
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
 
       - name: Commit generated Lua if changed
         id: commit
@@ -102,3 +110,10 @@ jobs:
           git commit -m "Update generated Lua data (${SHORT_REF})"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Report mission data problem
+        if: steps.generate.outputs.code == '3'
+        shell: bash
+        run: |
+          echo "::error::The mission tree was not updated. See the Generate Lua data step."
+          exit 1

@@ -13,6 +13,7 @@ Reads from the extracted pak data under InGameFiles/ and writes to generated/
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 # ── Paths ──────────────────────────────────────────────────────────────────
@@ -83,6 +84,17 @@ NODE_SIZE = {
 
 GENERIC_PROSPECT_WORLD_IMAGE = "T_Prospect_Forest_ExtractorExpedition01_Large"
 
+# Exit code when only the mission data could not be generated. The workflow still
+# publishes the other trees, then fails so someone looks at it.
+EXIT_MISSION_DATA = 3
+SHORT_MISSION_MINUTES = 24 * 60
+
+
+class MissionDataError(Exception):
+    """The game data for the mission tree is incomplete."""
+
+
+# Map descriptions, skulls and artwork are not in the extracted game data.
 MISSION_REGION_STYLE = {
     "olympus": {
         "selector_key": "Outpost006_Olympus",
@@ -90,6 +102,7 @@ MISSION_REGION_STYLE = {
         "selector_color": "#b9c890",
         "selector_image": "T_IMG_Terrain_Olypmus",
         "background_image": "T_IMG_TRBG_Olympus",
+        "tree_background": "T_Communicator_M_OLY",
         "selector_description": (
             "First Cohort ground zero, where fortunes are found and lives are lost. "
             "Earth-like terrazone centered on a mountainous arctic region."
@@ -101,6 +114,7 @@ MISSION_REGION_STYLE = {
         "selector_color": "#c39637",
         "selector_image": "T_IMG_Terrain_Styx",
         "background_image": "T_IMG_TRBG_Styx",
+        "tree_background": "T_Communicator_M_STYX",
         "selector_description": (
             "Repealed red zone, ripe for the taking. Earth-like terrazone centered "
             "around large braided rivers, teeming with wildlife."
@@ -112,6 +126,7 @@ MISSION_REGION_STYLE = {
         "selector_color": "#b94a24",
         "selector_image": "T_IMG_Terrain_Prometheus",
         "background_image": "T_IMG_TRBG_Prometheus",
+        "tree_background": "T_Communicator_M_PRO",
         "selector_description": (
             "Previously accessible only to scientists, this perilous area and its "
             "wildlife has been warped by the violence of the terraforming process."
@@ -123,6 +138,7 @@ MISSION_REGION_STYLE = {
         "selector_color": "#b124d0",
         "selector_image": "T_IMG_Terrain_Elysium",
         "background_image": "T_IMG_TRBG_Elysium",
+        "tree_background": "T_Communicator_M_ELY",
         "selector_description": (
             "An uncharted sector of Icarus only explored by select Group 15 agents. "
             "What secrets could be hiding in this deceptively beautiful landscape?"
@@ -460,6 +476,35 @@ def get_selector_description(prospect):
     return ""
 
 
+def collect_mission_unlocks(flag_names, account_flags, item_info, workshop_items, talent_points):
+    """List what a mission's account flags unlock, as { label, icon, kind } entries.
+
+    Unresolved rewards get an "error" key, which generate_mission_data reports.
+    """
+    unlocks = []
+
+    def add_item(row_name, item, kind):
+        if item and item["label"] and item["icon"]:
+            unlocks.append({**item, "kind": kind})
+        else:
+            unlocks.append({"error": f"{kind} reward {row_name} has no name or icon"})
+
+    for flag_name in flag_names:
+        flag = account_flags.get(flag_name)
+        if flag is None:
+            unlocks.append({"error": f"reward flag {flag_name} is not in D_AccountFlags"})
+            continue
+        for ref in flag.get("BlueprintUnlocks", []) or []:
+            add_item(ref["RowName"], item_info(ref["RowName"]), "blueprint")
+        for ref in flag.get("WorkshopUnlocks", []) or []:
+            add_item(ref["RowName"], workshop_items(ref["RowName"]), "workshop")
+        for ref in flag.get("TalentModifierUnlocks", []) or []:
+            points = talent_points.get(ref["RowName"], 0)
+            label = f"+{points} talent point{'' if points == 1 else 's'}" if points else ""
+            add_item(ref["RowName"], {"label": label, "icon": "T_Icon_Talents"}, "talent")
+    return unlocks
+
+
 def get_region_style(theme_key):
     """Return the curated selector styling block for a mission region theme."""
     return MISSION_REGION_STYLE.get(normalize_lookup_key(theme_key), {})
@@ -652,6 +697,9 @@ def main():
     mission_types_data = load_json("Factions", "D_MissionTypes.json")
     meta_currency_data = load_json("Currency", "D_MetaCurrency.json")
     character_flags_data = load_json("Flags", "D_CharacterFlags.json")
+    account_flags_data = load_json("Flags", "D_AccountFlags.json")
+    item_templates_data = load_json("Items", "D_ItemTemplate.json")
+    talent_modifiers_data = load_json("Talents", "D_PlayerTalentModifiers.json")
 
     # ── Build archetype lookup from D_TalentArchetypes ─────────────────────
     # archetype_info: name → { model, display_name, icon, row_index }
@@ -788,6 +836,23 @@ def main():
         if description:
             character_flag_descriptions[flag_name] = description
 
+    account_flags = {row.get("Name", ""): row for row in account_flags_data.get("Rows", [])}
+    template_to_static = {
+        row.get("Name", ""): row.get("ItemStaticData", {}).get("RowName", "")
+        for row in item_templates_data.get("Rows", [])
+    }
+    talent_points = {
+        row.get("Name", ""): row.get("TalentPointModifier", 0)
+        for row in talent_modifiers_data.get("Rows", [])
+    }
+
+    def static_item_info(static_name):
+        itemable = static_to_itemable.get(static_name, "")
+        return {
+            "label": clean_display_label(itemable_names.get(itemable, {}).get("display", "")),
+            "icon": itemable_icons.get(itemable, ""),
+        }
+
     faction_defaults = faction_missions_data.get("Defaults", {})
     faction_mission_info = {}
     for row in faction_missions_data.get("Rows", []):
@@ -839,6 +904,19 @@ def main():
             "types": mission_types,
             "currency_rewards": currency_rewards,
             "effect": effect_text,
+            "unlocks": collect_mission_unlocks(
+                [
+                    ref.get("RowName", "")
+                    for ref in row.get(
+                        "AccountFlagsRewarded",
+                        faction_defaults.get("AccountFlagsRewarded", []),
+                    ) or []
+                ],
+                account_flags,
+                lambda name: static_item_info(template_to_static.get(name, "")),
+                lambda name: static_item_info(workshop_to_static.get(name, "")),
+                talent_points,
+            ),
             "account_experience": row.get(
                 "AccountExperience",
                 faction_defaults.get("AccountExperience", 0),
@@ -1037,6 +1115,7 @@ def main():
             "mission_types": faction_mission_info.get(faction_mission.get("RowName", ""), {}).get("types", []),
             "currency_rewards": faction_mission_info.get(faction_mission.get("RowName", ""), {}).get("currency_rewards", []),
             "effect": faction_mission_info.get(faction_mission.get("RowName", ""), {}).get("effect", ""),
+            "unlocks": faction_mission_info.get(faction_mission.get("RowName", ""), {}).get("unlocks", []),
             "operator": flavour_sections.get("operator", ""),
             "biome": flavour_sections.get("biome", ""),
             "mission": flavour_sections.get("mission", ""),
@@ -1062,13 +1141,18 @@ def main():
         blueprint_nodes, all_connections, tree_info,
         tech_archetype_order, archetype_info, trees_by_archetype, view_info,
     )
-    generate_mission_data(
-        prospect_nodes, all_connections, tree_info,
-        prospect_archetype_order, archetype_info, trees_by_archetype,
-        view_info, prospect_info,
-    )
+    try:
+        generate_mission_data(
+            prospect_nodes, all_connections, tree_info,
+            prospect_archetype_order, archetype_info, trees_by_archetype,
+            view_info, prospect_info,
+        )
+    except MissionDataError as error:
+        print(f"::error::Mission data not updated, the last version is kept. {error}")
+        return EXIT_MISSION_DATA
 
     print(f"\nDone! Files written to {OUT_DIR}")
+    return 0
 
 
 def normalize_tree_positions(nodes_by_tree, scale, node_size, padding=10,
@@ -1626,6 +1710,32 @@ def generate_tech_data(tech_nodes, all_connections, tree_info,
     print(f"  Wrote {out_path} ({len(lines)} lines)")
 
 
+def get_mission_image(node, prospect):
+    """The game shows the picture set on the tree node, or else the mission's own."""
+    return node.get("icon", "") or prospect.get("prospect_image", "")
+
+
+def check_mission_data(mission_nodes, prospect_info, tree_labels):
+    """Raise MissionDataError listing everything that would show up broken on the wiki."""
+    problems = [
+        f"Map {label} needs an entry in MISSION_REGION_STYLE."
+        for label in tree_labels if not get_region_style(label)
+    ]
+    for node in mission_nodes:
+        key = node.get("extra_row", "")
+        prospect = prospect_info[key]
+        if not prospect.get("drop_name"):
+            problems.append(f"{node['name']} ({key}) has no name.")
+        if not get_mission_image(node, prospect):
+            problems.append(f"{node['name']} ({key}) has no picture.")
+        problems += [
+            f"{node['name']} ({key}): {unlock['error']}."
+            for unlock in prospect["unlocks"] if "error" in unlock
+        ]
+    if problems:
+        raise MissionDataError(" ".join(problems))
+
+
 def generate_mission_data(prospect_nodes, all_connections, tree_info,
                           prospect_archetype_order, archetype_info,
                           trees_by_archetype, view_info, prospect_info):
@@ -1643,6 +1753,15 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
     prospect_nodes = [
         node for node in prospect_nodes
         if node["tree"] in allowed_trees
+    ]
+
+    # Missions that are in the tree but not in the mission list don't show in the game.
+    for node in prospect_nodes:
+        if not node.get("reroute") and node.get("extra_row", "") not in prospect_info:
+            print(f"  Skipping {node['name']}: {node.get('extra_row')} is not in D_ProspectList")
+    prospect_nodes = [
+        node for node in prospect_nodes
+        if node.get("reroute") or node.get("extra_row", "") in prospect_info
     ]
 
     trees = {}
@@ -1695,6 +1814,12 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
         arch = info.get("archetype", "")
         label = archetype_info.get(arch, {}).get("display_name", "") or info.get("display", tree_name)
         return normalize_lookup_key(label or tree_name)
+
+    check_mission_data(
+        [node for node in prospect_nodes if not node.get("reroute")],
+        prospect_info,
+        [get_region_theme(tree) for tree in ordered_trees],
+    )
 
     def get_region_preview(tree_name):
         visible_nodes = get_region_nodes(tree_name, visible_only=True)
@@ -1767,12 +1892,13 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
         lines.append(f"        preview_title = {lua_string(preview_title)},")
         lines.append(f"        selector_image = {lua_string(selector_image)},")
         lines.append(f"        background_image = {lua_string(background_image)},")
+        lines.append(f"        tree_background = {lua_string(region_style.get('tree_background', ''))},")
         lines.append(f"        selector_description = {lua_string(get_region_selector_description(tree_name))},")
         lines.append(f"        selector_difficulty = {region_style.get('selector_difficulty', 0)},")
         lines.append(f"        selector_difficulty_color = {lua_string(region_style.get('selector_color', ''))},")
         lines.append(f"        feature = {lua_string(feature_label)},")
         lines.append(f"        mission_count = {mission_count},")
-        lines.append(f"        mission_count_label = {lua_string(f'{mission_count}/{mission_count}')},")
+        lines.append(f"        mission_count_label = {lua_string(str(mission_count))},")
         lines.append(f"        line_method = \"{line_method}\",")
         lines.append(f"        node_size = {node_size},")
         lines.append(f"        canvas_w = {dims['canvas_w']},")
@@ -1833,7 +1959,7 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
         if node.get("reroute"):
             lines.append("        reroute = true,")
         else:
-            lines.append(f"        image = {lua_string(prospect.get('prospect_image', '') or node.get('icon', ''))},")
+            lines.append(f"        image = {lua_string(get_mission_image(node, prospect))},")
             lines.append(f"        desc = {lua_string(description)},")
             lines.append(f"        flavour = {lua_string(flavour)},")
             lines.append(f"        biome = {lua_string(prospect.get('biome', ''))},")
@@ -1848,6 +1974,8 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
             lines.append(f"        duration_days = {duration_days},")
             lines.append(f"        duration_hours = {duration_hours},")
             lines.append(f"        duration_mins = {duration_mins},")
+            is_short = duration_days * 1440 + duration_hours * 60 + duration_mins <= SHORT_MISSION_MINUTES
+            lines.append(f"        short_duration = {str(is_short).lower()},")
             lines.append(f"        availability = {lua_string(availability_label)},")
             lines.append(f"        feature = {lua_string(feature_label)},")
             lines.append(f"        effect = {lua_string(prospect.get('effect', ''))},")
@@ -1858,6 +1986,14 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
                 lines.append(f"                name = {lua_string(mission_type.get('name', ''))},")
                 lines.append(f"                label = {lua_string(mission_type.get('label', ''))},")
                 lines.append(f"                icon = {lua_string(mission_type.get('icon', ''))},")
+                lines.append("            },")
+            lines.append("        },")
+            lines.append("        unlocks = {")
+            for unlock in prospect.get("unlocks", []):
+                lines.append("            {")
+                lines.append(f"                label = {lua_string(unlock['label'])},")
+                lines.append(f"                icon = {lua_string(unlock['icon'])},")
+                lines.append(f"                kind = {lua_string(unlock['kind'])},")
                 lines.append("            },")
             lines.append("        },")
             lines.append("        rewards = {")
@@ -1896,4 +2032,4 @@ def generate_mission_data(prospect_nodes, all_connections, tree_info,
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -18,12 +18,13 @@ data.regions = {
         preview_title = "BEACHHEAD",
         selector_image = "T_IMG_Terrain_Olypmus",
         background_image = "T_IMG_TRBG_Olympus",
+        tree_background = "T_Communicator_M_OLY",
         selector_description = "First Cohort ground zero, where fortunes are found and lives are lost. Earth-like terrazone centered on a mountainous arctic region.",
         selector_difficulty = 2,
         selector_difficulty_color = "#b9c890",
         feature = "",
-        mission_count = 62,
-        mission_count_label = "62/62",
+        mission_count = 61,
+        mission_count_label = "61",
         line_method = "ShortestDistance",
         node_size = 150,
         canvas_w = 7548,
@@ -37,12 +38,13 @@ data.regions = {
         preview_title = "OMPHALOS",
         selector_image = "T_IMG_Terrain_Styx",
         background_image = "T_IMG_TRBG_Styx",
+        tree_background = "T_Communicator_M_STYX",
         selector_description = "Repealed red zone, ripe for the taking. Earth-like terrazone centered around large braided rivers, teeming with wildlife.",
         selector_difficulty = 3,
         selector_difficulty_color = "#c39637",
         feature = "",
         mission_count = 29,
-        mission_count_label = "29/29",
+        mission_count_label = "29",
         line_method = "ShortestDistance",
         node_size = 150,
         canvas_w = 3210,
@@ -56,12 +58,13 @@ data.regions = {
         preview_title = "NOMAD",
         selector_image = "T_IMG_Terrain_Prometheus",
         background_image = "T_IMG_TRBG_Prometheus",
+        tree_background = "T_Communicator_M_PRO",
         selector_description = "Previously accessible only to scientists, this perilous area and its wildlife has been warped by the violence of the terraforming process.",
         selector_difficulty = 4,
         selector_difficulty_color = "#b94a24",
         feature = "New Frontiers",
         mission_count = 24,
-        mission_count_label = "24/24",
+        mission_count_label = "24",
         line_method = "ShortestDistance",
         node_size = 150,
         canvas_w = 3148,
@@ -75,12 +78,13 @@ data.regions = {
         preview_title = "LOST",
         selector_image = "T_IMG_Terrain_Elysium",
         background_image = "T_IMG_TRBG_Elysium",
+        tree_background = "T_Communicator_M_ELY",
         selector_description = "An uncharted sector of Icarus only explored by select Group 15 agents. What secrets could be hiding in this deceptively beautiful landscape?",
         selector_difficulty = 4,
         selector_difficulty_color = "#b124d0",
         feature = "Dangerous Horizons",
         mission_count = 18,
-        mission_count_label = "18/18",
+        mission_count_label = "18",
         line_method = "ShortestDistance",
         node_size = 150,
         canvas_w = 2098,
@@ -112,6 +116,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -121,6 +126,23 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "Onion Farming Packet",
+                icon = "T_ITEM_FarmingPacket_Onion",
+                kind = "workshop",
+            },
+            {
+                label = "Garlic Farming Packet",
+                icon = "T_ITEM_FarmingPacket_Garlic",
+                kind = "workshop",
+            },
+            {
+                label = "Truffle Farming Packet",
+                icon = "T_ITEM_FarmingPacket_Truffle",
+                kind = "workshop",
             },
         },
         rewards = {
@@ -148,7 +170,7 @@ data.nodes = {
         y = 30,
         w = 150,
         h = 165,
-        image = "T_Prospect_GH_IM_A",
+        image = "T_Prospect_PROSTORY_4_Large",
         desc = "Build an Emergency Shelter out of Ice",
         flavour = "//OPERATOR: UDA // BIOME: Arctic // BACKGROUND: The Eris Inquisition has asked for support on Elysium Operations.// MISSION: Build and furnish an emergency structure made out of Ice.//TERMS: Flat fee. This section of the Terrazone is exempt from Contractor Insurance claims, proceed with caution.",
         biome = "Arctic",
@@ -163,6 +185,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -183,6 +206,8 @@ data.nodes = {
                 label = "Visit EDEN when Complete for a Specialised Reward",
                 icon = "T_ICON_MISSION_Eden",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -224,6 +249,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Fisheries Officer in this Open World region, allowing Fish to be traded for Ren.",
@@ -244,6 +270,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -285,6 +313,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -295,6 +324,8 @@ data.nodes = {
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -336,6 +367,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -355,6 +387,13 @@ data.nodes = {
                 name = "Eden",
                 label = "Visit EDEN when Complete for a Specialised Reward",
                 icon = "T_ICON_MISSION_Eden",
+            },
+        },
+        unlocks = {
+            {
+                label = "Arctic Head Armor (Frostfoot)",
+                icon = "T_ITEM_Polarbear_Head_Armor_Yeti",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -397,6 +436,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Cultivation Specialist in this Open World region, allowing Crops to be traded for Ren.",
@@ -417,6 +457,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -458,6 +500,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -472,6 +515,33 @@ data.nodes = {
                 name = "Exotic",
                 label = "Good Quality of Exotics to Extract",
                 icon = "T_ICON_MISSION_Exotics",
+            },
+        },
+        unlocks = {
+            {
+                label = "Hazmat Head Armor",
+                icon = "T_ITEM_Hazmat_Head",
+                kind = "blueprint",
+            },
+            {
+                label = "Hazmat Chest Armor",
+                icon = "T_ITEM_Hazmat_Chest",
+                kind = "blueprint",
+            },
+            {
+                label = "Hazmat Arm Armor",
+                icon = "T_ITEM_Hazmat_Arms",
+                kind = "blueprint",
+            },
+            {
+                label = "Hazmat Leg Armor",
+                icon = "T_ITEM_Hazmat_Legs",
+                kind = "blueprint",
+            },
+            {
+                label = "Hazmat Feet Armor",
+                icon = "T_ITEM_Hazmat_Feet",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -499,7 +569,7 @@ data.nodes = {
         y = 542,
         w = 150,
         h = 165,
-        image = "T_Prospect_GH_IM_A",
+        image = "T_Prospect_Desert_Expedition02_Large",
         desc = "Capture fish for EDEN and Participate in the Contest",
         flavour = "//OPERATOR: UDA // BIOME: Desert // BACKGROUND: The Eris Inquisition has asked for support on Elysium Operations.// MISSION: Collect Fish for the Eris Inquisiton. //TERMS: Flat fee. This section of the Terrazone is exempt from Contractor Insurance claims, proceed with caution.",
         biome = "Desert",
@@ -514,6 +584,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -534,6 +605,8 @@ data.nodes = {
                 label = "Visit EDEN when Complete for a Specialised Reward",
                 icon = "T_ICON_MISSION_Eden",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -575,6 +648,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Predator Control Specialist in this Open World region, allowing Vestiges to be traded for Ren.",
@@ -590,6 +664,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -631,6 +707,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -640,6 +717,28 @@ data.nodes = {
                 name = "Medical",
                 label = "Rendering Medical Aid Where Required",
                 icon = "T_ICON_MISSION_MedicalAid",
+            },
+        },
+        unlocks = {
+            {
+                label = "9mm Uranium Round",
+                icon = "T_ITEM_Ammo_Pistol_Round_Uranium",
+                kind = "blueprint",
+            },
+            {
+                label = "12-Gauge Uranium Shell",
+                icon = "T_ITEM_Ammo_Shell_Uranium",
+                kind = "blueprint",
+            },
+            {
+                label = "7.62mm Uranium Round",
+                icon = "T_ITEM_Ammo_Rifle_Round_Uranium",
+                kind = "blueprint",
+            },
+            {
+                label = "5.56mm Uranium Round",
+                icon = "T_ITEM_Ammo_AssaultRifle_Round_Uranium",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -682,6 +781,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Norex Liason in this Open World region, allowing Biomass to be traded for Creature Parts.",
@@ -702,6 +802,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -743,6 +845,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -762,6 +865,13 @@ data.nodes = {
                 name = "Infiltration",
                 label = "Infiltrating a Defended Base",
                 icon = "T_ICON_MISSION_Infiltration",
+            },
+        },
+        unlocks = {
+            {
+                label = "Scouts Submachine Gun",
+                icon = "T_ITEM_Submachine_Gun_Scout",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -804,6 +914,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Sandwyrm Queen. A new World Boss who Appears on Elysium.",
@@ -813,6 +924,23 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandwyrm Queen Lantern",
+                icon = "T_ITEM_Sandwyrm_Latern",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandwyrm Queen Backpack",
+                icon = "T_ITEM_Sandwyrm_Backpack",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandwyrm Queen Bow",
+                icon = "T_ITEM_Sandwyrm_Bow",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -855,6 +983,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -869,6 +998,13 @@ data.nodes = {
                 name = "Recon",
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
+            },
+        },
+        unlocks = {
+            {
+                label = "Scouts Arctic Envirosuit",
+                icon = "T_ITEM_Envirosuit_Larkwell_White",
+                kind = "workshop",
             },
         },
         rewards = {
@@ -911,6 +1047,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Ursa",
         effect = "Unlocks the Wildlife Trader in this Open World region, allowing Creatures to be traded for Ren.",
@@ -926,6 +1063,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -967,6 +1106,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -981,6 +1121,38 @@ data.nodes = {
                 name = "Destruction",
                 label = "Destruction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Demolition",
+            },
+        },
+        unlocks = {
+            {
+                label = "Bastion Head Armor",
+                icon = "T_ITEM_Alloy_Head",
+                kind = "blueprint",
+            },
+            {
+                label = "Bastion Armor Chest",
+                icon = "T_ITEM_Alloy_Chest",
+                kind = "blueprint",
+            },
+            {
+                label = "Bastion Armor Arms",
+                icon = "T_ITEM_Alloy_Arms",
+                kind = "blueprint",
+            },
+            {
+                label = "Bastion Armor Legs",
+                icon = "T_ITEM_Alloy_Legs",
+                kind = "blueprint",
+            },
+            {
+                label = "Bastion Armor Feet",
+                icon = "T_ITEM_Alloy_Feet",
+                kind = "blueprint",
+            },
+            {
+                label = "+3 talent points",
+                icon = "T_Icon_Talents",
+                kind = "talent",
             },
         },
         rewards = {
@@ -1023,6 +1195,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -1037,6 +1210,13 @@ data.nodes = {
                 name = "Delivery",
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
+            },
+        },
+        unlocks = {
+            {
+                label = "Prototype Hoverframe",
+                icon = "T_ITEM_Speeder_Kit",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -1079,6 +1259,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "",
@@ -1093,6 +1274,18 @@ data.nodes = {
                 name = "Research",
                 label = "Experimenting on and Locating Flora and Fauna",
                 icon = "T_ICON_MISSION_Research",
+            },
+        },
+        unlocks = {
+            {
+                label = "Checkered Flag",
+                icon = "T_ITEM_Checkered_Flag",
+                kind = "blueprint",
+            },
+            {
+                label = "+2 talent points",
+                icon = "T_Icon_Talents",
+                kind = "talent",
             },
         },
         rewards = {
@@ -1135,6 +1328,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "",
         feature = "",
         effect = "",
@@ -1150,6 +1344,8 @@ data.nodes = {
                 label = "Prospector Training and Testing of Prototype Equipment",
                 icon = "T_ICON_MISSION_Training",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1194,6 +1390,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 2,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1203,6 +1400,18 @@ data.nodes = {
                 name = "Training",
                 label = "Prospector Training and Testing of Prototype Equipment",
                 icon = "T_ICON_MISSION_Training",
+            },
+        },
+        unlocks = {
+            {
+                label = "Target Dummy",
+                icon = "ITEM_Target_Dummy",
+                kind = "blueprint",
+            },
+            {
+                label = "Bullseye Target",
+                icon = "ITEM_Target_Bullseye",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -1238,6 +1447,7 @@ data.nodes = {
         duration_days = 15,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1258,6 +1468,8 @@ data.nodes = {
                 label = "Collection of Ore and Minerals",
                 icon = "T_ICON_MISSION_Mining",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1292,6 +1504,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1302,6 +1515,8 @@ data.nodes = {
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1336,6 +1551,7 @@ data.nodes = {
         duration_days = 15,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1356,6 +1572,8 @@ data.nodes = {
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1400,6 +1618,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1410,6 +1629,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1444,6 +1665,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1454,6 +1676,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1488,6 +1712,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1498,6 +1723,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1532,6 +1759,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 6,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1542,6 +1770,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1576,6 +1806,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Cultivation Specialist in this Open World region, allowing Crops to be traded for Ren.",
@@ -1596,6 +1827,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1637,6 +1870,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1652,6 +1886,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1686,6 +1922,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1701,6 +1938,8 @@ data.nodes = {
                 label = "Good Quality of Exotics to Extract",
                 icon = "T_ICON_MISSION_Exotics",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1735,6 +1974,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1744,6 +1984,28 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "Full Sandworm Trophy",
+                icon = "T_ITEM_Sandworm_Trophy_1",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Brazier",
+                icon = "T_ITEM_Sandworm_Trophy_3",
+                kind = "blueprint",
+            },
+            {
+                label = "Full Sandworm Brazier",
+                icon = "T_ITEM_Sandworm_Trophy_4",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Trophy",
+                icon = "T_ITEM_Sandworm_Trophy_2",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -1779,6 +2041,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1793,6 +2056,23 @@ data.nodes = {
                 name = "Extermination",
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
+            },
+        },
+        unlocks = {
+            {
+                label = "Running Black Wolf Trophy",
+                icon = "T_ITEM_Black_Wolf_Trophy",
+                kind = "blueprint",
+            },
+            {
+                label = "Howling Black Wolf Trophy",
+                icon = "T_ITEM_Black_Wolf_Trophy_Howl",
+                kind = "blueprint",
+            },
+            {
+                label = "Sitting Black Wolf Trophy",
+                icon = "T_ITEM_Black_Wolf_Trophy_Sit",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -1848,6 +2128,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 6,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -1863,6 +2144,8 @@ data.nodes = {
                 label = "Collection of Ore and Minerals",
                 icon = "T_ICON_MISSION_Mining",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1897,6 +2180,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1907,6 +2191,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1941,6 +2227,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -1951,6 +2238,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -1985,6 +2274,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2000,6 +2290,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2034,6 +2326,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2043,6 +2336,33 @@ data.nodes = {
                 name = "Construction",
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandworm Floor",
+                icon = "T_ITEM_Sandworm_Floor_0",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Wall",
+                icon = "T_ITEM_Sandworm_Wall_0",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Wall Angled",
+                icon = "T_ITEM_Sandworm_Wall_Angle_0",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Roof/Ramp",
+                icon = "T_ITEM_Sandworm_Ramp_0",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Beam",
+                icon = "T_ITEM_Sandworm_Beam_0",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -2078,6 +2398,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2088,6 +2409,8 @@ data.nodes = {
                 label = "Experimenting on and Locating Flora and Fauna",
                 icon = "T_ICON_MISSION_Research",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2122,6 +2445,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2131,6 +2455,23 @@ data.nodes = {
                 name = "Recon",
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandworm Roof Corner",
+                icon = "T_ITEM_Sandworm_Roof_Corner_0",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Halfpitches",
+                icon = "T_ITEM_Sandworm_Half_Pitch_2",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Halfpieces",
+                icon = "T_ITEM_Sandworm_Halfpiece_0",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -2166,6 +2507,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2176,6 +2518,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2210,6 +2554,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 6,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2220,6 +2565,8 @@ data.nodes = {
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2254,6 +2601,7 @@ data.nodes = {
         duration_days = 21,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2264,6 +2612,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2298,6 +2648,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2308,6 +2659,8 @@ data.nodes = {
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2342,6 +2695,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Fisheries Officer in this Open World region, allowing Fish to be traded for Ren.",
@@ -2362,6 +2716,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2403,6 +2759,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Predator Control Specialist in this Open World region, allowing Vestiges to be traded for Ren.",
@@ -2418,6 +2775,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2459,6 +2818,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2468,6 +2828,13 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "Black Wolf Claw Trap",
+                icon = "T_ITEM_Black_Wolf_Trap",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -2503,6 +2870,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 24,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
@@ -2514,6 +2882,8 @@ data.nodes = {
                 icon = "T_ICON_MISSION_Farming",
             },
         },
+        unlocks = {
+        },
         rewards = {
             {
                 name = "Credits",
@@ -2522,38 +2892,6 @@ data.nodes = {
                 color = "#f8c944",
                 amount = 250,
             },
-        },
-    },
-    ["Prospect_OLY_Riverlands_Extraction"] = {
-        name = "Riverlands Extraction",
-        page_name = "Riverlands Extraction",
-        tree = "Prospect_Olympus",
-        x = 3355,
-        y = 368,
-        w = 150,
-        h = 165,
-        image = "",
-        desc = "",
-        flavour = "",
-        biome = "",
-        operator = "",
-        mission = "",
-        background = "",
-        terms = "",
-        tech = "",
-        difficulty = "Easy",
-        difficulty_rank = 1,
-        duration = "00 00 00",
-        duration_days = 0,
-        duration_hours = 0,
-        duration_mins = 0,
-        availability = "",
-        feature = "",
-        effect = "",
-        prospect_key = "Tier3_Riverlands_Extraction",
-        types = {
-        },
-        rewards = {
         },
     },
     ["Prospect_OLY_Riverlands_Exploration"] = {
@@ -2589,6 +2927,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2599,6 +2938,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2633,6 +2974,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2653,6 +2995,8 @@ data.nodes = {
                 label = "Collection of Ore and Minerals",
                 icon = "T_ICON_MISSION_Mining",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2687,6 +3031,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2697,6 +3042,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2731,6 +3078,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2741,6 +3089,8 @@ data.nodes = {
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2775,6 +3125,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Ursa",
         effect = "Unlocks the Wildlife Trader in this Open World region, allowing Creatures to be traded for Ren.",
@@ -2790,6 +3141,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2831,6 +3184,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2841,6 +3195,8 @@ data.nodes = {
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2875,6 +3231,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2884,6 +3241,18 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Animal Bait",
+                icon = "ITEM_Bait",
+                kind = "blueprint",
+            },
+            {
+                label = "Poisoned Animal Bait",
+                icon = "ITEM_BaitPoisoned",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -2919,6 +3288,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2929,6 +3299,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -2963,6 +3335,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -2982,6 +3355,33 @@ data.nodes = {
                 name = "Stockpile",
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
+            },
+        },
+        unlocks = {
+            {
+                label = "Black Wolf Head Armor",
+                icon = "T_ITEM_Black_Wolf_Head",
+                kind = "blueprint",
+            },
+            {
+                label = "Black Wolf Chest Armor",
+                icon = "T_ITEM_Black_Wolf_Chest",
+                kind = "blueprint",
+            },
+            {
+                label = "Black Wolf Feet Armor",
+                icon = "T_ITEM_Black_Wolf_Feet",
+                kind = "blueprint",
+            },
+            {
+                label = "Black Wolf Arm Armor",
+                icon = "T_ITEM_Black_Wolf_Arms",
+                kind = "blueprint",
+            },
+            {
+                label = "Black Wolf Legs Armor",
+                icon = "T_ITEM_Black_Wolf_Legs",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3017,6 +3417,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3027,6 +3428,8 @@ data.nodes = {
                 label = "Experimenting on and Locating Flora and Fauna",
                 icon = "T_ICON_MISSION_Research",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3061,6 +3464,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3076,6 +3480,8 @@ data.nodes = {
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3110,6 +3516,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Norex Liason in this Open World region, allowing Biomass to be traded for Creature Parts.",
@@ -3130,6 +3537,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3171,6 +3580,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "Laika",
         effect = "",
@@ -3186,6 +3596,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3220,6 +3632,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3229,6 +3642,13 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "Black Wolf Forest Module",
+                icon = "T_ITEM_MODULE_BOSS_Wolf",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3264,6 +3684,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3278,6 +3699,13 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandworm Desert Module",
+                icon = "T_ITEM_MODULE_BOSS_Sandworm",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3333,6 +3761,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3347,6 +3776,18 @@ data.nodes = {
                 name = "Extermination",
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
+            },
+        },
+        unlocks = {
+            {
+                label = "Scorpion Hedgehog",
+                icon = "ITEM_Scorpion_Hedgehog_Medium",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Pincer Trap",
+                icon = "ITEM_Scorpion_Trap_Medium",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3382,6 +3823,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3392,6 +3834,8 @@ data.nodes = {
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3426,6 +3870,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3441,6 +3886,8 @@ data.nodes = {
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3475,6 +3922,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3485,6 +3933,8 @@ data.nodes = {
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3519,6 +3969,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3529,6 +3980,8 @@ data.nodes = {
                 label = "Experimenting on and Locating Flora and Fauna",
                 icon = "T_ICON_MISSION_Research",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3563,6 +4016,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 6,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3573,6 +4027,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3607,6 +4063,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3616,6 +4073,33 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandworm Head Armor",
+                icon = "ITEM_Scale_Head",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Chest Armor",
+                icon = "ITEM_Scale_Chest",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Arms Armor",
+                icon = "ITEM_Scale_Arms",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Leg Armor",
+                icon = "ITEM_Scale_Legs",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Feet Armor",
+                icon = "ITEM_Scale_Feet",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3658,6 +4142,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3668,6 +4153,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3702,6 +4189,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3712,6 +4200,8 @@ data.nodes = {
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3746,6 +4236,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3756,6 +4247,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3790,6 +4283,7 @@ data.nodes = {
         duration_days = 21,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3800,6 +4294,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -3834,6 +4330,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "",
         effect = "",
@@ -3843,6 +4340,18 @@ data.nodes = {
                 name = "Extermination",
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandworm Arrow",
+                icon = "ITEM_Worm_Arrow",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Bow",
+                icon = "ITEM_Sandworm_Bow",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3878,6 +4387,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "",
         effect = "",
@@ -3892,6 +4402,18 @@ data.nodes = {
                 name = "Delivery",
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
+            },
+        },
+        unlocks = {
+            {
+                label = "+2 talent points",
+                icon = "T_Icon_Talents",
+                kind = "talent",
+            },
+            {
+                label = "Sandworm Plating Attachment",
+                icon = "T_ITEM_AttArmor_Sandworm",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -3934,6 +4456,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "",
         feature = "",
         effect = "",
@@ -3949,6 +4472,8 @@ data.nodes = {
                 label = "Good Quality of Exotics to Extract",
                 icon = "T_ICON_MISSION_Exotics",
             },
+        },
+        unlocks = {
         },
         rewards = {
         },
@@ -3976,6 +4501,7 @@ data.nodes = {
         duration_days = 30,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "",
         effect = "",
@@ -3991,6 +4517,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4032,6 +4560,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "",
         effect = "",
@@ -4041,6 +4570,28 @@ data.nodes = {
                 name = "Research",
                 label = "Experimenting on and Locating Flora and Fauna",
                 icon = "T_ICON_MISSION_Research",
+            },
+        },
+        unlocks = {
+            {
+                label = "Caveworm Knife",
+                icon = "ITEM_Caveworm_Knife",
+                kind = "blueprint",
+            },
+            {
+                label = "Caveworm Spear",
+                icon = "ITEM_Caveworm_Spear",
+                kind = "blueprint",
+            },
+            {
+                label = "Caveworm Throwing Knife",
+                icon = "ITEM_ThrowingKnife_Caveworm",
+                kind = "blueprint",
+            },
+            {
+                label = "Caveworm Javelin",
+                icon = "ITEM_Javelin_Caveworm",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4083,6 +4634,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "",
         effect = "",
@@ -4098,6 +4650,8 @@ data.nodes = {
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4124,7 +4678,7 @@ data.nodes = {
         y = 342,
         w = 150,
         h = 165,
-        image = "T_Prospect_PROSTORY_1_Large",
+        image = "T_Prospect_PROSTORY_1_Small",
         desc = "INVESTIGATE A DISTRESS CALL",
         flavour = "//OPERATOR: UDA // BIOME: Grassy Plains // BACKGROUND: The Operator has received a distress signal in the surrounding area. // MISSION: Investigate the call and report your findings. //TERMS: Flat fee. This section of the Terrazone is exempt from Contractor Insurance claims, proceed with caution.",
         biome = "Grassy Plains",
@@ -4139,6 +4693,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "New Frontiers",
         effect = "",
@@ -4154,6 +4709,8 @@ data.nodes = {
                 label = "Planting and Farming of Various Plants",
                 icon = "T_ICON_MISSION_Farming",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4195,6 +4752,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Cultivation Specialist in this Open World region, allowing Crops to be traded for Ren.",
@@ -4215,6 +4773,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4241,7 +4801,7 @@ data.nodes = {
         y = 342,
         w = 150,
         h = 165,
-        image = "T_Prospect_PROSTORY_2_Large",
+        image = "T_Prospect_PROSTORY_2_Small",
         desc = "CAPTURE A THIEF",
         flavour = "//OPERATOR: Group 15 // BIOME: Grassy Plains // BACKGROUND: The Operator has sent out a call to all local contractors to conduct a search for a suspected criminal. // MISSION: Search the area for any trace of the suspect and send all evidence back to the Operator via O.E.S. //TERMS: Flat fee. This section of the Terrazone is exempt from Contractor Insurance claims, proceed with caution.",
         biome = "Grassy Plains",
@@ -4256,6 +4816,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "New Frontiers",
         effect = "",
@@ -4266,6 +4827,8 @@ data.nodes = {
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4307,6 +4870,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "New Frontiers",
         effect = "",
@@ -4327,6 +4891,8 @@ data.nodes = {
                 label = "Collection of Ore and Minerals",
                 icon = "T_ICON_MISSION_Mining",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4368,6 +4934,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Fisheries Officer in this Open World region, allowing Fish to be traded for Ren.",
@@ -4388,6 +4955,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4439,6 +5008,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "New Frontiers",
         effect = "",
@@ -4448,6 +5018,13 @@ data.nodes = {
                 name = "Stockpile",
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
+            },
+        },
+        unlocks = {
+            {
+                label = "Epoxy",
+                icon = "T_ITEM_Epoxy",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4490,6 +5067,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "New Frontiers",
         effect = "",
@@ -4499,6 +5077,13 @@ data.nodes = {
                 name = "Construction",
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
+            },
+        },
+        unlocks = {
+            {
+                label = "Hammerhead Grenade",
+                icon = "T_ITEM_Slug_Grenade",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4526,7 +5111,7 @@ data.nodes = {
         y = 342,
         w = 150,
         h = 165,
-        image = "T_Prospect_PROSTORY_3_Large",
+        image = "T_Prospect_PROSTORY_3_Small",
         desc = "FOLLOW THE THIEF'S TRAIL",
         flavour = "//OPERATOR: Group 15 // BIOME: The Pillars // BACKGROUND: The Operator has received new information regarding the suspected criminal. // MISSION: Follow the latest trail of the suspect and send all evidence back to the Operator via O.E.S. //TERMS: Flat fee. This section of the Terrazone is exempt from Contractor Insurance claims, proceed with caution.",
         biome = "The Pillars",
@@ -4541,6 +5126,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "New Frontiers",
         effect = "",
@@ -4550,6 +5136,13 @@ data.nodes = {
                 name = "Scan",
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
+            },
+        },
+        unlocks = {
+            {
+                label = "Hammerhead Axe",
+                icon = "T_ITEM_Slug_Axe",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4602,6 +5195,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Predator Control Specialist in this Open World region, allowing Vestiges to be traded for Ren.",
@@ -4617,6 +5211,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4658,6 +5254,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "New Frontiers",
         effect = "",
@@ -4672,6 +5269,13 @@ data.nodes = {
                 name = "Construction",
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
+            },
+        },
+        unlocks = {
+            {
+                label = "Hammerhead Slime Attachment",
+                icon = "T_ITEM_AttArmor_Hammerhead",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4699,7 +5303,7 @@ data.nodes = {
         y = 342,
         w = 150,
         h = 165,
-        image = "T_Prospect_PROSTORY_4_Large",
+        image = "T_Prospect_PROSTORY_4_Small",
         desc = "LOCATE THE MISSING AGENTS",
         flavour = "//OPERATOR: Group 15 // BIOME: Rolling Tundra // BACKGROUND: The Operator has received a missing persons report from one of their strike teams on-planet. // MISSION: Travel to the last known location of the team and ensure their safe return to orbit. //TERMS: Flat fee. This contract is considered Classified and may only be discussed with Group 15 handlers. Any deviation from this will result in immediate explusion from future missions with the Operator.",
         biome = "Rolling Tundra",
@@ -4714,6 +5318,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -4728,6 +5333,13 @@ data.nodes = {
                 name = "Delivery",
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
+            },
+        },
+        unlocks = {
+            {
+                label = "Lava Hunter Sickle",
+                icon = "T_ITEM_Lava_Hunter_Sickle",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4770,6 +5382,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Norex Liason in this Open World region, allowing Biomass to be traded for Creature Parts.",
@@ -4790,6 +5403,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4841,6 +5456,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "New Frontiers",
         effect = "",
@@ -4855,6 +5471,23 @@ data.nodes = {
                 name = "Fishing",
                 label = "Finding and Catching Fish",
                 icon = "T_ICON_MISSION_Fishing",
+            },
+        },
+        unlocks = {
+            {
+                label = "Hammerhead Trophy Coil",
+                icon = "T_ITEM_Slug_Trophy_Coil",
+                kind = "blueprint",
+            },
+            {
+                label = "Hammerhead Trophy Habitat",
+                icon = "T_ITEM_Slug_Trophy_Habitat",
+                kind = "blueprint",
+            },
+            {
+                label = "Hammerhead Vial Trophy",
+                icon = "T_ITEM_Slug_Trophy_Vial",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -4882,7 +5515,7 @@ data.nodes = {
         y = 342,
         w = 150,
         h = 165,
-        image = "T_Prospect_PROSTORY_5_Large",
+        image = "T_Prospect_PROSTORY_5_Small",
         desc = "INFILTRATE THE THIEF'S SAFEHOUSE",
         flavour = "//OPERATOR: Group 15 // BIOME: Marshlands // BACKGROUND: The Operator has received intel on the wanted criminal's most recent location. // MISSION: Infiltrate the criminal's safehouse and send all evidence back to the Operator via O.E.S. Permission to eliminate the target has been granted by Group 15 authorities. //TERMS: Flat fee. This contract is considered Classified and may only be discussed with your exclusive Group 15 handler. Any deviation from this will result in immediate explusion from future missions with the Operator.",
         biome = "Marshlands",
@@ -4897,6 +5530,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -4907,6 +5541,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4948,6 +5584,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Ursa",
         effect = "Unlocks the Wildlife Trader in this Open World region, allowing Creatures to be traded for Ren.",
@@ -4963,6 +5600,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -4989,7 +5628,7 @@ data.nodes = {
         y = 205,
         w = 150,
         h = 165,
-        image = "T_Prospect_Desert_GroupBase01_Large",
+        image = "T_Prospect_Desert_GroupBase01_Small",
         desc = "LOCATE THE FORWARD SCIENCE TEAM",
         flavour = "//OPERATOR: UDA // BIOME: Null Sector // BACKGROUND: Investigate an uncharted area for signs of a lost research team. // MISSION: Locate the missing scientists and assist them in returning to safety. //TERMS: This area is unmapped, and was until recently deemed too dangerous for human traversal. Proceed with caution, the UDA takes no responsibility for contractor safety. ",
         biome = "Null Sector",
@@ -5004,6 +5643,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5018,6 +5658,23 @@ data.nodes = {
                 name = "Recon",
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
+            },
+        },
+        unlocks = {
+            {
+                label = "Lava Hunter Throne",
+                icon = "T_ITEM_Lava_Hunter_Chair",
+                kind = "blueprint",
+            },
+            {
+                label = "Lava Hunter Display",
+                icon = "T_ITEM_Lava_Hunter_Feature",
+                kind = "blueprint",
+            },
+            {
+                label = "Lava Hunter Trophy",
+                icon = "T_ITEM_Lava_Hunter_Trophy",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5045,7 +5702,7 @@ data.nodes = {
         y = 480,
         w = 150,
         h = 165,
-        image = "T_Prospect_PROSTORY_6_Large",
+        image = "T_Prospect_PROSTORY_6_Small",
         desc = "ELIMINATE THE CRIMINAL",
         flavour = "//OPERATOR: Group 15 // BIOME: Basalt Expansion // BACKGROUND: The Operator has set a bounty on the terrorist disrupting their operations. // MISSION: Capture or eliminate the criminal using any force neccessary. //TERMS: Flat fee. This contract is considered Top Secret and may only be discussed with your exclusive Group 15 handler. Any deviation from this will result in immediate explusion from Icarus operations.",
         biome = "Basalt Expansion",
@@ -5060,6 +5717,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5074,6 +5732,18 @@ data.nodes = {
                 name = "Recon",
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
+            },
+        },
+        unlocks = {
+            {
+                label = "Broken Pottery",
+                icon = "T_ITEM_AlienFossil_Pottery",
+                kind = "blueprint",
+            },
+            {
+                label = "Decorative shell",
+                icon = "T_ITEM_AlienFossil_Conch",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5101,7 +5771,7 @@ data.nodes = {
         y = 30,
         w = 150,
         h = 165,
-        image = "T_Prospect_Arctic_HeavyFog01_Large",
+        image = "T_Prospect_Forest_Transport01_Small",
         desc = "RENDER URGENT AID",
         flavour = "//OPERATOR: African Assembly // BIOME: Ashlands // BACKGROUND: A team of prospectors were attempting to recover a vehicle left over from a terraforming construction site, and got the vehicle stranded broken down when they stumbled into the Ashlands. You need to render them urgent medical aid. // MISSION: Rescue stranded prospectors.",
         biome = "Ashlands",
@@ -5116,6 +5786,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5130,6 +5801,13 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "HEAL Device",
+                icon = "T_ITEM_Mission_Medical_Device",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5157,7 +5835,7 @@ data.nodes = {
         y = 380,
         w = 150,
         h = 165,
-        image = "T_Prospect_Desert_Expedition01_Large",
+        image = "T_Prospect_Forest_Transport01_Small",
         desc = "RESEARCH DELIVERY METHOD FOR NEW CHEMICAL COMPOUND",
         flavour = "//OPERATOR: Sinotai // BIOME: Ashlands // BACKGROUND: Additional testing has been approved in the isolated Ashlands region. // MISSION: Create chemical compound as guided, deploy and observe. //TERMS: Compound not confirmed safe for exposure. Contractor safety not guaranteed.",
         biome = "Ashlands",
@@ -5172,6 +5850,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "",
         effect = "",
@@ -5191,6 +5870,13 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Lava Hunter Volcanic Module",
+                icon = "T_ITEM_MODULE_BOSS_LavaHunter",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5218,7 +5904,7 @@ data.nodes = {
         y = 205,
         w = 150,
         h = 165,
-        image = "T_Prospect_Arctic_Storm01_Large",
+        image = "T_Prospect_Arctic_Storm01_Small",
         desc = "PUSH FORWARD TO RECOVER THE SCIENTISTS",
         flavour = "//OPERATOR: UDA // BIOME: Null Sector // BACKGROUND: Push forward into more uncharted territory to recover the forward science team. // MISSION: Locate the missing scientists and investigate what they encountered. //TERMS: This area is unmapped, and was until recently deemed too dangerous for human traversal. Proceed with caution, the UDA takes no responsibility for contractor safety. ",
         biome = "Null Sector",
@@ -5233,6 +5919,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5247,6 +5934,13 @@ data.nodes = {
                 name = "Recon",
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
+            },
+        },
+        unlocks = {
+            {
+                label = "Lava Hunter Bomber Mine",
+                icon = "T_ITEM_Lava_Hunter_Mine",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5274,7 +5968,7 @@ data.nodes = {
         y = 30,
         w = 150,
         h = 165,
-        image = "T_Prospect_Arctic_HeavyFog01_Large",
+        image = "T_Prospect_Forest_Transport01_Small",
         desc = "RESUPPLY THE RECOVERY CREW",
         flavour = "//OPERATOR: African Assembly // BIOME: Ashlands // BACKGROUND: The Recovery Team, now healed need assistance to help get the old mining truck moving. Render assistance as required. // MISSION: Delivery Supplies to the Recovery Crew.",
         biome = "Ashlands",
@@ -5289,6 +5983,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5303,6 +5998,13 @@ data.nodes = {
                 name = "Delivery",
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
+            },
+        },
+        unlocks = {
+            {
+                label = "Lava Hunter Scorch Attachment",
+                icon = "T_ITEM_AttTool_LavaHunter",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5330,7 +6032,7 @@ data.nodes = {
         y = 380,
         w = 150,
         h = 165,
-        image = "T_Prospect_Arctic_HeavyFog01_Large",
+        image = "T_Prospect_Forest_Transport01_Small",
         desc = "MONITOR AND RECORD LONE DRIFTER",
         flavour = "//OPERATOR: African Assembly // BIOME: Ice Sheet // BACKGROUND: A single drifter has been spotted in the Ice Sheet region. // MISSION: Construct monitoring pylon, await further instructions. //TERMS: Relative safety is assumed. Environment and wildlife dangers not factored.",
         biome = "Ice Sheet",
@@ -5345,6 +6047,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "",
         effect = "",
@@ -5359,6 +6062,13 @@ data.nodes = {
                 name = "Stockpile",
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
+            },
+        },
+        unlocks = {
+            {
+                label = "Hammerhead Swamp Module",
+                icon = "T_ITEM_MODULE_BOSS_Hammerhead",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5386,7 +6096,7 @@ data.nodes = {
         y = 205,
         w = 150,
         h = 165,
-        image = "T_Prospect_Cave_Lantern01_Large",
+        image = "T_Prospect_Arctic_Storm01_Small",
         desc = "LOCATED THE MISSING SCIENTIST DEEP IN THE NULL SECTOR",
         flavour = "//OPERATOR: UDA // BIOME: Null Sector // BACKGROUND: Push forward into more uncharted territory to recover the forward science team. // MISSION: Locate the missing scientists and investigate what they encountered. //TERMS: This area is unmapped, and was until recently deemed too dangerous for human traversal. Proceed with caution, the UDA takes no responsibility for contractor safety. ",
         biome = "Null Sector",
@@ -5401,6 +6111,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5410,6 +6121,13 @@ data.nodes = {
                 name = "Expedition",
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
+            },
+        },
+        unlocks = {
+            {
+                label = "+3 talent points",
+                icon = "T_Icon_Talents",
+                kind = "talent",
             },
         },
         rewards = {
@@ -5437,7 +6155,7 @@ data.nodes = {
         y = 30,
         w = 150,
         h = 165,
-        image = "T_Prospect_Arctic_HeavyFog01_Large",
+        image = "T_Prospect_Forest_Transport01_Small",
         desc = "RESCUE LOST PROSPECTORS",
         flavour = "//OPERATOR: African Assembly // BIOME: Ashlands // BACKGROUND: One of the team members previously incapacitated has recovered enough to tell the fate of two team members who left in search of help. They lost radio contact when the team became ill. You need to locate and recover them. // MISSION: Rescue stranded prospectors.",
         biome = "Ashlands",
@@ -5452,6 +6170,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "New Frontiers",
         effect = "",
@@ -5461,6 +6180,13 @@ data.nodes = {
                 name = "Delivery",
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
+            },
+        },
+        unlocks = {
+            {
+                label = "Lava Hunter Heated Backpack",
+                icon = "T_ITEM_Lava_Hunter_Backpack",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5503,6 +6229,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Styx",
         effect = "",
@@ -5518,6 +6245,8 @@ data.nodes = {
                 label = "Traversal to a New Area of the Region",
                 icon = "T_ICON_MISSION_Expedition",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -5562,11 +6291,14 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "",
         effect = "",
         prospect_key = "STYX_A_Research",
         types = {
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -5608,6 +6340,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Styx",
         effect = "",
@@ -5622,6 +6355,13 @@ data.nodes = {
                 name = "Extermination",
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
+            },
+        },
+        unlocks = {
+            {
+                label = "Black Wolf Wounding Attachment",
+                icon = "T_ITEM_AttTool_Wolf",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5664,6 +6404,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 24,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "Styx",
         effect = "",
@@ -5673,6 +6414,13 @@ data.nodes = {
                 name = "Construction",
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
+            },
+        },
+        unlocks = {
+            {
+                label = "Black Wolf Shield",
+                icon = "T_ITEM_Black_Wolf_Shield",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -5708,6 +6456,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Cultivation Specialist in this Open World region, allowing Crops to be traded for Ren.",
@@ -5728,6 +6477,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -5779,6 +6530,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -5793,6 +6545,13 @@ data.nodes = {
                 name = "Construction",
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
+            },
+        },
+        unlocks = {
+            {
+                label = "+2 talent points",
+                icon = "T_Icon_Talents",
+                kind = "talent",
             },
         },
         rewards = {
@@ -5835,6 +6594,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "Styx",
         effect = "Unlocks Shortcut between The Wall and Dry Ridge",
@@ -5850,6 +6610,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -5891,6 +6653,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Predator Control Specialist in this Open World region, allowing Vestiges to be traded for Ren.",
@@ -5906,6 +6669,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -5957,6 +6722,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -5967,6 +6733,8 @@ data.nodes = {
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6008,6 +6776,7 @@ data.nodes = {
         duration_days = 1,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6017,6 +6786,33 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Scorpion Head Armor",
+                icon = "ITEM_Scorpion_Head_Armor",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Chest Armor",
+                icon = "ITEM_Scorpion_Chest_Armor",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Legs Armor",
+                icon = "ITEM_Scorpion_Legs_Armor",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Arms Armor",
+                icon = "ITEM_Scorpion_Arms_Armor",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Feet Armor",
+                icon = "ITEM_Scorpion_Feet_Armor",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6059,6 +6855,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "Styx",
         effect = "Unlocks Shortcut between Enclosed Wood and Oasis",
@@ -6074,6 +6871,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6115,6 +6914,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 24,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6124,6 +6924,28 @@ data.nodes = {
                 name = "Construction",
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
+            },
+        },
+        unlocks = {
+            {
+                label = "Giant Scorpion Trophy",
+                icon = "T_ITEM_Scorpion_Boss_Trophy",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Seat",
+                icon = "T_ITEM_Scorpion_Boss_Trophy_Chair",
+                kind = "blueprint",
+            },
+            {
+                label = "Hanging Scorpion Trophy",
+                icon = "T_ITEM_Scorpion_Boss_Trophy_Hanging",
+                kind = "blueprint",
+            },
+            {
+                label = "Scorpion Tail Trophy",
+                icon = "T_ITEM_Scorpion_Boss_Trophy_Tail",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6166,6 +6988,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 6,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6181,6 +7004,8 @@ data.nodes = {
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6232,6 +7057,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6246,6 +7072,13 @@ data.nodes = {
                 name = "Stockpile",
                 label = "Large Scale Collection and Delivery of Resources",
                 icon = "T_ICON_MISSION_Stockpile",
+            },
+        },
+        unlocks = {
+            {
+                label = "Scorpion Fishing Rod",
+                icon = "T_ITEM_Scorpion_FishingRod",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6288,6 +7121,7 @@ data.nodes = {
         duration_days = 3,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6302,6 +7136,18 @@ data.nodes = {
                 name = "Research",
                 label = "Experimenting on and Locating Flora and Fauna",
                 icon = "T_ICON_MISSION_Research",
+            },
+        },
+        unlocks = {
+            {
+                label = "Caveworm Arrow",
+                icon = "ITEM_Caveworm_Arrow",
+                kind = "blueprint",
+            },
+            {
+                label = "Caveworm Bow",
+                icon = "ITEM_Caveworm_Bow",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6344,6 +7190,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Fisheries Officer in this Open World region, allowing Fish to be traded for Ren.",
@@ -6364,6 +7211,8 @@ data.nodes = {
                 label = "Construction of Buildings and/or Bases",
                 icon = "T_ICON_MISSION_Construction",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6405,6 +7254,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 24,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6415,6 +7265,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6449,6 +7301,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 24,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6463,6 +7316,28 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Sandworm Knife",
+                icon = "ITEM_Worm_Knife",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Spear",
+                icon = "ITEM_Worm_Spear",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Throwing Knife",
+                icon = "ITEM_ThrowingKnife_Sandworm",
+                kind = "blueprint",
+            },
+            {
+                label = "Sandworm Javelin",
+                icon = "ITEM_Javelin_Sandworm",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6498,6 +7373,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade1",
         feature = "Styx",
         effect = "Unlocks Shortcut between The Great River and Dry Ridge",
@@ -6513,6 +7389,8 @@ data.nodes = {
                 label = "Defending Scanners as they Map the Region",
                 icon = "T_ICON_MISSION_Scan",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6554,6 +7432,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Ursa",
         effect = "Unlocks the Wildlife Trader in this Open World region, allowing Creatures to be traded for Ren.",
@@ -6569,6 +7448,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6620,11 +7501,19 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 10,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade1",
         feature = "Styx",
         effect = "",
         prospect_key = "STYX_D_Recovery",
         types = {
+        },
+        unlocks = {
+            {
+                label = "Giant Scorpion Thorn Module",
+                icon = "T_ITEM_MODULE_BOSS_Scorpion",
+                kind = "blueprint",
+            },
         },
         rewards = {
             {
@@ -6666,6 +7555,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 5,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6680,6 +7570,13 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Giant Scorpion Thorns Attachment",
+                icon = "T_ITEM_AttArmor_Scorpion",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6722,6 +7619,7 @@ data.nodes = {
         duration_days = 10,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Styx",
         effect = "",
@@ -6742,6 +7640,8 @@ data.nodes = {
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6783,6 +7683,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 24,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade1",
         feature = "Styx",
         effect = "Unlocks Shortcut between Frozen Traverse and Ring Lake",
@@ -6803,6 +7704,8 @@ data.nodes = {
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6844,6 +7747,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 10,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "Styx",
         effect = "",
@@ -6854,6 +7758,8 @@ data.nodes = {
                 label = "Collection and Delivery of Items",
                 icon = "T_ICON_MISSION_Delivery",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -6895,6 +7801,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 5,
         duration_mins = 0,
+        short_duration = true,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -6904,6 +7811,23 @@ data.nodes = {
                 name = "Boss",
                 label = "Combat and Killing of Bosses",
                 icon = "T_ICON_MISSION_Dangerous",
+            },
+        },
+        unlocks = {
+            {
+                label = "Black Wolf Knife",
+                icon = "ITEM_Black_Wolf_Knife",
+                kind = "blueprint",
+            },
+            {
+                label = "Black Wolf Arrow",
+                icon = "ITEM_Black_Wolf_Arrow",
+                kind = "blueprint",
+            },
+            {
+                label = "Black Wolf Throwing Knife",
+                icon = "ITEM_ThrowingKnife_BlackWolf",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -6956,6 +7880,7 @@ data.nodes = {
         duration_days = 7,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Base",
         feature = "Dangerous Horizons",
         effect = "Unlocks the Norex Liason in this Open World region, allowing Biomass to be traded for Creature Parts.",
@@ -6976,6 +7901,8 @@ data.nodes = {
                 label = "Unlockable NPC Trader",
                 icon = "T_ICON_MISSION_NPC",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -7017,6 +7944,7 @@ data.nodes = {
         duration_days = 0,
         duration_hours = 3,
         duration_mins = 0,
+        short_duration = true,
         availability = "Base",
         feature = "Styx",
         effect = "",
@@ -7032,6 +7960,8 @@ data.nodes = {
                 label = "Scoping out and mapping a new Area",
                 icon = "T_ICON_MISSION_Recon",
             },
+        },
+        unlocks = {
         },
         rewards = {
             {
@@ -7073,6 +8003,7 @@ data.nodes = {
         duration_days = 2,
         duration_hours = 0,
         duration_mins = 0,
+        short_duration = false,
         availability = "Upgrade2",
         feature = "Styx",
         effect = "",
@@ -7087,6 +8018,13 @@ data.nodes = {
                 name = "Extermination",
                 label = "Combat and Killing of Creatures",
                 icon = "T_ICON_MISSION_Extermination",
+            },
+        },
+        unlocks = {
+            {
+                label = "Scorpion Crossbow",
+                icon = "T_ITEM_Scorpion_Crossbow",
+                kind = "blueprint",
             },
         },
         rewards = {
@@ -7188,14 +8126,12 @@ data.connections = {
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Desert_Recovery", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Riverlands_Construction", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Riverlands_Extermination", method = "XThenY" },
-    { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Riverlands_Extraction", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Riverlands_Research", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Riverlands_Scan", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_Riverlands_Stockpile", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_SQ_Norex", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Exploration", to = "Prospect_OLY_SQ_Wildlife", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Extermination", to = "Prospect_OLY_Riverlands_Stockpile_2", method = "XThenY" },
-    { from = "Prospect_OLY_Riverlands_Extraction", to = "Prospect_OLY_Arctic_Extraction", method = "XThenY" },
     { from = "Prospect_OLY_Riverlands_Scan", to = "Prospect_OLY_Riverlands_Delivery", method = "XThenY" },
     { from = "Prospect_Pro_A_Exploration", to = "Prospect_Pro_A_Extraction", method = "XThenY" },
     { from = "Prospect_Pro_A_Exploration", to = "Prospect_Pro_A_Stockpile", method = "XThenY" },
