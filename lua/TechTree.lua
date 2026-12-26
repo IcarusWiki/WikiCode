@@ -162,6 +162,8 @@ function p.render(frame)
         end
     end
 
+    core.add_search(wrapper)
+
     return tech_styles .. tostring(wrapper) .. '[[Category:Pages using TreeCore]]'
 end
 

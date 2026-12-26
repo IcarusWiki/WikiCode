@@ -320,8 +320,7 @@
     gap: 8px;
 }
 
-.iww-mission-tree-button,
-.iww-mission-tree-search-box {
+.iww-mission-tree-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -356,42 +355,10 @@
     text-transform: uppercase;
 }
 
-.iww-mission-tree-search-box {
+.iww-mission-tree-toolbar .iww-tree-search {
     position: relative;
-    gap: 4px;
-    padding: 3px;
-}
-
-.iww-mission-tree-search-box .iww-mission-tree-button {
-    min-width: 28px;
-    height: 28px;
-    font-size: 18px;
-}
-
-.iww-mission-tree-search input {
-    width: 150px;
-    height: 28px;
-    padding: 0 8px;
-    border: 0;
-    background: var(--iww-tree-art-base);
-    color: var(--iww-tree-art-text);
-    font: inherit;
-    font-weight: 600;
-}
-
-.iww-mission-tree-search-status {
-    position: absolute;
-    right: 0;
-    bottom: 100%;
-    margin-bottom: 6px;
-    padding: 3px 8px;
-    background: var(--iww-tree-art-base);
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.iww-mission-tree-search-status:empty {
-    display: none;
+    right: auto;
+    bottom: auto;
 }
 
 /* =====================================================================

@@ -175,11 +175,7 @@ local function add_toolbar(parent)
     add_button(toolbar, "iww-mission-tree-zoom-out", "&minus;", "Zoom out")
     add_button(toolbar, "iww-mission-tree-zoom-in", "+", "Zoom in")
 
-    local box = toolbar:tag("div"):addClass("iww-mission-tree-search-box")
-    box:tag("span"):addClass("iww-mission-tree-search")
-    box:tag("span"):addClass("iww-mission-tree-search-status"):attr("aria-live", "polite")
-    add_button(box, "iww-mission-tree-search-clear", "&times;", "Clear search")
-
+    core.add_search(toolbar)
     add_button(toolbar, "iww-mission-tree-back-button", "Back", "Back to the maps")
 end
 

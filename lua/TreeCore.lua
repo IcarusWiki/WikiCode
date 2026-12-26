@@ -310,6 +310,16 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
     return true
 end
 
+--- Add the search box. common.js puts the text field in it and hides it until then.
+function core.add_search(parent)
+    local box = parent:tag("div"):addClass("iww-tree-search")
+    box:tag("span"):addClass("iww-tree-search-field")
+    box:tag("span"):addClass("iww-tree-search-clear")
+        :attr("role", "button"):attr("tabindex", "0"):attr("aria-label", "Clear search")
+        :wikitext("&times;")
+    box:tag("span"):addClass("iww-tree-search-status"):attr("aria-live", "polite")
+end
+
 -- -- Parts of a node ------------------------------------------------------
 
 --- Add a small picture on top of a node, such as the symbol of a DLC.
