@@ -1,17 +1,16 @@
 """Run with: python -m pytest tests"""
 
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tables")]
 
-import generate_ore_data as ores
+import ores
+from game_data import GameFiles
 
 GAME_FILES = ROOT.parent / "Data" / "InGameFiles"
 
@@ -48,7 +47,7 @@ def write_game_files(folder, distribution, item_name="Iron Ore"):
         file = folder / path
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(json.dumps({"Rows": rows}), encoding="utf-8")
-    return folder
+    return GameFiles(folder)
 
 
 def test_adds_up_normal_and_dense_nodes_and_sorts(tmp_path):
@@ -81,19 +80,6 @@ def test_stops_on_data_it_does_not_understand(tmp_path, distribution, message):
         ores.read_ore_lists(write_game_files(tmp_path, distribution))
 
 
-def test_failure_keeps_the_last_good_file(tmp_path):
-    game = write_game_files(tmp_path / "game", {"Elysium_Tundra": {"Random_Normal": 5}})
-    out = tmp_path / "out"
-    out.mkdir()
-    (out / "OreDistributionData.lua").write_text("last good version")
-    result = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "generate_ore_data.py"), "--in-dir", str(game), "--out-dir", str(out)],
-        capture_output=True, text=True,
-    )
-    assert result.returncode == 1 and "Random_Normal" in result.stderr
-    assert (out / "OreDistributionData.lua").read_text() == "last good version"
-
-
 def test_lua_escapes_names():
     text = ores.lua_module({"Elysium_Tundra": [('Quote " Ore', 2.5)]})
     assert '["Elysium_Tundra"] = { { "Quote \\" Ore", 2.5 } },' in text
@@ -102,7 +88,7 @@ def test_lua_escapes_names():
 
 @pytest.mark.skipif(not GAME_FILES.is_dir(), reason="needs IcarusWiki/Data next to this repo")
 def test_real_game_files():
-    lists = ores.read_ore_lists(GAME_FILES)
+    lists = ores.read_ore_lists(GameFiles(GAME_FILES))
     assert lists["Underwater"] == [("Limestone", 25)]
     assert [name for name, _ in lists["Prometheus_Arctic_Caves"]][-3:] == ["Copper Ore", "Platinum Ore", "Titanium Ore"]
     assert not any(name.startswith("Arkadia") for name in lists)

@@ -1,0 +1,12 @@
+{
+    "Weather": {
+        "script": "weather",
+        "file": "generated/tables/Weather.lua",
+        "page": "Module:GameTable/Weather"
+    },
+    "Ores": {
+        "script": "ores",
+        "file": "generated/OreDistributionData.lua",
+        "page": "Module:OreDistribution/Data"
+    }
+}

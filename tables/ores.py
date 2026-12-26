@@ -1,42 +1,26 @@
-#!/usr/bin/env python3
-"""
-Generate generated/OreDistributionData.lua: how often each ore occurs in the game's ore lists.
+"""How often each ore occurs in the game's ore lists, for Module:OreDistribution.
 
 Every ore node on a map names one of these lists, for example Elysium_Tundra_Caves.
-Module:OreDistribution shows them on the wiki.
-
-Usage:
-    python scripts/generate_ore_data.py --in-dir ../Data/InGameFiles --out-dir ./generated
 """
 
 from __future__ import annotations
 
-import argparse
-import json
 import re
-import sys
-from pathlib import Path
 
+from game_data import GameFiles
 from generate_tree_data import lua_string, parse_nsloctext
-
-OUT_FILE = "OreDistributionData.lua"
 
 # The lists of the maps on the wiki. The game files can already hold lists of maps that aren't released yet;
 # add a map's prefix here when the wiki gets the map.
 LIST_PREFIXES = ("Conifer_", "Desert_", "Arctic_", "Prometheus_", "Elysium_", "Underwater")
 
 
-def load_rows(game_files: Path, path: str) -> dict[str, dict]:
-    table = json.loads((game_files / path).read_text(encoding="utf-8"))
-    return {row["Name"]: row for row in table["Rows"]}
-
-
-def read_ore_names(game_files: Path) -> dict[str, str]:
+def read_ore_names(game: GameFiles) -> dict[str, str]:
     """Return the display name of the item that each kind of ore node gives."""
-    nodes = load_rows(game_files, "World/D_VoxelSetupData.json")
-    templates = load_rows(game_files, "Items/D_ItemTemplate.json")
-    statics = load_rows(game_files, "Items/D_ItemsStatic.json")
-    itemables = load_rows(game_files, "Traits/D_Itemable.json")
+    nodes = game.rows("World/D_VoxelSetupData.json")
+    templates = game.rows("Items/D_ItemTemplate.json")
+    statics = game.rows("Items/D_ItemsStatic.json")
+    itemables = game.rows("Traits/D_Itemable.json")
 
     def follow(rows: dict[str, dict], name: str, field: str) -> str:
         return rows.get(name, {}).get(field, {}).get("RowName", "")
@@ -49,11 +33,11 @@ def read_ore_names(game_files: Path) -> dict[str, str]:
     return names
 
 
-def read_ore_lists(game_files: Path) -> dict[str, list[tuple[str, float]]]:
+def read_ore_lists(game: GameFiles) -> dict[str, list[tuple[str, float]]]:
     """Return each list's ores with their weights, most frequent first. Normal and dense nodes are added up."""
-    names = read_ore_names(game_files)
+    names = read_ore_names(game)
     lists = {}
-    for list_name, row in load_rows(game_files, "World/D_VoxelDistributionRegion.json").items():
+    for list_name, row in game.rows("World/D_VoxelDistributionRegion.json").items():
         if not list_name.startswith(LIST_PREFIXES):
             continue
         weights: dict[str, float] = {}
@@ -89,21 +73,5 @@ def lua_module(lists: dict[str, list[tuple[str, float]]]) -> str:
     return "\n".join([*lines, "}", "", "return data", ""])
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate the ore distribution data for the wiki.")
-    parser.add_argument("--in-dir", type=Path, required=True, help="The InGameFiles folder of IcarusWiki/Data")
-    parser.add_argument("--out-dir", type=Path, required=True)
-    args = parser.parse_args()
-    try:
-        text = lua_module(read_ore_lists(args.in_dir))
-    except (OSError, ValueError, KeyError) as exc:
-        print(f"::error::The ore distribution was not updated: {exc}", file=sys.stderr)
-        return 1
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    (args.out_dir / OUT_FILE).write_text(text, encoding="utf-8", newline="\n")
-    print(f"Wrote {args.out_dir / OUT_FILE}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+def lua(game: GameFiles) -> str:
+    return lua_module(read_ore_lists(game))
