@@ -241,6 +241,16 @@ data.nodes = {
         x = 2530,
         y = 410,
         desc = "Uses advanced medical technology to provide chemicals directly into the bloodstream to promote recovery.",
+        item = "Bulky_Armor_Arms",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 75 },
+        },
     },
     ["Workshop_Bulky_Armor_Chest"] = {
         name = "Stabilization Chest Armor ",
@@ -249,6 +259,16 @@ data.nodes = {
         x = 2390,
         y = 410,
         desc = "Uses advanced medical technology to provide chemicals directly into the bloodstream to promote recovery.",
+        item = "Bulky_Armor_Chest",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 75 },
+        },
     },
     ["Workshop_Bulky_Armor_Feet"] = {
         name = "Stabilization Feet Armor",
@@ -257,6 +277,16 @@ data.nodes = {
         x = 2830,
         y = 410,
         desc = "Uses advanced medical technology to provide chemicals directly into the bloodstream to promote recovery.",
+        item = "Bulky_Armor_Feet",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 75 },
+        },
     },
     ["Workshop_Bulky_Armor_Head"] = {
         name = "Stabilization Head Armor ",
@@ -265,6 +295,16 @@ data.nodes = {
         x = 2610,
         y = 290,
         desc = "Uses advanced medical technology to provide chemicals directly into the bloodstream to promote recovery.",
+        item = "Bulky_Armor_Head",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 75 },
+        },
     },
     ["Workshop_Bulky_Armor_Legs"] = {
         name = "Stabilization Leg Armor",
@@ -273,6 +313,16 @@ data.nodes = {
         x = 2690,
         y = 410,
         desc = "Uses advanced medical technology to provide chemicals directly into the bloodstream to promote recovery.",
+        item = "Bulky_Armor_Legs",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 75 },
+        },
     },
     ["Workshop_Carbon_Arms"] = {
         name = "Naneo Arms Armor",
@@ -281,6 +331,13 @@ data.nodes = {
         x = 130,
         y = 410,
         desc = "High strength, lightweight graphene nano-lattice armor from Norex.",
+        item = "Carbon_Arms",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Arms_Alpha"] = {
         name = "ST-700 Arms Armor",
@@ -289,6 +346,15 @@ data.nodes = {
         x = 870,
         y = 410,
         desc = "A lightweight piece of armor designed with stealth and movement in mind.",
+        item = "Carbon_Arms_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Arms_Beta"] = {
         name = "CX-400 Arms Armor",
@@ -297,6 +363,15 @@ data.nodes = {
         x = 490,
         y = 10,
         desc = "The latest technology designed to assist with mining and felling.",
+        item = "Carbon_Arms_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Chest"] = {
         name = "Naneo Chest Armor",
@@ -305,6 +380,13 @@ data.nodes = {
         x = 10,
         y = 410,
         desc = "High strength, lightweight graphene nano-lattice armor from Norex.",
+        item = "Carbon_Chest",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Chest_Alpha"] = {
         name = "ST-700 Chest Armor",
@@ -313,6 +395,15 @@ data.nodes = {
         x = 750,
         y = 410,
         desc = "A lightweight piece of armor designed with stealth and movement in mind.",
+        item = "Carbon_Chest_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Chest_Beta"] = {
         name = "CX-400 Chest Armor",
@@ -321,6 +412,15 @@ data.nodes = {
         x = 370,
         y = 10,
         desc = "The latest technology designed to assist with mining and felling.",
+        item = "Carbon_Chest_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Feet"] = {
         name = "Naneo Feet Armor",
@@ -329,6 +429,13 @@ data.nodes = {
         x = 370,
         y = 410,
         desc = "High strength, lightweight graphene nano-lattice armor from Norex.",
+        item = "Carbon_Feet",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Feet_Alpha"] = {
         name = "ST-700 Feet Armor",
@@ -337,6 +444,15 @@ data.nodes = {
         x = 1150,
         y = 410,
         desc = "A lightweight piece of armor designed with stealth and movement in mind.",
+        item = "Carbon_Feet_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Feet_Beta"] = {
         name = "CX-400 Feet Armor",
@@ -345,6 +461,15 @@ data.nodes = {
         x = 770,
         y = 10,
         desc = "The latest technology designed to assist with mining and felling.",
+        item = "Carbon_Feet_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Head"] = {
         name = "Naneo Head Armor",
@@ -353,6 +478,13 @@ data.nodes = {
         x = 190,
         y = 210,
         desc = "High strength, lightweight graphene nano-lattice armor from Norex.",
+        item = "Carbon_Head",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Helmet_Alpha"] = {
         name = "ST-700 Head Armor",
@@ -361,6 +493,15 @@ data.nodes = {
         x = 950,
         y = 290,
         desc = "A lightweight piece of armor designed with stealth and movement in mind.",
+        item = "Carbon_Head_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Helmet_Beta"] = {
         name = "CX-400 Head Armor",
@@ -369,6 +510,15 @@ data.nodes = {
         x = 570,
         y = 130,
         desc = "The latest technology, designed to assist with mining and felling.",
+        item = "Carbon_Head_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Legs"] = {
         name = "Naneo Legs Armor",
@@ -377,6 +527,13 @@ data.nodes = {
         x = 250,
         y = 410,
         desc = "High strength, lightweight graphene nano-lattice armor from Norex.",
+        item = "Carbon_Legs",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Legs_Alpha"] = {
         name = "ST-700 Legs Armor",
@@ -385,6 +542,15 @@ data.nodes = {
         x = 1030,
         y = 410,
         desc = "A lightweight piece of armor designed with stealth and movement in mind.",
+        item = "Carbon_Legs_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Legs_Beta"] = {
         name = "CX-400 Legs Armor",
@@ -393,6 +559,15 @@ data.nodes = {
         x = 650,
         y = 10,
         desc = "The latest technology designed to assist with mining and felling.",
+        item = "Carbon_Legs_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Carbon_Reroute"] = {
         name = "",
@@ -409,6 +584,15 @@ data.nodes = {
         x = 1270,
         y = 10,
         desc = "This tactical armor provides an increase to sprint speed and stamina.",
+        item = "Larkwell_Armor_Alpha_Arms",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Alpha_Chest"] = {
         name = "Tachyon Chest Armor",
@@ -417,6 +601,15 @@ data.nodes = {
         x = 1150,
         y = 10,
         desc = "This tactical armor provides an increase to sprint speed and stamina.",
+        item = "Larkwell_Armor_Alpha_Chest",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Alpha_Feet"] = {
         name = "Tachyon Feet Armor",
@@ -425,6 +618,15 @@ data.nodes = {
         x = 1590,
         y = 10,
         desc = "This tactical armor provides an increase to sprint speed and stamina.",
+        item = "Larkwell_Armor_Alpha_Feet",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Alpha_Head"] = {
         name = "Tachyon Head Armor",
@@ -433,6 +635,15 @@ data.nodes = {
         x = 1350,
         y = 130,
         desc = "This tactical armor provides an increase to sprint speed and stamina.",
+        item = "Larkwell_Armor_Alpha_Head",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Alpha_Legs"] = {
         name = "Tachyon Legs Armor",
@@ -441,6 +652,15 @@ data.nodes = {
         x = 1450,
         y = 10,
         desc = "This tactical armor provides an increase to sprint speed and stamina.",
+        item = "Larkwell_Armor_Alpha_Legs",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Black_Arms"] = {
         name = "Beastmaster Arm Armor",
@@ -449,6 +669,15 @@ data.nodes = {
         x = 1670,
         y = 410,
         desc = "Part of an armor set designed for fighting alongside your creature companions.",
+        item = "Larkwell_Armor_Black_Arms",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Black_Chest"] = {
         name = "Beastmaster Chest Armor",
@@ -457,6 +686,15 @@ data.nodes = {
         x = 1550,
         y = 410,
         desc = "Part of an armor set designed for fighting alongside your creature companions.",
+        item = "Larkwell_Armor_Black_Chest",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Black_Feet"] = {
         name = "Beastmaster Feet Armor",
@@ -465,6 +703,15 @@ data.nodes = {
         x = 1950,
         y = 410,
         desc = "Part of an armor set designed for fighting alongside your creature companions.",
+        item = "Larkwell_Armor_Black_Feet",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Black_Head"] = {
         name = "Beastmaster Head Armor",
@@ -473,6 +720,15 @@ data.nodes = {
         x = 1750,
         y = 290,
         desc = "Part of an armor set designed for fighting alongside your creature companions.",
+        item = "Larkwell_Armor_Black_Head",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_Black_Legs"] = {
         name = "Beastmaster Leg Armor",
@@ -481,6 +737,15 @@ data.nodes = {
         x = 1830,
         y = 410,
         desc = "Part of an armor set designed for fighting alongside your creature companions.",
+        item = "Larkwell_Armor_Black_Legs",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 75 },
+        },
     },
     ["Workshop_Larkwell_Armor_White_Arms"] = {
         name = "Deepground Arm Armor",
@@ -489,6 +754,15 @@ data.nodes = {
         x = 2090,
         y = 10,
         desc = "Part of an armor set designed with the comforts of cave living in mind.",
+        item = "Larkwell_Armor_White_Arms",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Larkwell_Armor_White_Chest"] = {
         name = "Deepground Chest Armor",
@@ -497,6 +771,15 @@ data.nodes = {
         x = 1950,
         y = 10,
         desc = "Part of an armor set designed with the comforts of cave living in mind.",
+        item = "Larkwell_Armor_White_Chest",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Larkwell_Armor_White_Feet"] = {
         name = "Deepground Feet Armor",
@@ -505,6 +788,15 @@ data.nodes = {
         x = 2390,
         y = 10,
         desc = "Part of an armor set designed with the comforts of cave living in mind.",
+        item = "Larkwell_Armor_White_Feet",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Larkwell_Armor_White_Head"] = {
         name = "Deepground Head Armor",
@@ -513,6 +805,15 @@ data.nodes = {
         x = 2170,
         y = 130,
         desc = "Part of an armor set designed with the comforts of cave living in mind.",
+        item = "Larkwell_Armor_White_Head",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Larkwell_Armor_White_Legs"] = {
         name = "Deepground Leg Armor",
@@ -521,6 +822,15 @@ data.nodes = {
         x = 2250,
         y = 10,
         desc = "Part of an armor set designed with the comforts of cave living in mind.",
+        item = "Larkwell_Armor_White_Legs",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Axe_Inaris_Alpha"] = {
         name = "Inaris \"Dias\" Axe",
@@ -529,6 +839,13 @@ data.nodes = {
         x = 610,
         y = 290,
         desc = "An axe geared towards felling trees and chopping lumber",
+        item = "Meta_Axe_Inaris_Alpha",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Axe_Inaris_Bravo"] = {
         name = "Inaris \"Sali\" Axe",
@@ -537,6 +854,15 @@ data.nodes = {
         x = 1050,
         y = 290,
         desc = "Slightly lighter, but less durable",
+        item = "Meta_Axe_Inaris_Bravo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Axe_Inaris_Charlie"] = {
         name = "Inaris \"Ersa\" Axe",
@@ -545,6 +871,15 @@ data.nodes = {
         x = 1170,
         y = 10,
         desc = "A solid addition to your belt",
+        item = "Meta_Axe_Inaris_Charlie",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Axe_Inaris_Delta"] = {
         name = "Inaris \"Dawn\" Axe",
@@ -553,6 +888,15 @@ data.nodes = {
         x = 930,
         y = 10,
         desc = "A simple but efficient tool",
+        item = "Meta_Axe_Inaris_Delta",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Axe_Larkwell"] = {
         name = "Larkwell Martinez Axe",
@@ -561,6 +905,13 @@ data.nodes = {
         x = 610,
         y = 10,
         desc = "A well-honed, but less durable axe.",
+        item = "Meta_Axe_Larkwell",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Axe_Printed"] = {
         name = "MXC Axe",
@@ -569,6 +920,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A low grade 3D-printed metal axe.",
+        item = "Meta_Axe_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Axe_Shengong_Alpha"] = {
         name = "Shengong \"Heike\" Axe",
@@ -577,6 +935,13 @@ data.nodes = {
         x = 210,
         y = 290,
         desc = "A single-bit axe with 3D-printed handle and metallic head.",
+        item = "Meta_Axe_Shengong_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Axe_Shengong_Beta"] = {
         name = "Shengong \"Sen\" Axe",
@@ -585,6 +950,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "An efficient, if less than durable harvesting implement.",
+        item = "Meta_Axe_Shengong_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Axe_Shengong_Charlie"] = {
         name = "Shengong \"Lie\" Axe",
@@ -593,6 +965,15 @@ data.nodes = {
         x = 410,
         y = 150,
         desc = "A basic, but respectable felling tool.",
+        item = "Meta_Axe_Shengong_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Axe_Shengong_Echo"] = {
         name = "Shengong CY7 Axe",
@@ -601,6 +982,14 @@ data.nodes = {
         x = 1410,
         y = 150,
         desc = "A brand new take on the classic Prospector's Axe. The next generation of tools on Icarus.",
+        item = "Meta_Axe_Shengong_Echo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 150 },
+        },
     },
     ["Workshop_Axe_Shengong_Reroute"] = {
         name = "",
@@ -608,6 +997,7 @@ data.nodes = {
         tree = "Workshop_Axes",
         x = 710,
         y = 150,
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
         reroute = true,
     },
     ["Workshop_Archery_Backpack"] = {
@@ -617,6 +1007,15 @@ data.nodes = {
         x = 610,
         y = 290,
         desc = "Dedicated arrow storage, allowing faster reloading, swifter aiming and higher arrow speeds.",
+        item = "Basic_Quiver",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Backpack_Chef"] = {
         name = "Culinex Backpack",
@@ -625,6 +1024,15 @@ data.nodes = {
         x = 1010,
         y = 150,
         desc = "A handy backpack to cover all your cooking needs.",
+        item = "Chefs_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Backpack_Explorers"] = {
         name = "Explorer Backpack",
@@ -633,6 +1041,15 @@ data.nodes = {
         x = 1250,
         y = 290,
         desc = "A handy backpack to help you on your travels.",
+        item = "Explorers_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Backpack_Farmers"] = {
         name = "Cultivar Backpack",
@@ -641,6 +1058,15 @@ data.nodes = {
         x = 1010,
         y = 290,
         desc = "A handy backpack to cover all your farming needs.",
+        item = "Farmers_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Backpack_Hunter"] = {
         name = "Xenon Backpack",
@@ -649,6 +1075,15 @@ data.nodes = {
         x = 810,
         y = 150,
         desc = "A handy backpack to cover all your hunting needs.",
+        item = "Hunters_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
     },
     ["Workshop_Backpack_Medic"] = {
         name = "Biomore Backpack",
@@ -657,6 +1092,15 @@ data.nodes = {
         x = 610,
         y = 150,
         desc = "A handy backpack to cover all your medical needs.",
+        item = "Medic_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Backpack_Solar"] = {
         name = "Solar Backpack",
@@ -665,6 +1109,16 @@ data.nodes = {
         x = 1250,
         y = 10,
         desc = "While in sunny environments can charge any battery powered items contained within the inventory.",
+        item = "Solar_Backpack",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 150 },
+        },
     },
     ["Workshop_Backpack_Tech"] = {
         name = "Ion Backpack",
@@ -673,6 +1127,15 @@ data.nodes = {
         x = 1010,
         y = 10,
         desc = "A handy backpack to assist your creative endeavours.",
+        item = "Tech_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Larkwell_Backpack_Alpha"] = {
         name = "Larkwell Martinez Mercenary Backpack",
@@ -681,6 +1144,15 @@ data.nodes = {
         x = 210,
         y = 150,
         desc = "Provides excellent utilities for those who prefer a shotgun to a bow. ",
+        item = "Backpack_Larkwell_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Larkwell_Backpack_Beta"] = {
         name = "Larkwell Martinez Tactical Backpack ",
@@ -689,6 +1161,15 @@ data.nodes = {
         x = 410,
         y = 150,
         desc = "Provides a huge boost to your storage capacity.",
+        item = "Backpack_Larkwell_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Mining_Backpack"] = {
         name = "Gatherer's Backpack",
@@ -697,6 +1178,15 @@ data.nodes = {
         x = 610,
         y = 10,
         desc = "A reinforced backpack that greatly reduces the weight of ore and wood carried.",
+        item = "Mining_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Survival_Backpack"] = {
         name = "Survival Backpack",
@@ -705,6 +1195,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A backpack geared to help you survive in the wilderness",
+        item = "Survival_Backpack",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Biolab_Inhaler_Alphawolf"] = {
         name = "Regenerative Combat Inhaler",
@@ -713,6 +1210,15 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist your body with health and stamina regulation.",
+        item = "Meta_Biolab_Inhaler_AlphaWolf",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_Hammerhead"] = {
         name = "Noxious Mining Inhaler",
@@ -721,6 +1227,15 @@ data.nodes = {
         x = 330,
         y = 330,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals, assists with gathering ore.",
+        item = "Meta_Biolab_Inhaler_Hammerhead",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_IceMammoth"] = {
         name = "Cold Survival Inhaler",
@@ -729,6 +1244,15 @@ data.nodes = {
         x = 330,
         y = 10,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist your body with temperature regulation.",
+        item = "Meta_Biolab_Inhaler_IceMammoth",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_LavaHunter"] = {
         name = "Lava Survival Inhaler",
@@ -737,6 +1261,15 @@ data.nodes = {
         x = 330,
         y = 170,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist your body with molten magma.",
+        item = "Meta_Biolab_Inhaler_LavaHunter",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_RockGolem"] = {
         name = "Cave Survival Inhaler",
@@ -745,6 +1278,15 @@ data.nodes = {
         x = 170,
         y = 110,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist your body with cave tolerance, and grants additional stone",
+        item = "Meta_Biolab_Inhaler_RockGolem",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_Sandworm"] = {
         name = "Heat Survival Inhaler",
@@ -753,6 +1295,15 @@ data.nodes = {
         x = 10,
         y = 170,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist your body with temperature regulation.",
+        item = "Meta_Biolab_Inhaler_Sandworm",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_Scorpion"] = {
         name = "Defensive Combat Inhaler",
@@ -761,6 +1312,15 @@ data.nodes = {
         x = 10,
         y = 330,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist with surviving a wildlife attack.",
+        item = "Meta_Biolab_Inhaler_Scorpion",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Biolab_Inhaler_SwampApe"] = {
         name = "Noxious Logging Inhaler",
@@ -769,6 +1329,15 @@ data.nodes = {
         x = 170,
         y = 270,
         desc = "An inhaler that delivers a concentrated dose of UDA-approved chemicals which may assist gathering infected bark.",
+        item = "Meta_Biolab_Inhaler_SwampApe",
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Arrow_Inaris_Alpha"] = {
         name = "Inaris \"Aruda\" Arrow Bundle",
@@ -777,6 +1346,13 @@ data.nodes = {
         x = 910,
         y = 290,
         desc = "25 good value arrows, nothing less. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Inaris_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Arrow_Inaris_Bravo"] = {
         name = "Inaris \"Rouge\" Arrow Bundle",
@@ -785,6 +1361,14 @@ data.nodes = {
         x = 1090,
         y = 370,
         desc = "A set of 25 well engineered, lightweight arrows. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Inaris_Bravo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Inaris_Charlie"] = {
         name = "Inaris \"Biana\" Arrow Bundle",
@@ -793,6 +1377,14 @@ data.nodes = {
         x = 1250,
         y = 370,
         desc = "A set of 25 well engineered, lightweight arrows. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Inaris_Charlie",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Inaris_Delta"] = {
         name = "Inaris \"Netch\" Arrow Bundle",
@@ -801,6 +1393,14 @@ data.nodes = {
         x = 1410,
         y = 370,
         desc = "A set of 25 well engineered, lightweight arrows. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Inaris_Delta",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Larkwell_Ballistic"] = {
         name = "Larkwell Ballistic Arrow Bundle",
@@ -809,6 +1409,13 @@ data.nodes = {
         x = 1090,
         y = 210,
         desc = "A set of 25 arrows that explode on impact in addition to the damage from the initial hit. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Larkwell_Ballistic",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Arrow_Larkwell_Bleed"] = {
         name = "Larkwell Bleed Arrow Bundle",
@@ -817,6 +1424,13 @@ data.nodes = {
         x = 1410,
         y = 210,
         desc = "A set of 25 barbed arrows that cause bleeding, lasting 30s and dealing 3-7 damage per second. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Larkwell_Bleed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
     },
     ["Workshop_Arrow_Larkwell_Standard"] = {
         name = "Larkwell Arrow Bundle",
@@ -825,6 +1439,13 @@ data.nodes = {
         x = 910,
         y = 130,
         desc = "A set of 25 well engineered, lightweight arrows. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Larkwell_Standard",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Larkwell_Tazer"] = {
         name = "Larkwell Tazer Arrow Bundle",
@@ -833,6 +1454,13 @@ data.nodes = {
         x = 1250,
         y = 210,
         desc = "A set of 25 arrows that can slow its target for 4s, dealing 40-120 damage over that time period. The stronger the target, the more likely it is to resist the effects. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Larkwell_Tazer",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 125 },
+        },
     },
     ["Workshop_Arrow_Printed_Alpha"] = {
         name = "MXC Venom Arrow Bundle",
@@ -841,6 +1469,13 @@ data.nodes = {
         x = 410,
         y = 370,
         desc = "Five low-cost, metallic 3D printed arrows, spiked with poison refined from Icarus marine life. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Printed_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Printed_Beta"] = {
         name = "MXC Nerve Arrow Bundle",
@@ -849,6 +1484,13 @@ data.nodes = {
         x = 690,
         y = 370,
         desc = "Five arrows tipped with a rapid-action nerve agent that slows targets. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Printed_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Printed_Charlie"] = {
         name = "MXC Flange Arrow Bundle",
@@ -857,6 +1499,13 @@ data.nodes = {
         x = 550,
         y = 370,
         desc = "Five swiftly printed metal polymer arrows with micro-barbed heads, designed to inflict more lethal wounds. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Printed_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Arrow_Shengong"] = {
         name = "Shengong \"Wenhe\" Arrow Bundle",
@@ -865,6 +1514,13 @@ data.nodes = {
         x = 210,
         y = 290,
         desc = "25 arrows of decent quality, if unremarkable performance. 'CONSUME' to open bundle.",
+        item = "Meta_Arrow_Set_Shengong",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Bow_Larkwell"] = {
         name = "Larkwell Martinez Compound Bow",
@@ -873,6 +1529,15 @@ data.nodes = {
         x = 810,
         y = 10,
         desc = "A powerful, military-grade Compound Bow.",
+        item = "Meta_Bow_Larkwell",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Bow_Shengong_Alpha"] = {
         name = "Shengong \"Jijing\" Bow",
@@ -881,6 +1546,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "An affordable, reliable and efficient bow with acceptable performance.",
+        item = "Meta_Bow_Shengong_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Bow_Shengong_Beta"] = {
         name = "Shengong \"Ji\" Bow",
@@ -889,6 +1561,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "A powerful, if not especially durable recurve design.",
+        item = "Meta_Bow_Shengong_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Bow_Shengong_Charlie"] = {
         name = "Shengong \"Zhang Hu\" Bow",
@@ -897,6 +1576,15 @@ data.nodes = {
         x = 510,
         y = 10,
         desc = "Decently accurate, modestly priced.",
+        item = "Meta_Bow_Shengong_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Bow_Shengong_Delta"] = {
         name = "Shengong HS2 Bow",
@@ -905,6 +1593,15 @@ data.nodes = {
         x = 1110,
         y = 10,
         desc = "A brand new take on the classic Prospector's Bow. The next generation of tools on Icarus.",
+        item = "Meta_Bow_Shengong_Delta",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Bow_Shengong_Echo"] = {
         name = "Shengong CZ4 Bow",
@@ -913,6 +1610,14 @@ data.nodes = {
         x = 1410,
         y = 10,
         desc = "A brand new take on the classic Prospector's Bow. The next generation of tools on Icarus.",
+        item = "Meta_Bow_Shengong_Echo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 150 },
+        },
     },
     ["Workshop_AntiRadiation"] = {
         name = "Anti-Radiation Injection",
@@ -921,6 +1626,14 @@ data.nodes = {
         x = 630,
         y = 310,
         desc = "Instantly removes a large amount of Radiation Exposure.",
+        item = "AntiRadiation_Injection",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Antibiotic_Vaccine_Alpha"] = {
         name = "Antibiotic Vaccine I",
@@ -929,6 +1642,13 @@ data.nodes = {
         x = 1250,
         y = 450,
         desc = "Provides temporary immunity to a range of infections commonly encountered on Icarus, including cave sickness and infected wounds.",
+        item = "Meta_Antibiotic_Vaccine_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Antibiotic_Vaccine_Beta"] = {
         name = "Antibiotic Vaccine II",
@@ -937,6 +1657,14 @@ data.nodes = {
         x = 1410,
         y = 450,
         desc = "Provides temporary immunity to a range of infections commonly encountered on Icarus, including cave sickness and infected wounds.",
+        item = "Meta_Antibiotic_Vaccine_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Antibiotic_Vaccine_Charlie"] = {
         name = "Antibiotic Vaccine III",
@@ -945,6 +1673,15 @@ data.nodes = {
         x = 1410,
         y = 310,
         desc = "Provides extended immunity to a range of infections commonly encountered on Icarus, including cave sickness and infected wounds.",
+        item = "Meta_Antibiotic_Vaccine_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
     },
     ["Workshop_Antiparasitic_Vaccine_Alpha"] = {
         name = "Anti-parasitic Vaccine I",
@@ -953,6 +1690,13 @@ data.nodes = {
         x = 870,
         y = 10,
         desc = "Temporary, heavyweight prevention against festering wounds, dysentry and other parasites.",
+        item = "Meta_Antiparasitic_Vaccine_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Antiparasitic_Vaccine_Beta"] = {
         name = "Anti-parasitic Vaccine II",
@@ -961,6 +1705,14 @@ data.nodes = {
         x = 1030,
         y = 10,
         desc = "Temporary, heavyweight prevention against festering wounds, dysentry and other parasites.",
+        item = "Meta_Antiparasitic_Vaccine_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Antiparasitic_Vaccine_Charlie"] = {
         name = "Anti-parasitic Vaccine III",
@@ -969,6 +1721,15 @@ data.nodes = {
         x = 1030,
         y = 150,
         desc = "Extended heavyweight prevention against festering wounds, dysentry and other parasites.",
+        item = "Meta_Antiparasitic_Vaccine_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
     },
     ["Workshop_Antipoison_Vaccine_Alpha"] = {
         name = "Anti-poison Vaccine I",
@@ -977,6 +1738,13 @@ data.nodes = {
         x = 870,
         y = 450,
         desc = "Temporarily protects againsty various Icarusian poisons.",
+        item = "Meta_Antipoison_Vaccine_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Antipoison_Vaccine_Beta"] = {
         name = "Anti-poison Vaccine II",
@@ -985,6 +1753,14 @@ data.nodes = {
         x = 1030,
         y = 450,
         desc = "Temporary protection againsty various Icarusian poisons.",
+        item = "Meta_Antipoison_Vaccine_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Antipoison_Vaccine_Charlie"] = {
         name = "Anti-poison Vaccine III",
@@ -993,6 +1769,15 @@ data.nodes = {
         x = 1030,
         y = 310,
         desc = "Extended protection againsty various Icarusian poisons.",
+        item = "Meta_Antipoison_Vaccine_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
     },
     ["Workshop_Bandage_Shengong"] = {
         name = "Shengong \"Yeying\" Bandage",
@@ -1001,6 +1786,13 @@ data.nodes = {
         x = 10,
         y = 410,
         desc = "Antimicrobial impregnated gauze bandages.",
+        item = "Meta_Bandage_Shengong",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Blood_Thinning_Vaccine_Alpha"] = {
         name = "Blood Thinning Vaccine I",
@@ -1009,6 +1801,13 @@ data.nodes = {
         x = 1250,
         y = 10,
         desc = "A cocktail of anti-inflammatories, steroids and stimulants that temporarily protect against the effects of contusions and concussions.",
+        item = "Meta_Blood_Thinning_Vaccines_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Blood_Thinning_Vaccine_Beta"] = {
         name = "Blood Thinning Vaccine II",
@@ -1017,6 +1816,14 @@ data.nodes = {
         x = 1410,
         y = 10,
         desc = "A cocktail of anti-inflammatories, steroids and stimulants that temporarily protect against the effects of contusions and concussions.",
+        item = "Meta_Blood_Thinning_Vaccines_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Blood_Thinning_Vaccine_Charlie"] = {
         name = "Blood Thinning Vaccine III",
@@ -1025,6 +1832,15 @@ data.nodes = {
         x = 1410,
         y = 150,
         desc = "A cocktail of anti-inflammatories, steroids and stimulants that temporarily protect against the effects of contusions and concussions.",
+        item = "Meta_Blood_Thinning_Vaccines_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
     },
     ["Workshop_Consumable_Reroute"] = {
         name = "",
@@ -1041,6 +1857,14 @@ data.nodes = {
         x = 390,
         y = 410,
         desc = "Provides the best healing Xigo can offer, treating most wounds, poisons', bacterial and parasitic infections instantly. Consume for a pack of 5 Xigo Quick-Fix Kits",
+        item = "Workshop_Dressing_Kit_Bundle",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Food"] = {
         name = "MicroMeal",
@@ -1049,6 +1873,13 @@ data.nodes = {
         x = 10,
         y = 230,
         desc = "Agrizero's finest synthetic food product",
+        item = "Meta_Ration",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Oxygen_Gel"] = {
         name = "Oxygel",
@@ -1057,6 +1888,13 @@ data.nodes = {
         x = 410,
         y = 10,
         desc = "Agrizero's patented gel supplement lowers the heart rate, reducing oxygen consumption.",
+        item = "Meta_Oxygen_Gel",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Purification_Tablet"] = {
         name = "Xigo Puri-tab",
@@ -1065,6 +1903,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "Will convert any Water into Treated Water. Removes any flavour effects. \\r\\n\\r\\nTo use, Craft the 'Cool Water' recipe on your character with this tablet and a non-pure water source in your inventory.",
+        item = "Workshop_Purification_Tablet",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Soda_Consumable"] = {
         name = "Go",
@@ -1073,6 +1918,13 @@ data.nodes = {
         x = 690,
         y = 10,
         desc = "Xigo's flagship lifestyle beverage.",
+        item = "Meta_Soda",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Splint_Kit"] = {
         name = "Xigo SplintX Bundle",
@@ -1081,6 +1933,14 @@ data.nodes = {
         x = 210,
         y = 530,
         desc = "A pack of Splints which heal broken legs and provides resistance to falling for a period.",
+        item = "Splint_Workshop_Bundle",
+        expansion = { label = "Great Hunts", icon = "T_FeatureLevel_GH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Stamina_Gel"] = {
         name = "Endurogel",
@@ -1089,6 +1949,13 @@ data.nodes = {
         x = 550,
         y = 10,
         desc = "A blend of natural ingredients and highly synthetic stimulants that temporarily slows stamina loss.",
+        item = "Meta_Stamina_Gel",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Super_Food"] = {
         name = "UltraMeal",
@@ -1097,6 +1964,13 @@ data.nodes = {
         x = 210,
         y = 230,
         desc = "Protein- and energy- boosted high-density food product.",
+        item = "Meta_Super_Ration",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Creature_Carrier"] = {
         name = "Carrier Saddle",
@@ -1105,6 +1979,15 @@ data.nodes = {
         x = 170,
         y = 170,
         desc = "An exclusive saddle for the Buffalo, Tusker, Terrenus and Horse.",
+        item = "Saddle_Carrier",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Creature_Overrider"] = {
         name = "Overrider Saddle",
@@ -1113,6 +1996,15 @@ data.nodes = {
         x = 170,
         y = 10,
         desc = "An exclusive saddle for the Moa and Ubis.",
+        item = "Saddle_Overrider",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Creature_Saddle_Quick_Tame"] = {
         name = "Quick Tamer Saddle",
@@ -1121,6 +2013,14 @@ data.nodes = {
         x = 10,
         y = 90,
         desc = "Drastically increases the taming speed of nearby creatures.",
+        item = "Saddle_QuickTamer",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Creature_Bull"] = {
         name = "Cryogenically Frozen Calf (Male)",
@@ -1129,6 +2029,14 @@ data.nodes = {
         x = 150,
         y = 10,
         desc = "A Calf preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Calf_Male",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Chicken"] = {
         name = "Cryogenically Frozen Chick (Female)",
@@ -1137,6 +2045,14 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A Chick preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Chick_Female",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Cow"] = {
         name = "Cryogenically Frozen Calf (Female)",
@@ -1145,6 +2061,14 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A Calf preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Calf",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Pig"] = {
         name = "Cryogenically Frozen Piglet (Female)",
@@ -1153,6 +2077,14 @@ data.nodes = {
         x = 10,
         y = 430,
         desc = "A Piglet preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Piglet_Female",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Pig_2"] = {
         name = "Cryogenically Frozen Piglet (Male)",
@@ -1161,6 +2093,14 @@ data.nodes = {
         x = 150,
         y = 430,
         desc = "A Piglet preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Piglet_Male",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Ram"] = {
         name = "Cryogenically Frozen Lamb (Male)",
@@ -1169,6 +2109,14 @@ data.nodes = {
         x = 150,
         y = 290,
         desc = "A Lamb preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Lamb_Male",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Rooster"] = {
         name = "Cryogenically Frozen Chick (Male)",
@@ -1177,6 +2125,14 @@ data.nodes = {
         x = 150,
         y = 150,
         desc = "A Chick preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Chick_Male",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Sheep"] = {
         name = "Cryogenically Frozen Lamb (Female)",
@@ -1185,6 +2141,14 @@ data.nodes = {
         x = 10,
         y = 290,
         desc = "A Lamb preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Lamb_Female",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Crossbow_Inaris_A"] = {
         name = "Inaris \"Rapid\" Crossbow",
@@ -1193,6 +2157,13 @@ data.nodes = {
         x = 10,
         y = 130,
         desc = "A high powered Crossbow that's quick to reload.",
+        item = "Meta_Crossbow_Inaris_A",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Crossbow_Inaris_B"] = {
         name = "Inaris \"Heavy\" Crossbow",
@@ -1201,6 +2172,15 @@ data.nodes = {
         x = 410,
         y = 130,
         desc = "The heavy draw on this weapon causes a slower reload, but adds far more damage.",
+        item = "Meta_Crossbow_Inaris_B",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
     },
     ["Workshop_Crossbow_Inaris_C"] = {
         name = "Inaris \"Lune\" Crossbow",
@@ -1209,6 +2189,15 @@ data.nodes = {
         x = 810,
         y = 10,
         desc = "A reliable crossbow to give you an edge in combat.",
+        item = "Meta_Crossbow_Inaris_C",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+        },
     },
     ["Workshop_Crossbow_Inaris_D"] = {
         name = "Inaris \"Sole\" Crossbow",
@@ -1217,6 +2206,15 @@ data.nodes = {
         x = 810,
         y = 250,
         desc = "One of Inaris' top-selling models.",
+        item = "Meta_Crossbow_Inaris_D",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+        },
     },
     ["Workshop_Larkwell_Bolt_Electroshock"] = {
         name = "Larkwell Charged Bolt Bundle",
@@ -1225,6 +2223,14 @@ data.nodes = {
         x = 550,
         y = 350,
         desc = "A set of 25 well engineered, charged bolts. 'CONSUME' to open bundle.",
+        item = "Meta_Bolt_Set_Larkwell_Electroshock",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Larkwell_Bolt_Explosive"] = {
         name = "Larkwell Explosive Bolt Bundle",
@@ -1233,6 +2239,14 @@ data.nodes = {
         x = 690,
         y = 350,
         desc = "A set of 25 well engineered, explosive bolts. 'CONSUME' to open bundle.",
+        item = "Meta_Bolt_Set_Larkwell_Explosive",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Larkwell_Bolt_Piercing"] = {
         name = "Larkwell Piercing Bolt Bundle",
@@ -1241,6 +2255,14 @@ data.nodes = {
         x = 410,
         y = 350,
         desc = "A set of 25 well engineered, piercing bolts. 'CONSUME' to open bundle.",
+        item = "Meta_Bolt_Set_Larkwell_Piercing",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Larkwell_Bolt_Standard"] = {
         name = "Larkwell Bolt Bundle",
@@ -1249,6 +2271,13 @@ data.nodes = {
         x = 210,
         y = 250,
         desc = "A set of 25 well engineered, lightweight bolts. 'CONSUME' to open bundle.",
+        item = "Meta_Bolt_Set_Larkwell_Standard",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 10 },
+        },
     },
     ["Workshop_Campfire_Printed"] = {
         name = "MXC Campfire",
@@ -1257,6 +2286,13 @@ data.nodes = {
         x = 10,
         y = 290,
         desc = "A simple, prefabricated campfire for heat, light and cooking, designed to remain lit under all conditions.",
+        item = "Meta_Campfire_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Crate_Printed"] = {
         name = "MXC Crate",
@@ -1265,6 +2301,13 @@ data.nodes = {
         x = 190,
         y = 150,
         desc = "A premade crate to store your supplies",
+        item = "Meta_Crate_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Furnace_Printed"] = {
         name = "MXC Furnace",
@@ -1273,6 +2316,13 @@ data.nodes = {
         x = 370,
         y = 290,
         desc = "A premade furnace for all of your basic smelting needs",
+        item = "Meta_Furnace_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Hydrazine_Canister"] = {
         name = "MXC Hydrazine Canister",
@@ -1281,6 +2331,13 @@ data.nodes = {
         x = 370,
         y = 10,
         desc = "A canister to power your applicable MXC equipment.",
+        item = "Workshop_Hydrazine_Container",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Hydrazine_Cooker"] = {
         name = "MXC Camping Cooker",
@@ -1289,6 +2346,13 @@ data.nodes = {
         x = 370,
         y = 150,
         desc = "A convenient cooking solution for a prospector on the go.",
+        item = "Workshop_Cooker",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Hydrazine_Dehumidifer"] = {
         name = "MXC Dehumidifier",
@@ -1297,6 +2361,13 @@ data.nodes = {
         x = 530,
         y = 10,
         desc = "A handy piece of equipment that runs off of a Hydrazine canister. Supports extended cave habitation by providing protection against cavern-dwelling parasites.",
+        item = "Workshop_Dehumidifier",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Hydrazine_Heater"] = {
         name = "MXC Camping Heater",
@@ -1305,6 +2376,13 @@ data.nodes = {
         x = 530,
         y = 150,
         desc = "A convenient heating solution for a prospector on the go.",
+        item = "Workshop_Heater",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Meta_Biofuel"] = {
         name = "MXC Fuel Canister",
@@ -1313,6 +2391,13 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A makeshift fuel canister, that can hold biofuel, comes prefilled.",
+        item = "Biofuel_Can_Meta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Meta_Oil"] = {
         name = "MXC Refined Oil Canister",
@@ -1321,6 +2406,15 @@ data.nodes = {
         x = 190,
         y = 10,
         desc = "A makeshift oil canister, that can hold Refined Oil, comes pre-filled.",
+        item = "Oil_Can_Meta",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Oxite_Dissolver_Printed"] = {
         name = "MXC Oxite Dissolver",
@@ -1329,6 +2423,13 @@ data.nodes = {
         x = 190,
         y = 290,
         desc = "A lightweight dissolver to fill a container with Oxygen.  ",
+        item = "Meta_Oxite_Dissolver_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Printed_Cot"] = {
         name = "MXC Cot",
@@ -1337,6 +2438,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "Once placed in shelter, a bed can be set as a respawn location. Can also be used to sleep through the night.",
+        item = "Meta_Cot_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
     },
     ["Workshop_Deluxe_Envirosuit"] = {
         name = "First Cohort Envirosuit",
@@ -1345,6 +2453,8 @@ data.nodes = {
         x = 10,
         y = 70,
         desc = "A rare, early-model First Cohort envirosuit, issued exclusively to pioneer prospectors on the planet.",
+        item = "Envirosuit_Deluxe",
+        dlc = { label = "Supporters Edition", icon = "T_ICON_Money_Symbol_Double" },
     },
     ["Workshop_Envirosuit"] = {
         name = "Xigo S5-II Envirosuit",
@@ -1353,6 +2463,13 @@ data.nodes = {
         x = 10,
         y = 210,
         desc = "A general issue S5 envirosuit with extended life support systems.",
+        item = "Envirosuit_Tier2",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Envirosuit_1"] = {
         name = "Xigo S5-X Envirosuit",
@@ -1361,6 +2478,13 @@ data.nodes = {
         x = 210,
         y = 350,
         desc = "An enhanced and lightly armored S5 envirosuit offering more functionality and life support systems than the S5-II.",
+        item = "Envirosuit_Tier3",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Envirosuit_3"] = {
         name = "Xigo \"Duo\" S5 Envirosuit",
@@ -1369,6 +2493,13 @@ data.nodes = {
         x = 410,
         y = 350,
         desc = "A lightweight HDPE S5 Envirosuit providing expanded upgrade slots, light armor and respectable storage.",
+        item = "Envirosuit_Tier5",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Envirosuit_5"] = {
         name = "Xigo \"Fermi\" S5 Envirosuit",
@@ -1377,6 +2508,13 @@ data.nodes = {
         x = 410,
         y = 70,
         desc = "A broad spectrum, armored S5 envirosuit with dual module slots and decent resource capacity.",
+        item = "Envirosuit_Tier7",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Envirosuit_6"] = {
         name = "Xigo \"Gustav\" S5 Envirosuit",
@@ -1385,6 +2523,13 @@ data.nodes = {
         x = 210,
         y = 70,
         desc = "An upgraded S5-II suit with expanded resource storage.",
+        item = "Envirosuit_Tier4",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Envirosuit_7"] = {
         name = "Xigo \"Hark\" S5 Envirosuit",
@@ -1393,6 +2538,13 @@ data.nodes = {
         x = 590,
         y = 210,
         desc = "A lightly armored, double-module S5 suit with micro-texturing to reduce reflectivity.",
+        item = "Envirosuit_Tier6",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Envirosuit_Inaris"] = {
         name = "Inaris \"Lua\" Envirosuit",
@@ -1401,6 +2553,15 @@ data.nodes = {
         x = 810,
         y = 410,
         desc = "An envirosuit with plenty of slots for upgrades to keep on your person.",
+        item = "Envirosuit_Inaris_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
     },
     ["Workshop_Envirosuit_Larkwell_Alpha"] = {
         name = "Larkwell \"Haulier\" Envirosuit",
@@ -1409,6 +2570,15 @@ data.nodes = {
         x = 1210,
         y = 110,
         desc = "A highly upgradable Envirosuit with expanded storage. Purpose built for the prospector who wants to carry it all.",
+        item = "Envirosuit_Larkwell_Alpha",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
     },
     ["Workshop_Envirosuit_Larkwell_Bravo"] = {
         name = "Larkwell \"Bulwark\" Envirosuit",
@@ -1417,6 +2587,15 @@ data.nodes = {
         x = 1210,
         y = 310,
         desc = "The Larkwell Bulwark is your defense against the elements. Integrated with adaptive climate control technology.",
+        item = "Envirosuit_Larkwell_Bravo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
     },
     ["Workshop_Envirosuit_Reroute"] = {
         name = "",
@@ -1433,6 +2612,16 @@ data.nodes = {
         x = 1390,
         y = 110,
         desc = "A specialised envirosuit designed for the Eden Scouts.",
+        item = "Envirosuit_Larkwell_White",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        source = "Mission reward: Lifeline",
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 50 },
+        },
     },
     ["Workshop_Envirosuit_Shengong"] = {
         name = "Shengong \"Bihu\" Envirosuit",
@@ -1441,6 +2630,15 @@ data.nodes = {
         x = 810,
         y = 10,
         desc = "Enhanced heat resistance with extended resource and module capacity.",
+        item = "Envirosuit_Shengong",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
     },
     ["Workshop_Envirosuit_Shengong2"] = {
         name = "Shengong \"Dongtian\" Envirosuit",
@@ -1449,6 +2647,15 @@ data.nodes = {
         x = 810,
         y = 210,
         desc = "Offers reinforced insulation for cold-weather environments with extended resource and module capacity.",
+        item = "Envirosuit_Shengong_2",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
     },
     ["Workshop_Meta_Extractor"] = {
         name = "IC-001 Extractor",
@@ -1457,6 +2664,13 @@ data.nodes = {
         x = 310,
         y = 150,
         desc = "A portable mining unit powered by the IC-001 Power Source, used to extract resources from Exotics deposits.",
+        item = "Extractor_Meta",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 300 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
     },
     ["Workshop_Meta_Power_Source"] = {
         name = "IC-001 Prototype Power Source",
@@ -1465,6 +2679,13 @@ data.nodes = {
         x = 310,
         y = 10,
         desc = "Used to power the IC-001 Extractor. Single use. Cannot be returned to Station.",
+        item = "Meta_Power_Source",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Meta_Radar"] = {
         name = "IC-001 Radar",
@@ -1473,6 +2694,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "Portable Exotics detection unit, uses an internal power system that attracts a large amount of wildlife when active. Approximate directional arc shown on your map. ",
+        item = "Radar_Meta",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 200 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Beehive_Kit"] = {
         name = "Beehive Starter Kit",
@@ -1481,6 +2709,13 @@ data.nodes = {
         x = 10,
         y = 370,
         desc = "A basic kit which allows the starting up of a beehive, including Queen Bees, Bees and Honeycomb. ",
+        item = "Workshop_Beehive_Starter_Kit",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Crop_Plot"] = {
         name = "Aeroponic Crop Plot",
@@ -1489,6 +2724,14 @@ data.nodes = {
         x = 10,
         y = 130,
         desc = "Currently the best option for a farmer on Icarus. It uses a mix of nutrient dense mist and rich soil to promote growth and yield.",
+        item = "Farming_CropPlot_Workshop",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Seed_Agave"] = {
         name = "Agave Farming Packet",
@@ -1497,6 +2740,14 @@ data.nodes = {
         x = 1130,
         y = 130,
         desc = "Right click to open a packet of Agave Seeds that have been stabilised for off-world farming",
+        item = "Meta_Agave_Seed",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 20 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Avocado"] = {
         name = "Avocado Farming Packet",
@@ -1505,6 +2756,13 @@ data.nodes = {
         x = 430,
         y = 10,
         desc = "Right click to open a packet of Avocado Seeds that have been stabilised for off-world farming",
+        item = "Meta_Avocado_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Banana"] = {
         name = "Banana Farming Packet",
@@ -1513,6 +2771,16 @@ data.nodes = {
         x = 990,
         y = 370,
         desc = "Right click to open a packet of Banana Seeds that have been stabilised for off-world farming",
+        item = "Meta_Banana_Seed",
+        dlc = { label = "Great Hunts", icon = "T_FeatureLevel_GH" },
+        expansion = { label = "Great Hunts", icon = "T_FeatureLevel_GH" },
+        source = "Mission reward: Ape Escape",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Beans"] = {
         name = "Bean Farming Packet",
@@ -1521,6 +2789,13 @@ data.nodes = {
         x = 290,
         y = 370,
         desc = "Right click to open a packet of Bean Seeds that have been stabilised for off-world farming",
+        item = "Meta_Bean_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Berry"] = {
         name = "Berry Farming Packet",
@@ -1529,6 +2804,13 @@ data.nodes = {
         x = 150,
         y = 250,
         desc = "Right click to open a packet of Berry Seeds that have been stabilised for off-world farming",
+        item = "Meta_Berry_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Bramble"] = {
         name = "Bramble Farming Packet",
@@ -1537,6 +2819,13 @@ data.nodes = {
         x = 850,
         y = 130,
         desc = "Right click to open a packet of Bramble Seeds that have been stabilised for off-world farming",
+        item = "Meta_Bramble_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Carrot"] = {
         name = "Carrot Farming Packet",
@@ -1545,6 +2834,13 @@ data.nodes = {
         x = 150,
         y = 10,
         desc = "Right click to open a packet of Carrot Seeds that have been stabilised for off-world farming",
+        item = "Meta_Carrot_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Cocao"] = {
         name = "Cocoa Farming Packet",
@@ -1553,6 +2849,13 @@ data.nodes = {
         x = 710,
         y = 10,
         desc = "Right click to open a packet of Cocoa Seeds that have been stabilised for off-world farming.",
+        item = "Meta_Cocao_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Coconut"] = {
         name = "Coconut Farming Packet",
@@ -1561,6 +2864,13 @@ data.nodes = {
         x = 990,
         y = 10,
         desc = "Right click to open a packet of Coconut Seeds that have been stabilised for off-world farming",
+        item = "Meta_Coconut_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Coffee"] = {
         name = "Coffee Farming Packet",
@@ -1569,6 +2879,13 @@ data.nodes = {
         x = 710,
         y = 370,
         desc = "Right click to open a packet of Coffee Seeds that have been stabilised for off-world farming",
+        item = "Meta_Coffee_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Corn"] = {
         name = "Corn Farming Packet",
@@ -1577,6 +2894,13 @@ data.nodes = {
         x = 150,
         y = 370,
         desc = "Right click to open a packet of Corn Seeds that have been stabilised for off-world farming",
+        item = "Meta_Corn_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Fiber"] = {
         name = "Fiber Farming Packet",
@@ -1585,6 +2909,13 @@ data.nodes = {
         x = 570,
         y = 370,
         desc = "Right click to open a packet of Fiber Seeds that have been stabilised for off-world farming",
+        item = "Meta_Fiber_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Garlic"] = {
         name = "Garlic Farming Packet",
@@ -1593,6 +2924,15 @@ data.nodes = {
         x = 1250,
         y = 70,
         desc = "Right click to open a packet of Garlic Seeds that have been stabilised for off-world farming",
+        item = "Meta_Garlic_Seed",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        source = "Mission reward: Lost",
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 20 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_GreenTea"] = {
         name = "Tea Farming Packet",
@@ -1601,6 +2941,13 @@ data.nodes = {
         x = 850,
         y = 10,
         desc = "Right click to open a packet of Tea Seeds that have been stabilised for off-world farming",
+        item = "Meta_GreenTea_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Kumara"] = {
         name = "Kumara Farming Packet",
@@ -1609,6 +2956,13 @@ data.nodes = {
         x = 430,
         y = 130,
         desc = "Right click to open a packet of Kumara Seeds that have been stabilised for off-world farming",
+        item = "Meta_Kumara_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Lily"] = {
         name = "Lily Farming Packet",
@@ -1617,6 +2971,13 @@ data.nodes = {
         x = 710,
         y = 130,
         desc = "Right click to open a packet of Lily Seeds that have been stabilised for off-world farming",
+        item = "Meta_Lily_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Mushroom"] = {
         name = "Mushroom Farming Packet",
@@ -1625,6 +2986,13 @@ data.nodes = {
         x = 430,
         y = 250,
         desc = "Right click to open a packet of Mushroom Seeds that have been stabilised for off-world farming",
+        item = "Meta_Mushroom_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Onion"] = {
         name = "Onion Farming Packet",
@@ -1633,6 +3001,15 @@ data.nodes = {
         x = 1250,
         y = 310,
         desc = "Right click to open a packet of Onion Seeds that have been stabilised for off-world farming",
+        item = "Meta_Onion_Seed",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        source = "Mission reward: Lost",
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 20 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Potato"] = {
         name = "Potato Farming Packet",
@@ -1641,6 +3018,14 @@ data.nodes = {
         x = 990,
         y = 130,
         desc = "Right click to open a packet of Potato Seeds that have been stabilised for off-world farming",
+        item = "Meta_Potato_Seed",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_PricklyPear"] = {
         name = "Prickly Pear Farming Packet",
@@ -1649,6 +3034,14 @@ data.nodes = {
         x = 1130,
         y = 250,
         desc = "Right click to open a packet of Prickly Pear Seeds that have been stabilised for off-world farming",
+        item = "Meta_PricklyPear_Seed",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 20 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Pumpkin"] = {
         name = "Pumpkin Farming Packet",
@@ -1657,6 +3050,13 @@ data.nodes = {
         x = 290,
         y = 130,
         desc = "Right click to open a packet of Pumpkin Seeds that have been stabilised for off-world farming",
+        item = "Meta_Pumpkin_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Reed"] = {
         name = "Reed Farming Packet",
@@ -1665,6 +3065,13 @@ data.nodes = {
         x = 570,
         y = 130,
         desc = "Right click to open a packet of Reed Seeds that have been stabilised for off-world farming",
+        item = "Meta_Reed_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Rhubarb"] = {
         name = "Rhubarb Farming Packet",
@@ -1673,6 +3080,13 @@ data.nodes = {
         x = 430,
         y = 370,
         desc = "Right click to open a packet of Rhubarb Seeds that have been stabilised for off-world farming",
+        item = "Meta_Rhubarb_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Squash"] = {
         name = "Squash Farming Packet",
@@ -1681,6 +3095,13 @@ data.nodes = {
         x = 290,
         y = 10,
         desc = "Right click to open a packet of Squash Seeds that have been stabilised for off-world farming",
+        item = "Meta_Squash_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Strawberry"] = {
         name = "Strawberry Farming Packet",
@@ -1689,6 +3110,13 @@ data.nodes = {
         x = 570,
         y = 250,
         desc = "Right click to open a packet of Strawberry Seeds that have been stabilised for off-world farming",
+        item = "Meta_Strawberry_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_SugarCane"] = {
         name = "Sugar Cane Farming Packet",
@@ -1697,6 +3125,13 @@ data.nodes = {
         x = 850,
         y = 250,
         desc = "Right click to open a packet of Sugar Cane Seeds that have been stabilised for off-world farming",
+        item = "Meta_SugarCane_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_SugarCane_0"] = {
         name = "Kiwi Fruit Farming Packet",
@@ -1705,6 +3140,13 @@ data.nodes = {
         x = 850,
         y = 370,
         desc = "Right click to open a packet of Kiwi Fruit Seeds that have been stabilised for off-world farming",
+        item = "Meta_Kiwi_Fruit_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Tomato"] = {
         name = "Tomato Farming Packet",
@@ -1713,6 +3155,14 @@ data.nodes = {
         x = 990,
         y = 250,
         desc = "Right click to open a packet of Tomato Seeds that have been stabilised for off-world farming",
+        item = "Meta_Tomato_Seed",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Truffle"] = {
         name = "Truffle Farming Packet",
@@ -1721,6 +3171,15 @@ data.nodes = {
         x = 1250,
         y = 190,
         desc = "Right click to open a packet of Truffle Seeds that have been stabilised for off-world farming",
+        item = "Meta_Truffle_Seed",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        source = "Mission reward: Lost",
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 20 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Watermelon"] = {
         name = "Watermelon Farming Packet",
@@ -1729,6 +3188,13 @@ data.nodes = {
         x = 150,
         y = 130,
         desc = "Right click to open a packet of Watermelon Seeds that have been stabilised for off-world farming",
+        item = "Meta_Watermelon_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Wheat"] = {
         name = "Wheat Farming Packet",
@@ -1737,6 +3203,13 @@ data.nodes = {
         x = 290,
         y = 250,
         desc = "Right click to open a packet of Wheat Seeds that have been stabilised for off-world farming",
+        item = "Meta_Wheat_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_WildTea"] = {
         name = "Gorse Farming Packet",
@@ -1745,6 +3218,13 @@ data.nodes = {
         x = 570,
         y = 10,
         desc = "Right click to open a packet of Gorse Seeds that have been stabilised for off-world farming",
+        item = "Meta_WildTea_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Seed_Yeast"] = {
         name = "Yeast Farming Packet",
@@ -1753,6 +3233,13 @@ data.nodes = {
         x = 710,
         y = 250,
         desc = "Right click to open a packet of Yeast Seeds that have been stabilised for off-world farming",
+        item = "Meta_Yeast_Seed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 20 },
+        },
     },
     ["Workshop_Shovel"] = {
         name = "The Excavator",
@@ -1761,6 +3248,13 @@ data.nodes = {
         x = 10,
         y = 250,
         desc = "Can be used to dig dirt mounds on dirt or grass, or shovel snow off your roof. Provides heavy storm resistance to your crops and causes them not to wither after they are fully grown.",
+        item = "Workshop_Shovel",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_AssaultRifle_Round"] = {
         name = "5.56mm CHAC Ammo Box",
@@ -1769,6 +3263,13 @@ data.nodes = {
         x = 610,
         y = 10,
         desc = "A Box of 25 CHAC 5.56mm Ammo. 'CONSUME' to open box.",
+        item = "AssaultRifle_Round_Workshop_Bundle",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_CHAC_Pistol"] = {
         name = "CHAC \"Sentinel\" Pistol",
@@ -1777,6 +3278,15 @@ data.nodes = {
         x = 10,
         y = 170,
         desc = "A modern pistol made in the classic 3D printed CHAC style.",
+        item = "Pistol_CHAC",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_CHAC_Rifle"] = {
         name = "CHAC \"Sovereign\" Rifle",
@@ -1785,6 +3295,15 @@ data.nodes = {
         x = 410,
         y = 170,
         desc = "A modern hunting rifle with fairly quick reloads that deals a decent amount of damage.",
+        item = "Rifle_CHAC",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_CHAC_Shotgun"] = {
         name = "CHAC \"Boomstick\" Shotgun",
@@ -1793,6 +3312,15 @@ data.nodes = {
         x = 210,
         y = 170,
         desc = "A heavy hitting shotgun, built for creature suppression.",
+        item = "Shotgun_CHAC",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Pistol_Ammo"] = {
         name = "9mm CHAC Ammo Box",
@@ -1801,6 +3329,13 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A Box of 25 CHAC 9mm Ammo. 'CONSUME' to open box.",
+        item = "Pistol_Round_Workshop_Bundle",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Rifle_Round"] = {
         name = "7.62mm CHAC Ammo Box",
@@ -1809,6 +3344,13 @@ data.nodes = {
         x = 410,
         y = 10,
         desc = "A Box of 25 CHAC 7.62mm Ammo. 'CONSUME' to open box.",
+        item = "Rifle_Round_Workshop_Bundle",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Sawblades"] = {
         name = "Sawblade Workshop Bundle",
@@ -1817,6 +3359,14 @@ data.nodes = {
         x = 410,
         y = 330,
         desc = "A Stack of 20 Sawblades for the Timber Extraction Unit. 'CONSUME' to open box.",
+        item = "Workshop_Sawblade_Bundle",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Shotgun_Ammo"] = {
         name = "12-Gauge CHAC Shell Box",
@@ -1825,6 +3375,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "A Box of 25 CHAC 12-Gauge Shells. 'CONSUME' to open box.",
+        item = "Shell_Workshop_Bundle",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Sniper_Ammo"] = {
         name = "12.7mm CHAC Ammo Box",
@@ -1833,6 +3390,14 @@ data.nodes = {
         x = 10,
         y = 330,
         desc = "A Box of 25 CHAC 12.7mm Ammo. 'CONSUME' to open box.",
+        item = "Sniper_Round_Workshop_Bundle",
+        expansion = { label = "Great Hunts", icon = "T_FeatureLevel_GH" },
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 10 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Sniper_Incendiary_Ammo"] = {
         name = "12.7mm CHAC Incendiary Ammo Box",
@@ -1841,6 +3406,14 @@ data.nodes = {
         x = 210,
         y = 330,
         desc = "A Box of 25 CHAC 12.7mm Ammo. 'CONSUME' to open box.",
+        item = "Sniper_Round_Incendiary_Workshop_Bundle",
+        expansion = { label = "Great Hunts", icon = "T_FeatureLevel_GH" },
+        research = {
+            { label = "Legendary Biomass", icon = "T_ICON_Biomass", color = "#00a565", amount = 15 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Canteen_Shengong"] = {
         name = "Shengong \"Hulu\" Canteen",
@@ -1849,6 +3422,13 @@ data.nodes = {
         x = 310,
         y = 10,
         desc = "A durable and economic water container.",
+        item = "Meta_Canteen_Shengong",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Dropship_Beacon"] = {
         name = "Sinotai Dropship Recall Beacon",
@@ -1857,6 +3437,13 @@ data.nodes = {
         x = 910,
         y = 450,
         desc = "Once thrown if the landing area is determined to be valid, will call your dropship to your current location.",
+        item = "Dropship_Grenade_Workshop",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Firewhacker_Printed"] = {
         name = "MXC Fire Whacker",
@@ -1865,6 +3452,13 @@ data.nodes = {
         x = 10,
         y = 90,
         desc = "A 3D printed fire fighting device.",
+        item = "Meta_Firewhacker_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Flashlight"] = {
         name = "Inaris Flashlight",
@@ -1873,6 +3467,13 @@ data.nodes = {
         x = 10,
         y = 450,
         desc = "A long-lasting LED flashlight for navigating in the dark. Can be recharged in a Charging Station or with a Powerbank.",
+        item = "Meta_Flashlight",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Heated_Canteen_Larkwell"] = {
         name = "Larkwell Martinez Heated Canteen",
@@ -1881,6 +3482,14 @@ data.nodes = {
         x = 610,
         y = 10,
         desc = "An advanced canteen that can be used to heat and store water at your desired temperature.",
+        item = "Meta_Heated_Canteen_Larkwell",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Lantern"] = {
         name = "Inaris Lantern",
@@ -1889,6 +3498,13 @@ data.nodes = {
         x = 310,
         y = 450,
         desc = "An LED Lantern for illuminating dark corners. Can be recharged in a Charging Station.",
+        item = "Workshop_Lantern",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Meta_CreatureScanner"] = {
         name = "BEAST",
@@ -1897,6 +3513,15 @@ data.nodes = {
         x = 610,
         y = 310,
         desc = "Bio-Entity Analysis and Scanning Technology. A handheld device that scans nearby creatures for analysis and locates weaknesses.",
+        item = "Meta_Creature_Scanner",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Meta_Fishfinder"] = {
         name = "FISH",
@@ -1905,6 +3530,14 @@ data.nodes = {
         x = 310,
         y = 310,
         desc = "Fish Identification and Scanning Hardware. A handheld device that scans the waterbodies at the present location for fish like creatures.",
+        item = "Meta_Fishfinder",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Meta_Scanner"] = {
         name = "Advanced Deep Mining Ore Scanner",
@@ -1913,6 +3546,13 @@ data.nodes = {
         x = 10,
         y = 310,
         desc = "A scanner that can be programmed to locate specific deep ore deposits within the surrounding area",
+        item = "Meta_DeepOre_Scanner",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Oxygen_Tank_Larkwell"] = {
         name = "Larkwell Martinez Oxygen Tank",
@@ -1921,6 +3561,14 @@ data.nodes = {
         x = 610,
         y = 170,
         desc = "An advanced oxygen tank with brand-new filters to improve vigor and air quality planetside.",
+        item = "Meta_Oxygen_Tank_Larkwell",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Oxygen_Tank_Shengong"] = {
         name = "Shengong \"Liwei\" O2 Tank",
@@ -1929,6 +3577,13 @@ data.nodes = {
         x = 310,
         y = 170,
         desc = "A cheap, reliable air system.",
+        item = "Meta_Oxygen_Tank_Shengong",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
     },
     ["Workshop_Powerbank"] = {
         name = "Inaris Powerbank",
@@ -1937,6 +3592,13 @@ data.nodes = {
         x = 910,
         y = 310,
         desc = "Next-gen power solution for recharging devices. Use it on the go by activating it with a device in need of power in your inventory. ",
+        item = "Meta_Powerbank",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Workshop_Repair"] = {
         name = "Workshop Repair Kit Bundle",
@@ -1945,6 +3607,13 @@ data.nodes = {
         x = 610,
         y = 450,
         desc = "Use to collect 5x Workshop Repair Kits that can repair most Workshop Items at a Repair Bench.",
+        item = "Meta_Repair_Item_Pack",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Hammer_Larkwell"] = {
         name = "Larkwell Martinez Hammer",
@@ -1953,6 +3622,13 @@ data.nodes = {
         x = 630,
         y = 290,
         desc = "A well made, mid-range repair hammer.",
+        item = "Meta_Hammer_Larkwell",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Hammer_Printed"] = {
         name = "MXC Hammer",
@@ -1961,6 +3637,13 @@ data.nodes = {
         x = 10,
         y = 290,
         desc = "A 3D printed repair hammer.",
+        item = "Meta_Hammer_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Hammer_Shengong_Alpha"] = {
         name = "Shengong \"Tetsuo\" Hammer",
@@ -1969,6 +3652,13 @@ data.nodes = {
         x = 310,
         y = 410,
         desc = "A highly economic and affordable repair hammer, like so many Shengong products.",
+        item = "Meta_Hammer_Shengong_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Hammer_Shengong_Beta"] = {
         name = "Shengong \"Akira\" Hammer",
@@ -1977,6 +3667,13 @@ data.nodes = {
         x = 310,
         y = 170,
         desc = "A highly economic and affordable design, like so many Shengong products.",
+        item = "Meta_Hammer_Shengong_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Reroute_Hammers_01"] = {
         name = "",
@@ -1993,6 +3690,15 @@ data.nodes = {
         x = 1070,
         y = 290,
         desc = "A truly keen blade",
+        item = "Meta_Knife_Inaris_Bravo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Knife_Inaris_Charlie"] = {
         name = "Inaris \"Crimson\" Knife",
@@ -2001,6 +3707,15 @@ data.nodes = {
         x = 1270,
         y = 290,
         desc = "A trusty blade to keep by your side",
+        item = "Meta_Knife_Inaris_Charlie",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Knife_Inaris_Delta"] = {
         name = "Inaris \"Cerulean\" Knife",
@@ -2009,6 +3724,15 @@ data.nodes = {
         x = 1170,
         y = 10,
         desc = "The perfect knife to hone your skills with",
+        item = "Meta_Knife_Inaris_Delta",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Knife_Inaris_Delta_0"] = {
         name = "",
@@ -2025,6 +3749,13 @@ data.nodes = {
         x = 810,
         y = 290,
         desc = "A keen blade, honed to perfection.",
+        item = "Meta_Knife_Larkwell",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Knife_Printed"] = {
         name = "MXC Knife",
@@ -2033,6 +3764,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A 3D printed metal hunting knife of no great quality.",
+        item = "Meta_Knife_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Knife_Shengong_Alpha"] = {
         name = "Shengong \"Qie\" Knife",
@@ -2041,6 +3779,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "A heavy, powerful blade, but takes extra energy to use effectively.",
+        item = "Meta_Knife_Shengong_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Knife_Shengong_Beta"] = {
         name = "Shengong \"Daokou\" Knife",
@@ -2049,6 +3794,13 @@ data.nodes = {
         x = 210,
         y = 290,
         desc = "Resilient, if unremarkable.",
+        item = "Meta_Knife_Shengong_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Knife_Shengong_Beta_0"] = {
         name = "Shengong \"Shui\" Knife",
@@ -2057,6 +3809,13 @@ data.nodes = {
         x = 410,
         y = 150,
         desc = "A strong, if weighty close quarters weapon.",
+        item = "Meta_Knife_Shengong_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Knife_Shengong_Charlie"] = {
         name = "Shengong \"Sichou\" Knife",
@@ -2065,6 +3824,15 @@ data.nodes = {
         x = 610,
         y = 150,
         desc = "A basic but brutal straight-back skinning knife.",
+        item = "Meta_Knife_Shengong_Delta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Knife_Shengong_Echo"] = {
         name = "Shengong DL7 Knife",
@@ -2073,6 +3841,14 @@ data.nodes = {
         x = 1410,
         y = 150,
         desc = "A brand new take on the classic Prospector's Knife. The next generation of tools on Icarus.",
+        item = "Meta_Knife_Shengong_Echo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 150 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Delta_2"] = {
         name = "Inaris \"Ventura\" Knife",
@@ -2081,6 +3857,13 @@ data.nodes = {
         x = 810,
         y = 10,
         desc = "The perfect knife for hunting and skinning",
+        item = "Meta_Knife_Inaris_Alpha",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Reroute_Knives_01"] = {
         name = "",
@@ -2097,6 +3880,15 @@ data.nodes = {
         x = 1110,
         y = 150,
         desc = "Enables prospectors near you to carry more weight. Buff does not apply to the wearer.",
+        item = "Module_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Module_Beta"] = {
         name = "Healing Boost Module",
@@ -2105,6 +3897,15 @@ data.nodes = {
         x = 830,
         y = 150,
         desc = "Enables prospectors near you to heal from afflictions faster. Buff does not apply to the wearer.",
+        item = "Module_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 50 },
+        },
     },
     ["Workshop_Module_Carry_Weight"] = {
         name = "AdLift Module",
@@ -2113,6 +3914,15 @@ data.nodes = {
         x = 490,
         y = 390,
         desc = "Electro-active device that 'hijacks' metallic envirosuit fibers to create a 'virtual exoskeleton' that enhances carry capacity.",
+        item = "Module_Carry_Weight",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Caving"] = {
         name = "Miner's Module",
@@ -2121,6 +3931,14 @@ data.nodes = {
         x = 1930,
         y = 150,
         desc = "A handy module that assists your envirosuit in protecting you from threats found in the cave systems of Icarus.",
+        item = "Module_Caving",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Module_ColdResist"] = {
         name = "Cold Resist Module",
@@ -2129,6 +3947,16 @@ data.nodes = {
         x = 1690,
         y = 10,
         desc = "A Module for greatly increasing cold resistance.",
+        item = "Module_ColdResist",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Consumption"] = {
         name = "DoseUp Module",
@@ -2137,6 +3965,15 @@ data.nodes = {
         x = 590,
         y = 150,
         desc = "Micro-doses the user with a high-potency enzyme supplement to reduce food, water and oxygen consumption.",
+        item = "Module_Consumption",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_ConsumptionReroute"] = {
         name = "",
@@ -2153,6 +3990,16 @@ data.nodes = {
         x = 970,
         y = 150,
         desc = "A Module for greatly increasing exposure resistance.",
+        item = "Module_ExposureResist",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Extremes"] = {
         name = "Survival Module",
@@ -2161,6 +4008,14 @@ data.nodes = {
         x = 1670,
         y = 390,
         desc = "A handy module that assists your envirosuit in regulating your temperature in extreme environments.",
+        item = "Module_Extremes",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Module_Fall_Damage"] = {
         name = "KickFall Module",
@@ -2169,6 +4024,15 @@ data.nodes = {
         x = 1390,
         y = 150,
         desc = "Drastic movement causes a piezoelectric sensor to deliver an electric charge to a small fragment of exotics, briefly reducing mass and diminishing fall damage.",
+        item = "Module_Fall_Damage",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Fire_Resistance"] = {
         name = "Lowburn Module",
@@ -2177,6 +4041,15 @@ data.nodes = {
         x = 210,
         y = 150,
         desc = "Improves fire resistance by harnessing exotics' quasi-negative mass to create a nonlinear energy sink.",
+        item = "Module_Fire_Resistance",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Fishing"] = {
         name = "Fisher's Module",
@@ -2185,6 +4058,14 @@ data.nodes = {
         x = 1790,
         y = 150,
         desc = "A handy module that assists your envirosuit in locating a greater variety of aquatic life in the waterways of Icarus.",
+        item = "Module_Fishing",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Module_Food"] = {
         name = "Food Consumption Module",
@@ -2193,6 +4074,16 @@ data.nodes = {
         x = 590,
         y = 10,
         desc = "A Module for greatly reducing food consumption.",
+        item = "Module_Food",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_HeatResist"] = {
         name = "Heat Resist Module",
@@ -2201,6 +4092,16 @@ data.nodes = {
         x = 1490,
         y = 10,
         desc = "A Module for greatly increasing heat resistance.",
+        item = "Module_HeatResist",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Highlight"] = {
         name = "Projectile Highlight Module",
@@ -2209,6 +4110,16 @@ data.nodes = {
         x = 650,
         y = 390,
         desc = "A Module for highlighting any projectile",
+        item = "Module_Hightlight",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_ItemWear"] = {
         name = "Item Wear Module",
@@ -2217,6 +4128,16 @@ data.nodes = {
         x = 1070,
         y = 390,
         desc = "A Module for greatly reducing item wear and tear.",
+        item = "Module_ItemWear",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Melee"] = {
         name = "Melee Module",
@@ -2225,6 +4146,16 @@ data.nodes = {
         x = 1250,
         y = 150,
         desc = "A Module for greatly increasing melee damage, and reducing melee damage taken",
+        item = "Module_Melee",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Movement"] = {
         name = "Mass Dampener Module",
@@ -2233,6 +4164,13 @@ data.nodes = {
         x = 10,
         y = 270,
         desc = "Experimental, exotics-assisted movement enhancement unit.",
+        item = "Module_Movement",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Module_New_1"] = {
         name = "Animal Healthbar Module",
@@ -2241,6 +4179,15 @@ data.nodes = {
         x = 1230,
         y = 390,
         desc = "A fast way to view the health of your prey, or your enemies",
+        item = "Module_Animal_Healthbars",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_New_2"] = {
         name = "Animal Highlighting Module",
@@ -2249,6 +4196,15 @@ data.nodes = {
         x = 1370,
         y = 390,
         desc = "A quicker way to track your prey",
+        item = "Module_Animal_Highlighting",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Night"] = {
         name = "Night Module",
@@ -2257,6 +4213,16 @@ data.nodes = {
         x = 790,
         y = 390,
         desc = "A Module for greatly increasing night movement speed and reducing food consumption at night",
+        item = "Module_Night",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Oxygen"] = {
         name = "Oxygen Consumption Module",
@@ -2265,6 +4231,16 @@ data.nodes = {
         x = 450,
         y = 10,
         desc = "A Module for greatly reducing oxygen consumption.",
+        item = "Module_Oxygen",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Poison_Resistence"] = {
         name = "Detoxifier Module",
@@ -2273,6 +4249,15 @@ data.nodes = {
         x = 350,
         y = 150,
         desc = "Releases a steady micro dose of antivenom, enhancing poison resistance.",
+        item = "Module_Poison_Resistance",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Radiation"] = {
         name = "Radiation Protection Module",
@@ -2281,6 +4266,14 @@ data.nodes = {
         x = 2070,
         y = 150,
         desc = "Provides some basic Radiation Protection to your Envirosuit.",
+        item = "Module_Radiation",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
     },
     ["Workshop_Module_Slots"] = {
         name = "Patcher I Module",
@@ -2289,6 +4282,15 @@ data.nodes = {
         x = 210,
         y = 390,
         desc = "Provides three extra inventory slots.",
+        item = "Module_Inventory_Slots",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Slots2"] = {
         name = "Patcher II Module",
@@ -2297,6 +4299,15 @@ data.nodes = {
         x = 350,
         y = 390,
         desc = "Provides six extra inventory slots.",
+        item = "Module_Inventory_Slots_2",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 35 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_StaminaRegen"] = {
         name = "Stamina Regen Module",
@@ -2305,6 +4316,16 @@ data.nodes = {
         x = 930,
         y = 390,
         desc = "A Module for greatly increasing stamina regeneration.",
+        item = "Module_StaminaRegen",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_TamedDamage"] = {
         name = "Tame Damage Module",
@@ -2313,6 +4334,16 @@ data.nodes = {
         x = 1830,
         y = 530,
         desc = "A Module for greatly increasing tamed creature damage",
+        item = "Module_TamedDamage",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_Taming"] = {
         name = "Pheromone Module",
@@ -2321,6 +4352,14 @@ data.nodes = {
         x = 1830,
         y = 390,
         desc = "A handy module that assists your envirosuit with pheromones to encourage the best from your tamed creatures.",
+        item = "Module_Taming",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Module_Temp"] = {
         name = "Suit Conditioning Module",
@@ -2329,6 +4368,14 @@ data.nodes = {
         x = 1590,
         y = 150,
         desc = "A handy module that assists your envirosuit in regulating minor temperature fluctuations.",
+        item = "Module_Temperature",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Module_Water"] = {
         name = "Water Consumption Module",
@@ -2337,6 +4384,16 @@ data.nodes = {
         x = 730,
         y = 10,
         desc = "A Module for greatly reducing water consumption.",
+        item = "Module_Water",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 10 },
+        },
     },
     ["Workshop_Module_World_Boss"] = {
         name = "World Boss Module",
@@ -2345,6 +4402,15 @@ data.nodes = {
         x = 1370,
         y = 530,
         desc = "Provides realtime location data on World Bosses",
+        item = "Module_WorldBoss",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 150 },
+        },
     },
     ["Workshop_Module_Wounds"] = {
         name = "Protection Module",
@@ -2353,6 +4419,14 @@ data.nodes = {
         x = 1990,
         y = 390,
         desc = "A handy module that assists your envirosuit with extra layers of protection against flesh wounds.",
+        item = "Module_Wounds",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 50 },
+        },
     },
     ["Workshop_Creature_Bunny_A1"] = {
         name = "Cryogenically Frozen White Long-Haired Bunny",
@@ -2361,6 +4435,15 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A bunny rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Bunny_A1",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Bunny_A2"] = {
         name = "Cryogenically Frozen Black Long-Haired Bunny",
@@ -2369,6 +4452,15 @@ data.nodes = {
         x = 150,
         y = 150,
         desc = "A bunny rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Bunny_A2",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Bunny_B"] = {
         name = "Cryogenically Frozen Spotted Bunny ",
@@ -2377,6 +4469,15 @@ data.nodes = {
         x = 290,
         y = 150,
         desc = "A bunny rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Bunny_B1",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Cat_A1"] = {
         name = "Cryogenically Frozen Grey Tabby Cat",
@@ -2385,6 +4486,15 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A Cat preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Cat_A1",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Cat_A2"] = {
         name = "Cryogenically Frozen Orange Tabby Cat",
@@ -2393,6 +4503,15 @@ data.nodes = {
         x = 150,
         y = 10,
         desc = "A Cat preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Cat_A2",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Cat_A3"] = {
         name = "Cryogenically Frozen Black Cat",
@@ -2401,6 +4520,15 @@ data.nodes = {
         x = 290,
         y = 10,
         desc = "A Cat preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Cat_A3",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Cat_B"] = {
         name = "Cryogenically Frozen Himalayan Seal Point Cat",
@@ -2409,6 +4537,15 @@ data.nodes = {
         x = 430,
         y = 10,
         desc = "A Cat preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Cat_B",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Cat_C"] = {
         name = "Cryogenically Frozen Tortoise Shell Ragdoll Cat",
@@ -2417,6 +4554,15 @@ data.nodes = {
         x = 570,
         y = 10,
         desc = "A Cat preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Cat_C",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Fox_A1"] = {
         name = "Cryogenically Frozen Red Fox",
@@ -2425,6 +4571,15 @@ data.nodes = {
         x = 10,
         y = 570,
         desc = "A fox rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Fox_A1",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Fox_A2"] = {
         name = "Cryogenically Frozen White Fox",
@@ -2433,6 +4588,15 @@ data.nodes = {
         x = 150,
         y = 570,
         desc = "A fox rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Fox_A2",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Fox_A3"] = {
         name = "Cryogenically Frozen Brown Fox",
@@ -2441,69 +4605,168 @@ data.nodes = {
         x = 290,
         y = 570,
         desc = "A fox rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Fox_A3",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A1"] = {
-        name = "Creature Lizard A1",
+        name = "Cryogenically Frozen Spotted Lizard",
         icon = "T_TALENT_Tame_Lizard_A1",
         tree = "Workshop_Pets",
         x = 10,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A1",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A2"] = {
-        name = "Creature Lizard A2",
+        name = "Cryogenically Frozen Blue Lizard",
         icon = "T_TALENT_Tame_Lizard_A2",
         tree = "Workshop_Pets",
         x = 150,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A2",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A3"] = {
-        name = "Creature Lizard A3",
+        name = "Cryogenically Frozen Green Lizard",
         icon = "T_TALENT_Tame_Lizard_A3",
         tree = "Workshop_Pets",
         x = 290,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A3",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A4"] = {
-        name = "Creature Lizard A4",
+        name = "Cryogenically Frozen Grey Lizard",
         icon = "T_TALENT_Tame_Lizard_A4",
         tree = "Workshop_Pets",
         x = 430,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A4",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A5"] = {
-        name = "Creature Lizard A5",
+        name = "Cryogenically Frozen Red Lizard",
         icon = "T_TALENT_Tame_Lizard_A5",
         tree = "Workshop_Pets",
         x = 570,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A5",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A6"] = {
-        name = "Creature Lizard A6",
+        name = "Cryogenically Frozen Striped Lizard",
         icon = "T_TALENT_Tame_Lizard_A6",
         tree = "Workshop_Pets",
         x = 710,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A6",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A7"] = {
-        name = "Creature Lizard A7",
+        name = "Cryogenically Frozen Yellow Lizard",
         icon = "T_TALENT_Tame_Lizard_A7",
         tree = "Workshop_Pets",
         x = 850,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A7",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A8"] = {
-        name = "Creature Lizard A8",
+        name = "Cryogenically Frozen Mottled Lizard",
         icon = "T_TALENT_Tame_Lizard_A8",
         tree = "Workshop_Pets",
         x = 990,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A8",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Lizard_A9"] = {
-        name = "Creature Lizard A9",
+        name = "Cryogenically Frozen Ghost Lizard",
         icon = "T_TALENT_Tame_Lizard_A9",
         tree = "Workshop_Pets",
         x = 1130,
         y = 430,
+        desc = "A lizard rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Lizard_A9",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Tortoise_A1"] = {
         name = "Cryogenically Frozen Brown Tortoise",
@@ -2512,6 +4775,15 @@ data.nodes = {
         x = 10,
         y = 290,
         desc = "A Tortoise rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Tortoise_A1",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Tortoise_A2"] = {
         name = "Cryogenically Frozen Spotted Tortoise",
@@ -2520,6 +4792,15 @@ data.nodes = {
         x = 150,
         y = 290,
         desc = "A Tortoise rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Tortoise_A2",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Tortoise_A3"] = {
         name = "Cryogenically Frozen Orange Tortoise",
@@ -2528,6 +4809,15 @@ data.nodes = {
         x = 290,
         y = 290,
         desc = "A Tortoise rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Tortoise_A3",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Tortoise_A4"] = {
         name = "Cryogenically Frozen Green Tortoise",
@@ -2536,6 +4826,15 @@ data.nodes = {
         x = 430,
         y = 290,
         desc = "A Tortoise rescued from an orbital lab, frozen and waiting for its new owner.",
+        item = "Workshop_Tortoise_A4",
+        dlc = { label = "Penned Pals Pack", icon = "T_ICON_PennedPals" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Pickaxe_Inaris_Alpha"] = {
         name = "Inaris \"Neves\" Pickaxe",
@@ -2544,6 +4843,13 @@ data.nodes = {
         x = 770,
         y = 10,
         desc = "A heavy tool to mine with off-world",
+        item = "Meta_Pickaxe_Inaris_Alpha",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Pickaxe_Inaris_Bravo"] = {
         name = "Inaris \"Night\" Pickaxe",
@@ -2552,6 +4858,15 @@ data.nodes = {
         x = 1050,
         y = 10,
         desc = "A metal base gives this mining axe great grip",
+        item = "Meta_Pickaxe_Inaris_Bravo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Pickaxe_Inaris_Charlie"] = {
         name = "Inaris \"Viridian\" Pickaxe",
@@ -2560,6 +4875,15 @@ data.nodes = {
         x = 1150,
         y = 290,
         desc = "A base model that performs well",
+        item = "Meta_Pickaxe_Inaris_Charlie",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Pickaxe_Inaris_Delta"] = {
         name = "Inaris \"Claret\" Pickaxe",
@@ -2568,6 +4892,15 @@ data.nodes = {
         x = 1250,
         y = 10,
         desc = " A sturdy pickaxe that gets the job done",
+        item = "Meta_Pickaxe_Inaris_Delta",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Pickaxe_Larkwell"] = {
         name = "Larkwell Martinez Pickaxe",
@@ -2576,6 +4909,13 @@ data.nodes = {
         x = 770,
         y = 290,
         desc = "A miner's best friend.",
+        item = "Meta_Pickaxe_Larkwell",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Pickaxe_Reroute_1"] = {
         name = "",
@@ -2608,6 +4948,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "An entry-level 3D printed metal pickaxe.",
+        item = "Meta_Pickaxe_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Alpha"] = {
         name = "Shengong \"Kuang\" Pickaxe",
@@ -2616,6 +4963,13 @@ data.nodes = {
         x = 210,
         y = 290,
         desc = "A high yield, heavy mining tool from an industrial giant.",
+        item = "Meta_Pickaxe_Shengong_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Beta"] = {
         name = "Shengong \"Dong\" Pickaxe",
@@ -2624,6 +4978,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "A robust and hard-bladed alloy steel mining axe.",
+        item = "Meta_Pickaxe_Shengong_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Charlie"] = {
         name = "Shengong \"Jushi\" Pickaxe",
@@ -2632,6 +4993,15 @@ data.nodes = {
         x = 490,
         y = 290,
         desc = "A basic pickaxe, robust if mass-produced.",
+        item = "Meta_Pickaxe_Shengong_Delta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Delta"] = {
         name = "Shengong \"Sui Shi\" Pickaxe",
@@ -2640,6 +5010,15 @@ data.nodes = {
         x = 490,
         y = 10,
         desc = "A serviceable pickaxe, with an edge for fine metal.",
+        item = "Meta_Pickaxe_Shengong_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Echo"] = {
         name = "Shengong UT5 Pickaxe",
@@ -2648,6 +5027,14 @@ data.nodes = {
         x = 1410,
         y = 150,
         desc = "A brand new take on the classic Prospector's Pickaxe. The next generation of tools on Icarus.",
+        item = "Meta_Pickaxe_Shengong_Echo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 150 },
+        },
     },
     ["Workshop_Coal_Fuel"] = {
         name = "UDA Comet Coal Resource Supply",
@@ -2656,6 +5043,13 @@ data.nodes = {
         x = 490,
         y = 150,
         desc = "A collection of 100 Coal collected from Space. 'CONSUME' to open bundle.",
+        item = "Meta_Coal_Set",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Resource_Pack_Aluminium"] = {
         name = "UDA Aluminium Ore Resource Supply",
@@ -2664,6 +5058,13 @@ data.nodes = {
         x = 490,
         y = 290,
         desc = "A collection of 100 Aluminium Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Aluminium",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+        },
     },
     ["Workshop_Resource_Pack_Clay"] = {
         name = "UDA Clay Resource Supply",
@@ -2672,6 +5073,15 @@ data.nodes = {
         x = 10,
         y = 430,
         desc = "A collection of 100 Clay collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Clay",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 15 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 10 },
+        },
     },
     ["Workshop_Resource_Pack_Copper"] = {
         name = "UDA Copper Ore Resource Supply",
@@ -2680,6 +5090,13 @@ data.nodes = {
         x = 170,
         y = 290,
         desc = "A collection of 100 Copper Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Copper",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Resource_Pack_Dirt"] = {
         name = "UDA Dirt Resource Supply",
@@ -2688,6 +5105,13 @@ data.nodes = {
         x = 330,
         y = 10,
         desc = "A collection of 50 Dirt collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Dirt",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Resource_Pack_Gold"] = {
         name = "UDA Gold Ore Resource Supply",
@@ -2696,6 +5120,13 @@ data.nodes = {
         x = 330,
         y = 290,
         desc = "A collection of 100 Gold Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Gold",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+        },
     },
     ["Workshop_Resource_Pack_Limestone"] = {
         name = "UDA Limestone Resource Supply",
@@ -2704,6 +5135,14 @@ data.nodes = {
         x = 10,
         y = 570,
         desc = "A collection of 100 Limestone collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Limestone",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Resource_Pack_Lithium"] = {
         name = "UDA Lithium Ore Resource Supply",
@@ -2712,6 +5151,15 @@ data.nodes = {
         x = 170,
         y = 570,
         desc = "A collection of 100 Lithium Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Lithium",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 30 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 25 },
+        },
     },
     ["Workshop_Resource_Pack_Obsidian"] = {
         name = "UDA Obsidian Resource Supply",
@@ -2720,6 +5168,15 @@ data.nodes = {
         x = 330,
         y = 430,
         desc = "A collection of 100 Obsidian collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Obsidian",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 30 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 25 },
+        },
     },
     ["Workshop_Resource_Pack_Oxite"] = {
         name = "UDA Oxite Resource Supply",
@@ -2728,6 +5185,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A collection of 100 Oxite collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Oxite",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Resource_Pack_Platinum"] = {
         name = "UDA Platinum Ore Resource Supply",
@@ -2736,6 +5200,13 @@ data.nodes = {
         x = 650,
         y = 290,
         desc = "A collection of 100 Platinum Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Platinum",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+        },
     },
     ["Workshop_Resource_Pack_Ruby"] = {
         name = "UDA Crystallized Ruby Resource Supply",
@@ -2744,6 +5215,15 @@ data.nodes = {
         x = 330,
         y = 570,
         desc = "A collection of 50 Crystallized Ruby collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Ruby",
+        expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
+        research = {
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 30 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 350 },
+            { label = "Uranium Rod", icon = "T_ICON_Uranium", color = "#e4ff00", amount = 25 },
+        },
     },
     ["Workshop_Resource_Pack_Scoria"] = {
         name = "UDA Scoria Resource Supply",
@@ -2752,6 +5232,15 @@ data.nodes = {
         x = 170,
         y = 430,
         desc = "A collection of 100 Scoria collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Scoria",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 15 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 10 },
+        },
     },
     ["Workshop_Resource_Pack_Silica"] = {
         name = "UDA Silica Ore Resource Supply",
@@ -2760,6 +5249,13 @@ data.nodes = {
         x = 170,
         y = 150,
         desc = "A collection of 100 Silica Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Silica",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Resource_Pack_Stone"] = {
         name = "UDA Stone Resource Supply",
@@ -2768,6 +5264,13 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A collection of 250 Stone collected by another prospector for you.",
+        item = "Meta_Resource_Pack_Stone",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Resource_Pack_Sulfur"] = {
         name = "UDA Sulfur Resource Supply",
@@ -2776,6 +5279,13 @@ data.nodes = {
         x = 330,
         y = 150,
         desc = "A collection of 100 Sulfur collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Sulfur",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Resource_Pack_Sulfur_0"] = {
         name = "UDA Iron Ore Resource Supply",
@@ -2784,6 +5294,13 @@ data.nodes = {
         x = 10,
         y = 290,
         desc = "A collection of 100 Iron Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Iron",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 50 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Resource_Pack_Titanium"] = {
         name = "UDA Titanium Ore Resource Supply",
@@ -2792,6 +5309,13 @@ data.nodes = {
         x = 810,
         y = 290,
         desc = "A collection of 100 Titanium Ore collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Titanium",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 125 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 450 },
+        },
     },
     ["Workshop_Resource_Pack_Wood"] = {
         name = "UDA Wood Resource Supply",
@@ -2800,6 +5324,13 @@ data.nodes = {
         x = 170,
         y = 10,
         desc = "A collection of 250 Wood collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Wood",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Resource_Pack_Synthetic_Enzymes"] = {
         name = "UDA Synthetic Enzymes Resource Supply",
@@ -2808,6 +5339,13 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A collection of 100 Synthetic Enzymes collected by another prospector for you. 'CONSUME' to open bundle.",
+        item = "Meta_Resource_Pack_Synthetic_Enzymes",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 25 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 150 },
+        },
     },
     ["Workshop_Sickle_Inaris_00"] = {
         name = "Inaris \"Reaper\" Sickle",
@@ -2816,6 +5354,13 @@ data.nodes = {
         x = 430,
         y = 10,
         desc = "A sickle designed for reaping as many seeds as possible.",
+        item = "Meta_Sickle_Inaris_00",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Sickle_Inaris_01"] = {
         name = "Inaris \"Thorn\" Sickle",
@@ -2824,6 +5369,14 @@ data.nodes = {
         x = 630,
         y = 10,
         desc = "A sickle infused with distilled miasmic coating to provide bonuses when harvesting.",
+        item = "Meta_Sickle_Inaris_01",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Sickle_Inaris_02"] = {
         name = "Inaris \"Scorch\" Sickle",
@@ -2832,6 +5385,14 @@ data.nodes = {
         x = 730,
         y = 310,
         desc = "A sickle which emits heat thanks to its obsidian core.",
+        item = "Meta_Sickle_Inaris_02",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Sickle_Inaris_03"] = {
         name = "Inaris \"Icy\" Sickle",
@@ -2840,6 +5401,14 @@ data.nodes = {
         x = 870,
         y = 10,
         desc = "A sickle that is kept frosty due to the research into super cooled ice.",
+        item = "Meta_Sickle_Inaris_03",
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 100 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Sickle_Larkwell"] = {
         name = "Larkwell Martinez Sickle",
@@ -2848,6 +5417,13 @@ data.nodes = {
         x = 210,
         y = 170,
         desc = "A mid-range sickle, perfect for gathering.",
+        item = "Meta_Sickle_Larkwell",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Sickle_Printed"] = {
         name = "MXC Sickle",
@@ -2856,6 +5432,13 @@ data.nodes = {
         x = 10,
         y = 170,
         desc = "A metallic polymer blade, increasing harvesting yield.",
+        item = "Meta_Sickle_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Sickle_Reroute"] = {
         name = "",
@@ -2872,6 +5455,15 @@ data.nodes = {
         x = 1250,
         y = 10,
         desc = "A reliable addition to your arsenal",
+        item = "Meta_Spear_Inaris_Delta",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Pickaxe_Shengong_Delta_1"] = {
         name = "Inaris \"Gris\" Spear",
@@ -2880,6 +5472,13 @@ data.nodes = {
         x = 770,
         y = 10,
         desc = "Slow your foes with this hunting spear",
+        item = "Meta_Spear_Inaris_Alpha",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Spear_Inaris_Bravo"] = {
         name = "Inaris \"Agua\" Spear",
@@ -2888,6 +5487,15 @@ data.nodes = {
         x = 1050,
         y = 10,
         desc = "A sturdily built spear with excellent grip",
+        item = "Meta_Spear_Inaris_Bravo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Spear_Inaris_Charlie"] = {
         name = "Inaris \"Cobalt\" Spear",
@@ -2896,6 +5504,15 @@ data.nodes = {
         x = 1150,
         y = 290,
         desc = "A well made spear that's also lightweight",
+        item = "Meta_Spear_Inaris_Charlie",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 250 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 200 },
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 200 },
+        },
     },
     ["Workshop_Spear_Larkwell"] = {
         name = "Larkwell Martinez Spear",
@@ -2904,6 +5521,13 @@ data.nodes = {
         x = 770,
         y = 290,
         desc = "A tough and deadly multi-purpose weapon.",
+        item = "Meta_Spear_Larkwell",
+        research = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 1000 },
+        },
+        craft = {
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 400 },
+        },
     },
     ["Workshop_Spear_Printed"] = {
         name = "MXC Spear",
@@ -2912,6 +5536,13 @@ data.nodes = {
         x = 10,
         y = 150,
         desc = "A low quality, but perfectly serviceable 3D printed spear.",
+        item = "Meta_Spear_Printed",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 75 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 25 },
+        },
     },
     ["Workshop_Spear_Reroute"] = {
         name = "",
@@ -2944,6 +5575,13 @@ data.nodes = {
         x = 210,
         y = 10,
         desc = "The Xingxing may not excel in any area, but represents unalloyed adequacy.",
+        item = "Meta_Spear_Shengong_Alpha",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Spear_Shengong_Beta"] = {
         name = "Shengong \"Gong Bu\" Spear",
@@ -2952,6 +5590,13 @@ data.nodes = {
         x = 210,
         y = 290,
         desc = "Doesn't need to last a lifetime, to save one.",
+        item = "Meta_Spear_Shengong_Beta",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 300 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 100 },
+        },
     },
     ["Workshop_Spear_Shengong_Charlie"] = {
         name = "Shengong \"Dida\" Spear",
@@ -2960,6 +5605,15 @@ data.nodes = {
         x = 490,
         y = 10,
         desc = "A decent spear that knows exactly what it is.",
+        item = "Meta_Spear_Shengong_Charlie",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Spear_Shengong_Delta"] = {
         name = "Shengong \"Jiju\" Spear",
@@ -2968,6 +5622,15 @@ data.nodes = {
         x = 490,
         y = 290,
         desc = "A minor miracle of low cost production.",
+        item = "Meta_Spear_Shengong_Detla",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 1000 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 750 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
     },
     ["Workshop_Spear_Shengong_Echo"] = {
         name = "Shengong PF1 Spear",
@@ -2976,69 +5639,165 @@ data.nodes = {
         x = 1410,
         y = 150,
         desc = "A brand new take on the classic Prospector's Spear. The next generation of tools on Icarus.",
+        item = "Meta_Spear_Shengong_Echo",
+        expansion = { label = "New Frontiers", icon = "T_FeatureLevelIcon_NewFrontiers3" },
+        research = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 500 },
+        },
+        craft = {
+            { label = "Red Exotics", icon = "T_ICON_RedExotic", color = "#ef1a00", amount = 150 },
+        },
     },
     ["Workshop_Creature_Dog_A1"] = {
-        name = "Creature Dog A1",
+        name = "Cryogenically Frozen Golden Labrador",
         icon = "T_Talent_TameDog_A1",
         tree = "Workshop_Tames",
         x = 290,
         y = 290,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_A1",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_A2"] = {
-        name = "Creature Dog A2",
+        name = "Cryogenically Frozen Chocolate Labrador",
         icon = "T_Talent_TameDog_A2",
         tree = "Workshop_Tames",
         x = 430,
         y = 290,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_A2",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_B1"] = {
-        name = "Creature Dog B1",
+        name = "Cryogenically Frozen German Shepherd",
         icon = "T_Talent_TameDog_B1",
         tree = "Workshop_Tames",
         x = 290,
         y = 150,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_B1",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_B2"] = {
-        name = "Creature Dog B2",
+        name = "Cryogenically Frozen Panda German Shepherd",
         icon = "T_Talent_TameDog_B2",
         tree = "Workshop_Tames",
         x = 430,
         y = 150,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_B2",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_C1"] = {
-        name = "Creature Dog C1",
+        name = "Cryogenically Frozen Pug",
         icon = "T_Talent_TameDog_C1",
         tree = "Workshop_Tames",
         x = 150,
         y = 150,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_C1",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_C2"] = {
-        name = "Creature Dog C2",
+        name = "Cryogenically Frozen French Bulldog",
         icon = "T_Talent_TameDog_C2",
         tree = "Workshop_Tames",
         x = 150,
         y = 290,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_C2",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_D1"] = {
-        name = "Creature Dog D1",
+        name = "Cryogenically Frozen Tan Laika",
         icon = "T_Talent_TameDog_D1",
         tree = "Workshop_Tames",
         x = 10,
         y = 150,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_D1",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_D2"] = {
-        name = "Creature Dog D2",
+        name = "Cryogenically Frozen Brown Laika",
         icon = "T_Talent_TameDog_D2",
         tree = "Workshop_Tames",
         x = 10,
         y = 290,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_D2",
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Dog_E"] = {
-        name = "Creature Dog E",
+        name = "Cryogenically Frozen Border Collie",
         icon = "T_Talent_TameDog_E",
         tree = "Workshop_Tames",
         x = 570,
         y = 210,
+        desc = "A Dog preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Dog_E",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Horse_A1"] = {
         name = "Cryogenically Frozen Brown Horse",
@@ -3047,6 +5806,15 @@ data.nodes = {
         x = 10,
         y = 10,
         desc = "A Horse preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Horse_A1",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Horse_A2"] = {
         name = "Cryogenically Frozen Black Horse",
@@ -3055,6 +5823,15 @@ data.nodes = {
         x = 150,
         y = 10,
         desc = "A Horse preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Horse_A2",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
     ["Workshop_Creature_Horse_A3"] = {
         name = "Cryogenically Frozen White Horse",
@@ -3063,6 +5840,15 @@ data.nodes = {
         x = 290,
         y = 10,
         desc = "A Horse preserved in a cryogenic stasis that can be deployed and defrosted on planet.",
+        item = "Workshop_Horse_A3",
+        dlc = { label = "Pet Companions", icon = "T_ICON_Paws" },
+        research = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 500 },
+            { label = "Exotics", icon = "Icon_MetaExotic", color = "#dabdef", amount = 250 },
+        },
+        craft = {
+            { label = "Ren", icon = "Icon_RenCurrency", color = "#f8c944", amount = 250 },
+        },
     },
 }
 
