@@ -55,9 +55,13 @@ python scripts/generate_tables.py --in-dir ../Data/InGameFiles --out-dir . [--on
 | `text` | The text as it is |
 | `number` | A number, sorted as a number |
 | `list` | Several texts, separated by commas |
+| `lines` | Several texts, one per line |
 | `item` | An item with its icon, through `Template:Item icon` |
 | `creature` | A creature with its icon, through `Template:Creature icon` |
 | `file` | A picture, 50 pixels wide |
+
+A column can have `sort` (`number` sorts "+125" or "600s" by their numbers). A table can have `class` (CSS classes, such as `sticky-col-table`
+for a first column that stays visible) and `align` (such as `center`).
 
 A table that needs a layout of its own can have `lua(game)` instead, which returns the whole Lua file, and its own display module.
 The ore tables (`tables/ores.py`, `Module:OreDistribution`) do that.

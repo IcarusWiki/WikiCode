@@ -34,16 +34,26 @@ local formats = {
         end
         return table.concat(entries, ", ")
     end,
+    lines = function(value)
+        local lines = {}
+        for _, line in ipairs(value) do
+            lines[#lines + 1] = mw.text.nowiki(line)
+        end
+        return table.concat(lines, "<br>")
+    end,
     item = function(value, frame) return frame:expandTemplate({ title = "Item icon", args = { value } }) end,
     creature = function(value, frame) return frame:expandTemplate({ title = "Creature icon", args = { value } }) end,
     file = function(value) return ("[[File:%s|50px|link=]]"):format(value) end,
 }
 
 local function render_table(data, frame)
-    local wrapper = mw.html.create("table"):addClass("sortable wikitable")
+    local wrapper = mw.html.create("table"):addClass("sortable wikitable"):addClass(data.class)
+    if data.align then
+        wrapper:css("text-align", data.align)
+    end
     local header = wrapper:tag("tr")
     for _, column in ipairs(data.columns) do
-        header:tag("th"):wikitext(column.label)
+        header:tag("th"):attr("data-sort-type", column.sort):wikitext(column.label)
     end
     for _, row in ipairs(data.rows) do
         local line = wrapper:tag("tr")
