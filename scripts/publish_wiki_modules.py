@@ -69,6 +69,12 @@ def parse_args() -> argparse.Namespace:
         help="Create this mapped page if it doesn't exist yet. Other missing pages are an error, "
         "so that a typo in a title doesn't create a page.",
     )
+    parser.add_argument(
+        "--tables",
+        type=Path,
+        metavar="JSON_FILE",
+        help="Also publish every table of this list (tables/tables.json). Their pages are created if needed.",
+    )
     return parser.parse_args()
 
 
@@ -82,6 +88,12 @@ def parse_mapping(text: str) -> tuple[Path, str]:
         fail(f"Mapped file does not exist: {local_path}")
 
     return local_path, page_title.strip()
+
+
+def read_tables(list_file: Path) -> list[tuple[Path, str]]:
+    """Return file and page of every table in the list."""
+    tables = json.loads(list_file.read_text(encoding="utf-8"))
+    return [(Path(table["file"]), table["page"]) for table in tables.values()]
 
 
 def normalize_text(text: str) -> str:
@@ -263,6 +275,16 @@ def main() -> None:
     if unknown:
         fail(f"--allow-create names pages without a --map: {', '.join(sorted(unknown))}")
 
+    tables = read_tables(args.tables) if args.tables else []
+    # A table without a file (its first run failed) must not hold up the other pages; the end of the run reports it
+    missing_files = [str(local_path) for local_path, _ in tables if not local_path.is_file()]
+    mappings += [(local_path, page_title) for local_path, page_title in tables if local_path.is_file()]
+    pages = [page_title for _, page_title in mappings]
+    doubles = {page_title for page_title in pages if pages.count(page_title) > 1}
+    if doubles:
+        fail(f"More than one file for the same page: {', '.join(sorted(doubles))}")
+    may_create = {*args.allow_create, *(page_title for _, page_title in tables)}
+
     client = MediaWikiClient(args.api_url, username, password)
     print(f"Logging into wiki API at {args.api_url} as {username}")
     client.login()
@@ -287,7 +309,7 @@ def main() -> None:
         remote_text = client.fetch_page_text(page_title)
 
         if remote_text is None:
-            if page_title not in args.allow_create:
+            if page_title not in may_create:
                 fail(f"Configured wiki page does not exist: {page_title}")
             if "createpage" not in rights:
                 fail(f"{username} cannot create {page_title}: missing the right createpage.")
@@ -309,6 +331,8 @@ def main() -> None:
         f"Finished publishing wiki modules: {updated_count} updated, "
         f"{skipped_count} unchanged"
     )
+    if missing_files:
+        fail(f"Tables without a file were not published: {', '.join(missing_files)}")
 
 
 if __name__ == "__main__":
