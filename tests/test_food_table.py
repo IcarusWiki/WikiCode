@@ -30,22 +30,29 @@ def localized(value):
     return f'NSLOCTEXT("T", "K", "{value}")' if value else ""
 
 
-def dish(restores=None, effects=None, lifetime=600, spoils=800, tags=(), **modifier):
+def dish(restores=None, effects=None, lifetime=600, spoils=800, tags=(), level="None", source=True, **modifier):
     return {"restores": {"BaseFoodRecovery_+": 50} if restores is None else restores, "effects": {**SLOT, "BaseMaximumHealth_+": 75} if effects is None else effects,
-            "spoils": spoils, "tags": tags, "modifier": {"ModifierLifetime": lifetime, **modifier}}
+            "spoils": spoils, "tags": tags, "level": level, "source": source, "modifier": {"ModifierLifetime": lifetime, **modifier}}
 
 
 def build(folder, foods, change=None):
     """foods: list of (display name, dish)"""
     tables = {
         "Items/D_ItemsStatic": [{"Name": f"I{i}", "Itemable": {"RowName": f"N{i}"}, "Consumable": {"RowName": f"C{i}"}, "Decayable": {"RowName": f"D{i}" if d["spoils"] else "None"},
-                                 "Manual_Tags": {"GameplayTags": [{"TagName": tag} for tag in d["tags"]]}} for i, (_, d) in enumerate(foods)]
-        + [{"Name": "Rock", "Itemable": {"RowName": "None"}, "Consumable": {"RowName": "None"}, "Decayable": {"RowName": "None"}, "Manual_Tags": {"GameplayTags": []}}],
+                                 "Manual_Tags": {"GameplayTags": [{"TagName": tag} for tag in d["tags"]]}, "Metadata": {"RequiredFeatureLevel": {"RowName": d["level"]}}} for i, (_, d) in enumerate(foods)]
+        + [{"Name": "Rock", "Itemable": {"RowName": "None"}, "Consumable": {"RowName": "None"}, "Decayable": {"RowName": "None"}, "Manual_Tags": {"GameplayTags": []}, "Metadata": {}}],
+        "Items/D_ItemTemplate": [{"Name": f"Template{i}", "ItemStaticData": {"RowName": f"I{i}"}} for i in range(len(foods))],
+        "Crafting/D_ProcessorRecipes": [{"Name": f"R{i}", "Outputs": [{"Element": {"RowName": f"Template{i}"}}]} for i, (_, d) in enumerate(foods) if d["source"]],
+        "Items/D_ItemRewards": [{"Name": "None", "Rewards": []}], "MetaWorkshop/D_WorkshopItems": [{"Name": "None", "Item": {"RowName": "None"}}],
+        "Quests/D_DynamicQuestRewardItems": [{"Name": "None", "Rewards": []}],
+        "Development/D_FeatureLevels": [{"Name": name, "bEnableForShip": ship, "bEnableForPreview": preview} for name, ship, preview in (
+            ("Laika", True, False), ("DisabledAll", True, False), ("Development", False, False), ("ComingSoon", True, True))],
         "Traits/D_Itemable": [{"Name": f"N{i}", "DisplayName": localized(name)} for i, (name, _) in enumerate(foods)],
         "Traits/D_Consumable": [{"Name": f"C{i}", "Stats": stats(d["restores"]), "Modifier": {"Modifier": {"RowName": f"M{i}"}, **d["modifier"]}} for i, (_, d) in enumerate(foods)],
         "Modifiers/D_ModifierStates": [{"Name": f"M{i}", "GrantedStats": stats(d["effects"])} for i, (_, d) in enumerate(foods)],
-        "Traits/D_Decayable": [{"Name": f"D{i}", "SpoilTime": d["spoils"]} for i, (_, d) in enumerate(foods)],
-        "Stats/D_Stats": [{"Name": name, "PositiveDescription": localized(value and "+" + value), "NegativeDescription": localized(value and "-" + value)} for name, value in TEXTS.items()],
+        "Traits/D_Decayable": [{"Name": f"D{i}", "SpoilTime": d["spoils"], "SpoiledItem": {"RowName": "None"}} for i, (_, d) in enumerate(foods)],
+        "Stats/D_Stats": [{"Name": name, "PositiveDescription": localized(value and "+" + value), "NegativeDescription": localized(value and "-" + value),
+                           "DisplayOperations": [{"Operation": "Division", "Value": 100}] if "Temperature" in name else []} for name, value in TEXTS.items()],
     }
     if change:
         change(tables)
@@ -81,6 +88,66 @@ def test_missing_effects_and_negative_ones(tmp_path):
 
 def test_temperature_is_stored_times_100(tmp_path):
     assert build(tmp_path, [("Soup", dish(effects={**SLOT, "BaseInternalTemperatureModification_+": 1000}))])["rows"][0][-1] == ["+10C to Temperature"]
+
+
+@pytest.mark.parametrize("operations, shown", [
+    ([], "+1234567C"), ([("Division", 1000)], "+1234.567C"), ([("Multiply", 2)], "+2469134C"), ([("Addition", 1), ("Division", 2)], "+617284C")])
+def test_units_come_from_the_game(tmp_path, operations, shown):
+    def change(tables):
+        row = next(row for row in tables["Stats/D_Stats"] if "Temperature" in row["Name"])
+        row["DisplayOperations"] = [{"Operation": name, "Value": value} for name, value in operations]
+    table = build(tmp_path, [("Soup", dish(effects={**SLOT, "BaseInternalTemperatureModification_+": 1234567}))], change)
+    assert table["rows"][0][-1] == [shown + " to Temperature"]
+
+
+def test_units_also_apply_to_the_columns(tmp_path):
+    def change(tables):
+        next(row for row in tables["Stats/D_Stats"] if row["Name"] == "BaseMaximumHealth_+")["DisplayOperations"] = [{"Operation": "Division", "Value": 10}]
+    row = build(tmp_path, [("Soup", dish(effects={**SLOT, "BaseMaximumHealth_+": 750, "BaseMaximumStamina_+": 5}))], change)["rows"][0]
+    assert (row[2], row[7]) == ("+80", "+75")
+
+
+def test_unknown_unit_stops(tmp_path):
+    def change(tables):
+        next(row for row in tables["Stats/D_Stats"] if row["Name"] == "BaseMaximumHealth_+")["DisplayOperations"] = [{"Operation": "Root", "Value": 2}]
+    with pytest.raises(ValueError, match="BaseMaximumHealth.*Root"):
+        build(tmp_path, [("Soup", dish())], change)
+
+
+@pytest.mark.parametrize("level, listed", [("Laika", True), ("None", True), ("Development", False), ("ComingSoon", False), ("DisabledAll", False)])
+def test_feature_level(tmp_path, level, listed):
+    assert ("Cake" in names(build(tmp_path, [("Jerky", dish()), ("Cake", dish(level=level))]))) == listed
+
+
+def test_item_without_metadata_is_live(tmp_path):
+    table = build(tmp_path, [("Jerky", dish()), ("Bread", dish())], lambda tables: tables["Items/D_ItemsStatic"][0].pop("Metadata"))
+    assert names(table) == ["Bread", "Jerky"]
+
+
+def test_unknown_feature_level_stops(tmp_path):
+    with pytest.raises(ValueError, match="I0.*NewLevel"):
+        build(tmp_path, [("Jerky", dish(level="NewLevel"))])
+
+
+def test_food_that_nothing_gives_is_left_out(tmp_path, capsys):
+    assert names(build(tmp_path, [("Jerky", dish()), ("Fish Roll", dish(source=False))])) == ["Jerky"]
+    assert "Fish Roll" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("table, row", [
+    ("Items/D_ItemRewards", {"Rewards": [{"Item": {"RowName": "template1"}}]}), ("Quests/D_DynamicQuestRewardItems", {"Rewards": [{"Item": {"RowName": "Template1"}}]}),
+    ("MetaWorkshop/D_WorkshopItems", {"Item": {"RowName": "Template1"}}), ("Traits/D_Decayable", {"SpoiledItem": {"RowName": "Template1"}}),
+    ("Crafting/D_ProcessorRecipes", {"Outputs": [{"Element": {"RowName": "I1"}}]})])
+def test_other_sources(tmp_path, table, row):
+    foods = [("Jerky", dish()), ("Fruit", dish(source=False))]
+    assert names(build(tmp_path, foods, lambda tables: tables[table].append({"Name": "New", **row}))) == ["Fruit", "Jerky"]
+
+
+def test_piece_of_a_whole_cake_has_a_source(tmp_path):
+    def change(tables):
+        tables["Items/D_ItemsStatic"][1]["Name"] = "I0_Piece"
+        tables["Items/D_ItemTemplate"][1]["ItemStaticData"]["RowName"] = "I0_Piece"
+    assert names(build(tmp_path, [("Cake", dish(tags=["Item.Deployable.Food"])), ("Cake Piece", dish(source=False))], change)) == ["Cake Piece"]
 
 
 def test_effect_whose_text_has_no_number(tmp_path):
@@ -127,13 +194,15 @@ def test_unexpected_data_stops(tmp_path, foods, message):
 @pytest.mark.parametrize("table, column", [
     ("Items/D_ItemsStatic", "Consumable"), ("Items/D_ItemsStatic", "Itemable"), ("Items/D_ItemsStatic", "Decayable"), ("Items/D_ItemsStatic", "Manual_Tags"),
     ("Traits/D_Itemable", "DisplayName"), ("Traits/D_Consumable", "Stats"), ("Traits/D_Consumable", "Modifier"), ("Modifiers/D_ModifierStates", "GrantedStats"),
-    ("Traits/D_Decayable", "SpoilTime"), ("Stats/D_Stats", "PositiveDescription")])
+    ("Traits/D_Decayable", "SpoilTime"), ("Stats/D_Stats", "PositiveDescription"), ("Stats/D_Stats", "DisplayOperations"), ("Items/D_ItemsStatic", "Metadata"),
+    ("Items/D_ItemTemplate", "ItemStaticData"), ("Crafting/D_ProcessorRecipes", "Outputs"), ("Items/D_ItemRewards", "Rewards"), ("MetaWorkshop/D_WorkshopItems", "Item"),
+    ("Quests/D_DynamicQuestRewardItems", "Rewards"), ("Traits/D_Decayable", "SpoiledItem"), ("Development/D_FeatureLevels", "bEnableForShip")])
 def test_renamed_column_stops(tmp_path, table, column):
     def rename(tables):
         for row in tables[table]:
             row["Renamed"] = row.pop(column)
     with pytest.raises(ValueError, match=column):
-        build(tmp_path, [("Jerky", dish())], rename)
+        build(tmp_path, [("Jerky", dish(level="Laika"))], rename)
 
 
 @pytest.mark.parametrize("stat", ["BaseMaximumHealth_+", "BaseFoodStomachSlots_+", "BaseFoodRecovery_+"])

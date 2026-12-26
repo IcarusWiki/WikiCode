@@ -6,15 +6,22 @@ import re
 
 from game_data import GameFiles, field, is_unreleased, text
 
-# Animal feed, items the game hides from its field guide because players can't get them, and whole cakes, whose pieces are the food.
-LEFT_OUT = {"Item.AnimalFeed", "FieldGuide.BlackList", "Item.Deployable.Food"}
+WHOLE_CAKE = "Item.Deployable.Food"  # its pieces are the food
+# Animal feed, items the game hides from its field guide, and whole cakes.
+LEFT_OUT = {"Item.AnimalFeed", "FieldGuide.BlackList", WHOLE_CAKE}
+# Where players get items: the game's table and the column that names the items.
+SOURCES = {
+    "Crafting/D_ProcessorRecipes.json": "Outputs",
+    "Items/D_ItemRewards.json": "Rewards",
+    "Quests/D_DynamicQuestRewardItems.json": "Rewards",
+    "MetaWorkshop/D_WorkshopItems.json": "Item",
+    "Traits/D_Decayable.json": "SpoiledItem",
+}
 STOMACH_SLOT = "BaseFoodStomachSlots_+"
 MEALS = ("BaseFoodRecovery_+", "BaseWaterRecovery_+")
 STAMINA, HEALTH = "BaseMaximumStamina_+", "BaseMaximumHealth_+"
 # The effects that have a column of their own, and the sign after the number.
 COLUMNS = {STAMINA: "", "BaseStaminaRegen_+%": "%", HEALTH: "", "BaseHealthRegen_+%": "%", "BaseExperience_+%": "%"}
-# Values that the game stores in another unit than its text shows.
-DIVISORS = {"BaseInternalTemperatureModification_+": 100}
 RESTORED = " when Consumed"
 
 
@@ -47,20 +54,72 @@ def linked_row(game: GameFiles, item: dict, column: str, table: str) -> dict | N
     return rows[name]
 
 
+def row_names(value) -> set[str]:
+    """Return every row that a value names, in lower case, because the game ignores case in names."""
+    if isinstance(value, dict):
+        named = {value["RowName"].lower()} if isinstance(value.get("RowName"), str) else set()
+        return named.union(*map(row_names, value.values()))
+    return set().union(*map(row_names, value)) if isinstance(value, list) else set()
+
+
+def available_items(game: GameFiles) -> set[str]:
+    """Return the items, in lower case, that players can get."""
+    given = set().union(*(row_names(field(row, column)) for table, column in SOURCES.items() for row in game.rows(table).values()))
+    templates = game.rows("Items/D_ItemTemplate.json")
+    given |= {field(row, "ItemStaticData")["RowName"].lower() for name, row in templates.items() if name.lower() in given}
+    cakes = {name.lower() for name, item in game.rows("Items/D_ItemsStatic.json").items() if WHOLE_CAKE in tags(item)}
+    return given | {f"{cake}_piece" for cake in cakes & given}
+
+
+def tags(item: dict) -> set[str]:
+    return {tag["TagName"] for tag in field(item, "Manual_Tags")["GameplayTags"]}
+
+
+def is_live(game: GameFiles, item: dict) -> bool:
+    """Tell whether the feature level that an item needs is part of the released game."""
+    level = item.get("Metadata", {}).get("RequiredFeatureLevel", {}).get("RowName", "None")
+    if level == "None":
+        return True
+    levels = game.rows("Development/D_FeatureLevels.json")
+    if level not in levels:
+        raise ValueError(f"{item['Name']} needs the feature level {level}, which isn't in the game's list")
+    return level != "DisabledAll" and field(levels[level], "bEnableForShip") and not field(levels[level], "bEnableForPreview")
+
+
+def plain(value: int | float) -> str:
+    return f"{value:.10g}"
+
+
+def shown_value(statistics: dict[str, dict], name: str, value: int | float) -> int | float:
+    """Convert a value to the unit that the game shows."""
+    for operation in field(statistics[name], "DisplayOperations"):
+        kind, amount = operation["Operation"], operation["Value"]
+        if kind == "Division":
+            value /= amount
+        elif kind == "Multiply":
+            value *= amount
+        elif kind == "Addition":
+            value += amount
+        else:
+            raise ValueError(f"The statistic {name} uses the unknown operation {kind}")
+    return value
+
+
 def describe(statistics: dict[str, dict], name: str, value: int | float) -> str:
     """Return the game's text for a statistic, such as '+10% Melee Damage'."""
     if name not in statistics:
         raise ValueError(f"The statistic {name} isn't in the game's list")
+    value = shown_value(statistics, name, value)
     template = text(field(statistics[name], "PositiveDescription" if value > 0 else "NegativeDescription"))
-    description = template.replace("{0}", f"{abs(value) / DIVISORS.get(name, 1):g}")
+    description = template.replace("{0}", plain(abs(value)))
     if not description or "{" in description:
         raise ValueError(f"The statistic {name} has no usable text for {value}: {template!r}")
     return description
 
 
-def food_row(game: GameFiles, item: dict, statistics: dict[str, dict]) -> list | None:
+def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available: set[str]) -> list | None:
     """Return the table row of an item, or nothing if it isn't a food with an effect."""
-    if LEFT_OUT & {tag["TagName"] for tag in field(item, "Manual_Tags")["GameplayTags"]}:
+    if LEFT_OUT & tags(item) or not is_live(game, item):
         return None
     consumable = linked_row(game, item, "Consumable", "Traits/D_Consumable.json")
     modifier = consumable and field(consumable, "Modifier")
@@ -81,6 +140,9 @@ def food_row(game: GameFiles, item: dict, statistics: dict[str, dict]) -> list |
     name = text(game_name)
     if not name:
         raise ValueError(f"{item['Name']} has no name")
+    if item["Name"].lower() not in available:
+        print(f"Food: {name} is left out, as nothing in the game files gives it")
+        return None
     if modifier.get("ModifierEffectiveness", 100) != 100:
         raise ValueError(f"{item['Name']} has the ModifierEffectiveness {modifier['ModifierEffectiveness']}, but the table shows full effects")
     lifetime = number(modifier.get("ModifierLifetime"), f"ModifierLifetime of {item['Name']}")
@@ -89,13 +151,14 @@ def food_row(game: GameFiles, item: dict, statistics: dict[str, dict]) -> list |
     decay = linked_row(game, item, "Decayable", "Traits/D_Decayable.json")
     spoils = number(field(decay, "SpoilTime"), f"SpoilTime of {decay['Name']}") if decay else 0
 
+    columns = {stat: shown_value(statistics, stat, effects.get(stat, 0)) for stat in COLUMNS}
     return [
         name,
         [describe(statistics, stat, value).removesuffix(RESTORED) for stat, value in restores.items()],
-        f"{effects.get(STAMINA, 0) + effects.get(HEALTH, 0):+g}",
-        f"{lifetime:g}s",
-        f"{spoils:g}s" if spoils else "",
-        *(f"{effects.get(stat, 0):+g}{unit}" for stat, unit in COLUMNS.items()),
+        f"{columns[STAMINA] + columns[HEALTH]:+.10g}",
+        f"{plain(lifetime)}s",
+        f"{plain(spoils)}s" if spoils else "",
+        *(f"{columns[stat]:+.10g}{unit}" for stat, unit in COLUMNS.items()),
         [describe(statistics, stat, value) for stat, value in effects.items() if stat not in COLUMNS and stat != STOMACH_SLOT],
     ]
 
@@ -106,9 +169,12 @@ def build(game: GameFiles) -> dict:
         if name not in statistics:
             raise ValueError(f"The statistic {name} isn't in the game's list. Did the game rename it?")
 
+    if not any("Metadata" in item for item in game.rows("Items/D_ItemsStatic.json").values()):
+        raise ValueError("No item has the column Metadata. Did the game rename it?")
+    available = available_items(game)
     foods: dict[str, list] = {}
     for item in game.rows("Items/D_ItemsStatic.json").values():
-        row = food_row(game, item, statistics)
+        row = food_row(game, item, statistics, available)
         if not row:
             continue
         if row[0] in foods:
