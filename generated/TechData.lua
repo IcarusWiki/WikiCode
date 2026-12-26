@@ -1651,7 +1651,7 @@ data.nodes = {
         x = 10175,
         y = 560,
         recipes = 5,
-        unlocks = { "Homestead WildFlower Bluebell", "Homestead WildFlower Strawflower", "Homestead WildFlower Poppy", "Homestead WildFlower Daisy", "Homestead WildFlower Lavender" },
+        unlocks = { "Wildflower (Bluebell)", "Wildflower (Strawflower)", "Wildflower (Poppy)", "Wildflower (Daisy)", "Wildflower (Lavender)" },
         made_at = { "Decoration Bench" },
     },
     ["Food_Trough"] = {

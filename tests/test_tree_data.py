@@ -153,3 +153,14 @@ def test_workshop_categories_have_their_own_icons(workshop):
     assert 'label = "Envirosuits",\n        icon = "Icon_PlayerSlot",' in workshop
     assert 'label = "Norex",\n        icon = "T_Icon_Workshop_Biolab",' in workshop
     assert "ITEM_Meta_Pickaxe" not in workshop.split("data.nodes")[0]
+
+
+def test_unlocks_are_real_item_names(tech):
+    # Recipes and item tables don't always agree on capitals: WildFlower, Wildflower
+    real = set()
+    for row in rows("Traits", "D_Itemable.json"):
+        found = re.search(r'"((?:[^"\\]|\\.)*)"\s*\)$', row.get("DisplayName") or "")
+        if found:
+            real.add(found[1].strip())
+    listed = {name for text in nodes(tech).values() for name in strings(text, "unlocks")}
+    assert sorted(name for name in listed if name.strip() not in real) == []

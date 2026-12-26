@@ -1059,9 +1059,12 @@ def main():
         trees_by_archetype[archetype].append(name)
 
     # ── What blueprints and workshop items unlock, cost and need ──────────
+    # Recipes don't always write a template's name with the same capitals: WildFlower, Wildflower
+    static_by_lower_template = {name.lower(): static for name, static in template_to_static.items()}
+
     def output_name(template):
         _, label, _, _ = resolve_item(
-            template_to_static.get(template) or template, workshop_to_static, static_to_itemable,
+            template_to_static.get(template) or static_by_lower_template.get(template.lower()) or template, workshop_to_static, static_to_itemable,
             itemable_icons, itemable_names, itemable_by_lower, template_to_static
         )
         return label or template.replace("_", " ")

@@ -821,6 +821,12 @@
 .iww-tree-tip-list.is-medium { columns: 2; column-gap: 14px; }
 .iww-tree-tip-list.is-large { columns: 3; column-gap: 14px; font-size: 11px; }
 
+/* Room for the set with 40 blueprints. The picture is on the tile as well. */
+@media (max-width: 768px) {
+    .iww-tree-tip-picture { display: none; }
+    .iww-tree-tip-list.is-large { columns: 2; column-gap: 10px; font-size: 10px; line-height: 1.25; }
+}
+
 /* Currencies keep the game's colors, so they need the dark base in every theme */
 .iww-tree-tip-costs {
     display: flex;
