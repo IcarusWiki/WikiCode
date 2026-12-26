@@ -25,12 +25,12 @@ end
 
 --- How each column type shows a value.
 local formats = {
-    text = function(value) return value end,
+    text = mw.text.nowiki,
     number = function(value) return tostring(value) end,
     list = function(value)
         local entries = {}
         for _, entry in ipairs(value) do
-            entries[#entries + 1] = entry
+            entries[#entries + 1] = mw.text.nowiki(entry)
         end
         return table.concat(entries, ", ")
     end,
@@ -60,7 +60,7 @@ local function render_pictures(pictures)
     for _, picture in ipairs(pictures) do
         local names = {}
         for _, name in ipairs(picture[2]) do
-            names[#names + 1] = name
+            names[#names + 1] = mw.text.nowiki(name)
         end
         list:tag("li")
             :css({ display = "inline-block", ["vertical-align"] = "top" })

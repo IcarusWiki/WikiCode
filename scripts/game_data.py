@@ -21,6 +21,8 @@ class GameFiles:
             table = json.loads((self.root / path).read_text(encoding="utf-8-sig"))
         except FileNotFoundError:
             raise ValueError(f"The game file {path} is missing") from None
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"The game file {path} is broken: {exc}") from None
         defaults = table.get("Defaults", {})
         return {row["Name"]: {**defaults, **row} for row in table["Rows"]}
 
@@ -32,10 +34,14 @@ def field(row: dict, name: str):
     return row[name]
 
 
+def is_unreleased(value: str) -> bool:
+    """Tell whether a text is marked [DNT] (do not translate), as the game does for unreleased content."""
+    return parse_nsloctext(value).upper().startswith("[DNT]")
+
+
 def text(value: str) -> str:
-    """Return the English text. Unreleased content is marked [DNT] (do not translate) and gives an empty text."""
-    result = parse_nsloctext(value)
-    return "" if result.upper().startswith("[DNT]") else result
+    """Return the English text. Unreleased content gives an empty text."""
+    return "" if is_unreleased(value) else parse_nsloctext(value)
 
 
 def asset(value: str) -> str:

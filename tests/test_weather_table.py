@@ -25,7 +25,7 @@ def storm(name, groups, tier=1, length=340, picture="Winds_Light"):
             "WeatherImage": f"Texture2D'/Game/UI/{picture}.{picture}'" if picture else "None"}
 
 
-def build(folder, storms, pool=None, groups=None):
+def build(folder, storms, pool=None, groups=None, change=None):
     """groups: names of further biome groups with the display names of their regions."""
     groups = {"Pro_Swamp": ["Mosswood"], "Pro_Volcanic": ["Lava Flows"], "Olympus_Conifer": ["Forest"], **(groups or {})}
     tables = {
@@ -35,6 +35,8 @@ def build(folder, storms, pool=None, groups=None):
         "D_WeatherTierIcon": [{"Name": f"Tier{i}", "TierIcon": f"/Game/UI/WeatherTier{i}.WeatherTier{i}"} for i in range(7)],
     }
     regions = [{"Name": f"{g}_{i}", "DisplayName": loc(name)} for g, r in groups.items() for i, name in enumerate(r)]
+    if change:
+        change(tables, regions)
     for path, rows in [(f"Weather/{name}.json", rows) for name, rows in tables.items()] + [("Prospects/D_Biomes.json", regions)]:
         (folder / path).parent.mkdir(parents=True, exist_ok=True)
         (folder / path).write_text(json.dumps({"Defaults": {}, "Rows": rows}), encoding="utf-8")
@@ -73,6 +75,38 @@ def test_unknown_group_stops(tmp_path):
 def test_unreleased_group_is_ignored(tmp_path):
     table = build(tmp_path, {"A": storm("Rain", ["Ark_Coast", "Pro_Swamp"]), "B": storm("Mist", ["Ark_Coast"])}, groups={"Ark_Coast": ["[DNT] Ark Coast"]})
     assert [row[:3] for row in table["rows"]] == [["Rain", ["Swamp"], ["Prometheus"]]]
+
+
+def test_storm_marked_as_unreleased_is_left_out(tmp_path):
+    table = build(tmp_path, {"A": storm("[DNT] Fire Rain", ["Pro_Swamp"]), "B": storm("Rain", ["Pro_Swamp"])})
+    assert [row[0] for row in table["rows"]] == ["Rain"]
+
+
+def test_game_default_for_no_biome_is_left_out(tmp_path):
+    table = build(tmp_path, {"A": storm("Hail", ["NoBiome"]), "B": storm("Rain", ["Pro_Swamp"])}, groups={"NoBiome": ["Default (No Biome)"]})
+    assert [row[0] for row in table["rows"]] == ["Rain"]
+
+
+def rename(rows, column):
+    for row in rows:
+        row["Renamed"] = row.pop(column)
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda tables, regions: rename(regions, "DisplayName"), "DisplayName"),
+    (lambda tables, regions: regions.clear(), "New_Jungle_0"),
+    (lambda tables, regions: tables["D_WeatherBiomeGroups"].clear(), "New_Jungle"),
+    (lambda tables, regions: rename(tables["D_WeatherBiomeGroups"], "AvaliableBiomes"), "AvaliableBiomes"),
+    (lambda tables, regions: rename(tables["D_WeatherEvents"], "Tier"), "Tier"),
+    (lambda tables, regions: rename(tables["D_WeatherEvents"], "BiomeGroups"), "BiomeGroups"),
+    (lambda tables, regions: rename(tables["D_WeatherTierIcon"], "TierIcon"), "TierIcon"),
+    (lambda tables, regions: tables["D_WeatherTierIcon"][1].update(TierIcon="None"), "tier 1"),
+    (lambda tables, regions: tables["D_WeatherTierIcon"].clear(), "tier 1"),
+])
+def test_changed_game_files_stop(tmp_path, change, message):
+    with pytest.raises(ValueError, match=message):
+        build(tmp_path, {"A": storm("Rain", ["Pro_Swamp"] if "ier" in message or message == "BiomeGroups" else ["New_Jungle"])},
+              groups={"New_Jungle": ["Deep Jungle"]}, change=change)
 
 
 @pytest.mark.parametrize("bad", [{"name": ""}, {"name": "Rain", "picture": ""}])

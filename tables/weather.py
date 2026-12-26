@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from game_data import GameFiles, asset, field, text
+from game_data import GameFiles, asset, field, is_unreleased, text
 
 # The storms that the forecast can pick. The game's other two normal pools hold the same storms with other chances.
 POOL = "All_Weather"
@@ -22,6 +22,9 @@ BIOMES = {
 }
 BIOME_OF_GROUP = {group: biome for biome, groups in BIOMES.items() for group in groups}
 
+# The game's default for storms without a biome
+NO_BIOME = "NoBiome"
+
 # Start of a biome group's name: the map
 MAPS = {"Olympus": "Olympus", "Styx": "Styx", "Pro": "Prometheus", "Ely": "Elysium"}
 
@@ -35,20 +38,30 @@ COLUMNS = [
 ]
 
 
-def released_groups(game: GameFiles) -> set[str]:
-    """Return the biome groups with at least one region that has a name and isn't marked as unreleased."""
+def is_unreleased_group(game: GameFiles, group: str) -> bool:
+    """Tell whether all regions of a biome group are marked as unreleased. Stops if the game files don't say."""
+    groups = game.rows("Weather/D_WeatherBiomeGroups.json")
     regions = game.rows("Prospects/D_Biomes.json")
-    return {
-        name for name, group in game.rows("Weather/D_WeatherBiomeGroups.json").items()
-        if any(text(regions.get(region["RowName"], {}).get("DisplayName", "")) for region in field(group, "AvaliableBiomes"))
-    }
+    if group not in groups:
+        raise ValueError(f"The biome group {group} doesn't exist")
+    names = [region["RowName"] for region in field(groups[group], "AvaliableBiomes")]
+    if missing := [name for name in names if name not in regions]:
+        raise ValueError(f"The biome group {group} names the region {missing[0]}, which doesn't exist")
+    return bool(names) and all(is_unreleased(field(regions[name], "DisplayName")) for name in names)
+
+
+def tier_picture(tiers: dict[str, dict], tier: int) -> str:
+    row = tiers.get(f"Tier{tier}")
+    picture = asset(field(row, "TierIcon")) if row else ""
+    if not picture:
+        raise ValueError(f"The game has no picture for tier {tier}")
+    return f"{picture}.png"
 
 
 def build(game: GameFiles) -> dict:
     events = game.rows("Weather/D_WeatherEvents.json")
     tiers = game.rows("Weather/D_WeatherTierIcon.json")
     pools = game.rows("Weather/D_WeatherPools.json")
-    released = released_groups(game)
     if POOL not in pools:
         raise ValueError(f"The game has no weather pool {POOL}")
 
@@ -59,9 +72,11 @@ def build(game: GameFiles) -> dict:
         if event_id not in events:
             raise ValueError(f"The weather pool names {event_id}, which doesn't exist")
         event = events[event_id]
+        if is_unreleased(field(event, "WeatherName")):
+            continue
         name, tier = text(field(event, "WeatherName")), field(event, "Tier")
         groups = [group["RowName"] for group in field(event, "BiomeGroups")]
-        if unknown := sorted(group for group in groups if group in released and group not in BIOME_OF_GROUP):
+        if unknown := [group for group in groups if group not in BIOME_OF_GROUP and group != NO_BIOME and not is_unreleased_group(game, group)]:
             raise ValueError(f"Unknown biome group {', '.join(unknown)} of storm {name or event_id}. Add it to BIOMES in tables/weather.py")
         groups = [group for group in groups if group in BIOME_OF_GROUP]
         if not groups:
@@ -79,7 +94,7 @@ def build(game: GameFiles) -> dict:
 
     rows = [
         [name, [biome for biome in BIOMES if biome in storm["biomes"]], [map_name for map_name in MAPS.values() if map_name in storm["maps"]],
-         length, tier, f"{asset(field(tiers[f'Tier{tier}'], 'TierIcon'))}.png"]
+         length, tier, tier_picture(tiers, tier)]
         for (tier, name, length), storm in sorted(storms.items())
     ]
     return {

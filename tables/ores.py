@@ -58,6 +58,12 @@ def read_ore_lists(game: GameFiles) -> dict[str, list[tuple[str, float]]]:
     return lists
 
 
+def check_maps(lists: dict) -> None:
+    """Stop if a map has no lists any more, as the articles name them. The game may have renamed them."""
+    if missing := [prefix for prefix in LIST_PREFIXES if not any(name.startswith(prefix) for name in lists)]:
+        raise ValueError(f"No ore lists start with {', '.join(missing)}. Did the game rename them?")
+
+
 def lua_module(lists: dict[str, list[tuple[str, float]]]) -> str:
     lines = [
         "-- Auto-generated from game data by scripts/generate_ore_data.py",
@@ -74,4 +80,6 @@ def lua_module(lists: dict[str, list[tuple[str, float]]]) -> str:
 
 
 def lua(game: GameFiles) -> str:
-    return lua_module(read_ore_lists(game))
+    lists = read_ore_lists(game)
+    check_maps(lists)
+    return lua_module(lists)

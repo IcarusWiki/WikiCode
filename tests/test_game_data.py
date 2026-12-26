@@ -23,6 +23,12 @@ def test_missing_file_is_named(tmp_path):
         GameFiles(tmp_path).rows("Weather/Gone.json")
 
 
+def test_broken_file_is_named(tmp_path):
+    (tmp_path / "T.json").write_text('{"Rows": ', encoding="utf-8")
+    with pytest.raises(ValueError, match="T.json"):
+        GameFiles(tmp_path).rows("T.json")
+
+
 def test_missing_column_is_named():
     with pytest.raises(ValueError, match="Storm_1.*WeatherName"):
         field({"Name": "Storm_1"}, "WeatherName")

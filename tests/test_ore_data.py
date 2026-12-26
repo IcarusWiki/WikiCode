@@ -80,6 +80,12 @@ def test_stops_on_data_it_does_not_understand(tmp_path, distribution, message):
         ores.read_ore_lists(write_game_files(tmp_path, distribution))
 
 
+def test_stops_if_a_map_has_no_lists_any_more():
+    lists = {f"{prefix}Caves": [("Iron Ore", 1)] for prefix in ores.LIST_PREFIXES if prefix != "Elysium_"}
+    with pytest.raises(ValueError, match="Elysium_"):
+        ores.check_maps(lists)
+
+
 def test_lua_escapes_names():
     text = ores.lua_module({"Elysium_Tundra": [('Quote " Ore', 2.5)]})
     assert '["Elysium_Tundra"] = { { "Quote \\" Ore", 2.5 } },' in text
