@@ -63,7 +63,7 @@ local function render_pictures(pictures)
             names[#names + 1] = name
         end
         list:tag("li")
-            :css("display", "inline-block")
+            :css({ display = "inline-block", ["vertical-align"] = "top" })
             :wikitext(("[[File:%s|center|thumb|%s]]"):format(picture[1], table.concat(names, "<br>")))
     end
     return tostring(wrapper)
