@@ -40,6 +40,11 @@ def test_text_leaves_out_unreleased():
     assert text("") == ""
 
 
+def test_unknown_text_format_stops():
+    with pytest.raises(ValueError, match="LOCTABLE"):
+        text('LOCTABLE("Creatures", "Wolf")')
+
+
 def test_asset_name():
     assert asset("Texture2D'/Game/UI/Winds_Light.Winds_Light'") == "Winds_Light"
     assert asset("/Game/UI/WeatherTier1.WeatherTier1") == "WeatherTier1"

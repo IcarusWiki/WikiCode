@@ -66,6 +66,18 @@ def test_less_than_half_the_size_is_refused(run, capsys):
     assert "less than half" in capsys.readouterr().err
 
 
+def rows_script(columns, rows):
+    return f'def build(game):\n    return {{"columns": [{{"label": "Long column title", "type": "text"}}] * {columns}, "rows": [["x"] * {columns}] * {rows}}}\n'
+
+
+def test_less_than_half_the_rows_is_refused(run, capsys):
+    assert run({"Wide": rows_script(20, 10)}) == 0
+    old = run.file("Wide").read_text(encoding="utf-8")
+    assert run({"Wide": rows_script(20, 4)}) == 1
+    assert run.file("Wide").read_text(encoding="utf-8") == old and "4 instead of 10 rows" in capsys.readouterr().err
+    assert run({"Wide": rows_script(20, 5)}) == 0
+
+
 def test_accept_smaller_allows_it(run):
     keep_old(run, "Good", "x" * 2000)
     assert run({"Good": GOOD}, "--accept-smaller", "Good") == 0

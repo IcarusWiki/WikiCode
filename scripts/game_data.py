@@ -41,7 +41,10 @@ def is_unreleased(value: str) -> bool:
 
 def text(value: str) -> str:
     """Return the English text. Unreleased content gives an empty text."""
-    return "" if is_unreleased(value) else parse_nsloctext(value)
+    result = parse_nsloctext(value)
+    if result and result == value:
+        raise ValueError(f"Unknown text format: {value}")
+    return "" if is_unreleased(value) else result
 
 
 def asset(value: str) -> str:

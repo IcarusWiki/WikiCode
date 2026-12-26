@@ -63,7 +63,7 @@ A table that needs a layout of its own can have `lua(game)` instead, which retur
 The ore tables (`tables/ores.py`, `Module:OreDistribution`) do that.
 
 If a table fails, its last file stays, the others are still updated, and the workflow run ends as failed with the reason. A table that shrinks to less
-than half its size also fails, as that usually means broken input. If a game update really removed that much, run "Update Generated Tree Data" by hand
+than half its rows (or its size, with its own layout) also fails, as that usually means broken input. If a game update really removed that much, run "Update Generated Tree Data" by hand
 with the table's name in `accept_smaller`.
 
 ## Architecture

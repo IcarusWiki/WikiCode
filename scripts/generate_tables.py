@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,16 +42,23 @@ def lua_module(script: str, table: dict) -> str:
     )
 
 
+def size(text: str) -> tuple[int, str]:
+    """Return the number of rows, or of characters if the file has a layout of its own."""
+    rows = re.search(r'^    \["rows"\] = \{\n(.*?)^    \},', text, re.M | re.S)
+    return (rows[1].count("\n"), "rows") if rows else (len(text), "characters")
+
+
 def write_table(entry: dict, scripts: Path, game: GameFiles, out_dir: Path, accept_smaller: bool) -> Path:
     module = load_script(scripts / f"{entry['script']}.py")
     # Most tables return their columns and rows. A table with a layout of its own writes the Lua itself.
     text = module.lua(game) if hasattr(module, "lua") else lua_module(entry["script"], module.build(game))
     file = out_dir / entry["file"]
     if file.is_file() and not accept_smaller:
-        old_size = len(file.read_text(encoding="utf-8"))
-        if len(text) * 2 < old_size:
+        old_size, unit = size(file.read_text(encoding="utf-8"))
+        new_size = size(text)[0] if unit == size(text)[1] else len(text)
+        if new_size * 2 < old_size:
             raise ValueError(
-                f"it has less than half its last size ({len(text)} instead of {old_size} characters). "
+                f"it has less than half its last size ({new_size} instead of {old_size} {unit}). "
                 "If the game update really removed that much, run again with --accept-smaller"
             )
     file.parent.mkdir(parents=True, exist_ok=True)

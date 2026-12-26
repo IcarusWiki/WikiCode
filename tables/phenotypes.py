@@ -22,7 +22,12 @@ def wild_weights(mount: dict) -> list[float]:
     weights = []
     for number, variation in enumerate(field(mount, "Variations")):
         variation = {"Name": f"Variation {number} of {mount['Name']}", **variation}
-        weights.append(field(variation, "Weighting") if field(variation, "bCanBeSelected") else 0)
+        weight, can_be_selected = field(variation, "Weighting"), field(variation, "bCanBeSelected")
+        if type(weight) not in (int, float) or weight < 0:
+            raise ValueError(f"{variation['Name']} has the Weighting {weight!r}, which isn't a weight")
+        if type(can_be_selected) is not bool:
+            raise ValueError(f"{variation['Name']} has {can_be_selected!r} in bCanBeSelected instead of true or false")
+        weights.append(weight if can_be_selected else 0)
     return weights
 
 

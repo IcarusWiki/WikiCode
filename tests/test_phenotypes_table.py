@@ -38,6 +38,7 @@ def test_chances_are_shares_of_the_selectable_weights(tmp_path):
     table = build(tmp_path, {"Wolf": [look(75), look(20), look(5), look(900, wild=False)]})
     assert table["rows"] == [["Wolf", "75.00%", "20.00%", "5.00%"]]
     assert [column["label"] for column in table["columns"]] == ["Creature", "0", "1", "2"]
+    assert table["columns"][0]["type"] == "creature"
 
 
 def test_creatures_are_sorted_and_short_rows_filled_up(tmp_path):
@@ -85,6 +86,12 @@ def test_renamed_column_of_a_variation_stops(tmp_path, column):
     del variations[1][column]
     with pytest.raises(ValueError, match=f"Wolf.*{column}|M0.*{column}"):
         build(tmp_path, {"Wolf": variations})
+
+
+@pytest.mark.parametrize("column, value", [("bCanBeSelected", "False"), ("bCanBeSelected", 1), ("Weighting", "50"), ("Weighting", -5), ("Weighting", True)])
+def test_unexpected_value_stops(tmp_path, column, value):
+    with pytest.raises(ValueError, match=f"Variation 1 of M0.*{column}"):
+        build(tmp_path, {"Wolf": [look(1), {**look(1), column: value}]})
 
 
 @pytest.mark.parametrize("table", ["D_AISetup", "D_AICreatureType"])
