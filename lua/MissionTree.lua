@@ -7,7 +7,7 @@ local FEATURE_ICONS = {
     ["Dangerous Horizons"] = "T_FeatureLevel_DH",
 }
 
-local LINE_COLOR = "#b4c78d"
+local LINE_WIDTH = 3
 
 local function file_url(file_name)
     if not file_name or file_name == "" then
@@ -344,7 +344,7 @@ function p.render(frame)
                     tree_conns,
                     region.line_method,
                     region.node_size,
-                    LINE_COLOR
+                    LINE_WIDTH
                 )
             end
 
@@ -355,7 +355,8 @@ function p.render(frame)
                     canvas,
                     tree_conns,
                     region.line_method,
-                    region.node_size
+                    region.node_size,
+                    LINE_WIDTH
                 )
             end
 

@@ -94,11 +94,10 @@
 
 .iww-tree-tier-ui-wrapper .iww-tree-content-area {
     padding: 22px 28px 30px;
-    background: var(--iww-tree-tier-content-bg);
 }
 
 .iww-tree-tier-ui-wrapper .iww-tree-section-title {
-    color: var(--iww-tree-theme-text) !important;
+    color: var(--iww-tree-art-text) !important;
     border-bottom-color: var(--iww-tree-panel-border);
 }
 

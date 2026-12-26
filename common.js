@@ -2,7 +2,6 @@
 mw.loader.using(['jquery'], function () {
     $(function() {
         var MOBILE_BP = 768;  // Must match CSS @media breakpoint
-        var DEFAULT_TREE_LINE_COLOR = '#808080';
         // Not Special:Redirect/file: the wiki sometimes answers it with 403
         var WIKI_IMAGE_PATH = '/images/';
         var EVENT_NS = '.iwwTreeUi';
@@ -242,33 +241,6 @@ mw.loader.using(['jquery'], function () {
             }
 
             return WIKI_IMAGE_PATH + encodeURIComponent(fileName) + '.png';
-        }
-
-        function isSafeSvgColor(value) {
-            var color = String(value || '').trim();
-            if (!color) {
-                return false;
-            }
-
-            var lower = color.toLowerCase();
-            if (
-                lower === 'inherit'
-                || lower === 'initial'
-                || lower === 'unset'
-                || lower === 'revert'
-                || lower === 'revert-layer'
-            ) {
-                return false;
-            }
-
-            if (window.CSS && typeof window.CSS.supports === 'function') {
-                return window.CSS.supports('color', color);
-            }
-
-            var probe = document.createElement('span');
-            probe.style.color = '';
-            probe.style.color = color;
-            return probe.style.color !== '';
         }
 
         function setMissionBackground($wrapper, imageValue) {
@@ -866,21 +838,7 @@ mw.loader.using(['jquery'], function () {
                 var nodeSize = parseInt($canvas.attr('data-iww-tree-node-size')) || 80;
                 var lineMethod = $canvas.attr('data-iww-tree-line-method') || 'YThenX';
                 var isMissionTree = $wrapper.hasClass('iww-mission-tree-ui-wrapper');
-                var lineWidth = isMissionTree ? '3' : '2';
-                var lineColor = String($canvas.attr('data-iww-tree-line-color') || '').trim();
-                if (!lineColor) {
-                    var wrapperEl = $canvas.closest('.iww-tree-ui-wrapper').get(0);
-                    if (wrapperEl) {
-                        lineColor = String(
-                            getComputedStyle(wrapperEl).getPropertyValue('--iww-tree-theme-line-color')
-                            || getComputedStyle(wrapperEl).getPropertyValue('--iww-tree-theme-accent')
-                            || ''
-                        ).trim();
-                    }
-                }
-                if (!isSafeSvgColor(lineColor)) {
-                    lineColor = DEFAULT_TREE_LINE_COLOR;
-                }
+                var lineWidth = $canvas.attr('data-iww-tree-line-width') || '2';
 
                 var nodeVisibility = {};
                 var nodeDegrees = {};
@@ -984,7 +942,7 @@ mw.loader.using(['jquery'], function () {
                         line.setAttribute('y1', segs[s][0]);
                         line.setAttribute('x2', x);
                         line.setAttribute('y2', segs[s][1]);
-                        line.setAttribute('stroke', lineColor);
+                        line.style.stroke = 'var(--iww-tree-theme-line-color)';
                         line.setAttribute('stroke-width', lineWidth);
                         line.setAttribute('stroke-linecap', 'round');
                         svg.appendChild(line);
@@ -999,7 +957,7 @@ mw.loader.using(['jquery'], function () {
                         line2.setAttribute('y1', y);
                         line2.setAttribute('x2', segs2[s2][1]);
                         line2.setAttribute('y2', y);
-                        line2.setAttribute('stroke', lineColor);
+                        line2.style.stroke = 'var(--iww-tree-theme-line-color)';
                         line2.setAttribute('stroke-width', lineWidth);
                         line2.setAttribute('stroke-linecap', 'round');
                         svg.appendChild(line2);
@@ -1011,7 +969,7 @@ mw.loader.using(['jquery'], function () {
                     dline.setAttribute('y1', diagonals[d].y1);
                     dline.setAttribute('x2', diagonals[d].x2);
                     dline.setAttribute('y2', diagonals[d].y2);
-                    dline.setAttribute('stroke', lineColor);
+                    dline.style.stroke = 'var(--iww-tree-theme-line-color)';
                     dline.setAttribute('stroke-width', lineWidth);
                     dline.setAttribute('stroke-linecap', 'round');
                     svg.appendChild(dline);
@@ -1587,6 +1545,15 @@ mw.loader.using(['jquery'], function () {
 
         bindGlobalHandlers();
         initTreeContent($(document.body));
+
+        // Lines and frames follow the theme through CSS; the open hover box copied its colors
+        if (window.MutationObserver) {
+            new MutationObserver(function() {
+                if (activeTooltipNode) {
+                    positionFloatingTooltip(activeTooltipNode);
+                }
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        }
 
         if (mw.hook && typeof mw.hook === 'function') {
             mw.hook('wikipage.content').add(function($content) {

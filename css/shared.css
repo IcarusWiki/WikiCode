@@ -41,7 +41,18 @@
     --iww-tree-theme-success: var(--wiki-success-color, #13aa45);
     --iww-tree-theme-warning: var(--wiki-warning-color, #cf721c);
     --iww-tree-theme-alert: var(--wiki-alert-color, #ff576a);
-    --iww-tree-theme-line-color: var(--iww-tree-theme-accent);
+    /* Mixed with the text color, so lines stay visible with dark accents and on light pages */
+    --iww-tree-theme-line-color: color-mix(in srgb, var(--iww-tree-theme-accent) 55%, var(--iww-tree-surface-text-strong));
+    /* For parts on top of game artwork, which stays dark in every theme */
+    --iww-tree-art-base: #0b0d11;
+    --iww-tree-art-text: #f2f4f7;
+    --iww-tree-art-text-muted: color-mix(in srgb, var(--iww-tree-art-text) 50%, var(--iww-tree-art-panel));
+    --iww-tree-art-line: color-mix(in srgb, var(--iww-tree-theme-accent) 55%, #ffffff);
+    --iww-tree-art-panel: color-mix(in srgb, var(--iww-tree-theme-accent) 30%, #0d1014);
+    --iww-tree-art-button: color-mix(in srgb, var(--iww-tree-theme-accent) 42%, #0d1014);
+    --iww-tree-art-frame: color-mix(in srgb, var(--iww-tree-theme-accent) 45%, #ffffff);
+    --iww-tree-art-frame-text: #101318;
+    --iww-tree-art-veil: color-mix(in srgb, var(--iww-tree-art-base) 65%, transparent);
     --iww-tree-theme-glow-18: color-mix(in srgb, var(--iww-tree-theme-accent) 18%, transparent);
     --iww-tree-theme-glow-30: color-mix(in srgb, var(--iww-tree-theme-accent) 30%, transparent);
     --iww-tree-theme-glow-35: color-mix(in srgb, var(--iww-tree-theme-accent) 35%, transparent);
@@ -53,7 +64,7 @@
     --iww-tree-panel-border: color-mix(in srgb, var(--iww-tree-theme-accent) 28%, var(--iww-tree-surface-border) 72%);
     --iww-tree-panel-border-strong: color-mix(in srgb, var(--iww-tree-theme-accent) 48%, var(--iww-tree-surface-border) 52%);
     --iww-tree-nav-panel-bg: var(--iww-tree-panel-bg);
-    --iww-tree-nav-text-muted: color-mix(in srgb, var(--iww-tree-surface-text) 46%, transparent);
+    --iww-tree-nav-text-muted: color-mix(in srgb, var(--iww-tree-surface-text) 68%, transparent);
     --iww-tree-nav-text: var(--iww-tree-theme-text);
     --iww-tree-nav-text-hover: var(--iww-tree-surface-text-strong);
     --iww-tree-nav-hover-bg: linear-gradient(
@@ -259,15 +270,6 @@
         color-mix(in srgb, var(--iww-tree-surface-bg-alt) 88%, var(--iww-tree-theme-tooltip-bg) 12%) 0%,
         color-mix(in srgb, var(--iww-tree-surface-bg) 92%, var(--iww-tree-theme-tooltip-bg) 8%) 100%
     );
-    --iww-tree-tier-content-bg: radial-gradient(
-        circle at 50% 0%,
-        color-mix(in srgb, var(--iww-tree-theme-accent) 16%, transparent),
-        transparent 34%
-    ), linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 92%, var(--iww-tree-theme-tooltip-bg) 8%) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg-alt) 88%, var(--iww-tree-theme-tooltip-bg) 12%) 100%
-    );
     --iww-tree-tier-button-border: color-mix(in srgb, var(--iww-tree-theme-text) 16%, transparent);
     --iww-tree-tier-button-active-bg: linear-gradient(
         180deg,
@@ -308,17 +310,27 @@
     --iww-tree-rank-badge-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 88%, var(--iww-tree-surface-bg-alt));
 }
 
+.iww-tree-tier-ui-wrapper,
+.iww-talent-tree-ui-wrapper:not(.iww-animal-talent-tree-ui-wrapper),
 .iww-mission-tree-ui-wrapper {
-    /* Colors measured in the game's mission menu */
-    --iww-tree-mission-frame: #cbdfa0;
-    --iww-tree-mission-frame-text: #1b2014;
-    --iww-tree-mission-text: #eef2df;
-    --iww-tree-mission-panel: #14180f;
-    --iww-tree-theme-text: var(--iww-tree-mission-text);
-    --iww-tree-theme-accent: var(--iww-tree-mission-frame);
-    --iww-tree-theme-line-color: #b4c78d;
-    --iww-tree-theme-tooltip-bg: var(--iww-tree-mission-panel);
-    --iww-tree-theme-tooltip-text: var(--iww-tree-mission-text);
+    --iww-tree-theme-line-color: var(--iww-tree-art-line);
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area,
+.iww-talent-tree-ui-wrapper:not(.iww-animal-talent-tree-ui-wrapper) .iww-tree-content-area {
+    background: var(--iww-tree-art-base);
+    color: var(--iww-tree-art-text);
+}
+
+.iww-talent-tree-ui-wrapper:not(.iww-animal-talent-tree-ui-wrapper) .iww-talent-tree-sub-header {
+    color: var(--iww-tree-art-text) !important;
+}
+
+/* Tab icons are white pictures */
+.view-light .iww-tree-tier-icon img,
+.view-light .iww-talent-tree-tab-icon img,
+.view-light .iww-tree-sidebar-icon img {
+    filter: brightness(0) opacity(0.75);
 }
 
 /* The rules below belong to css/mission.css, but TemplateStyles doesn't allow
@@ -330,8 +342,8 @@
 }
 
 .iww-mission-tree-selector-card:focus-visible {
-    border-color: #ffffff;
-    background: #ffffff;
+    border-color: var(--iww-tree-art-text);
+    background: var(--iww-tree-art-text);
     outline: none;
 }
 
@@ -341,7 +353,7 @@
 
 .iww-mission-tree-button:focus-visible,
 .iww-mission-tree-search input:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--iww-tree-art-text);
     outline-offset: 1px;
 }
 

@@ -7,7 +7,9 @@
 
 local core = {}
 
-local DEFAULT_LINE_COLOR = "#808080"
+-- Only for the picture shown without JavaScript, which can't follow the wiki theme
+local FALLBACK_LINE_COLOR = "#808080"
+local DEFAULT_LINE_WIDTH = 2
 
 -- -- String utilities ----------------------------------------------------
 
@@ -151,20 +153,20 @@ local function get_sorted_keys(tbl)
     return keys
 end
 
-local function make_line_tag(x1, y1, x2, y2, line_color)
+local function make_line_tag(x1, y1, x2, y2, line_width)
     return tostring(
         mw.html.create("line")
             :attr("x1", tostring(x1))
             :attr("y1", tostring(y1))
             :attr("x2", tostring(x2))
             :attr("y2", tostring(y2))
-            :attr("stroke", line_color or DEFAULT_LINE_COLOR)
-            :attr("stroke-width", "2")
+            :attr("stroke", FALLBACK_LINE_COLOR)
+            :attr("stroke-width", tostring(line_width or DEFAULT_LINE_WIDTH))
             :attr("stroke-linecap", "round")
     )
 end
 
-function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connections, line_method, node_size, line_color)
+function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connections, line_method, node_size, line_width)
     if not canvas or not connections or #connections == 0 then
         return false
     end
@@ -179,14 +181,14 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
     for _, x in ipairs(get_sorted_keys(verticals)) do
         local segs = merge_intervals(verticals[x])
         for _, seg in ipairs(segs) do
-            parts[#parts + 1] = make_line_tag(x, seg[1], x, seg[2], line_color)
+            parts[#parts + 1] = make_line_tag(x, seg[1], x, seg[2], line_width)
         end
     end
 
     for _, y in ipairs(get_sorted_keys(horizontals)) do
         local segs = merge_intervals(horizontals[y])
         for _, seg in ipairs(segs) do
-            parts[#parts + 1] = make_line_tag(seg[1], y, seg[2], y, line_color)
+            parts[#parts + 1] = make_line_tag(seg[1], y, seg[2], y, line_width)
         end
     end
 
@@ -196,7 +198,7 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
             diagonal.y1,
             diagonal.x2,
             diagonal.y2,
-            line_color
+            line_width
         )
     end
 
@@ -250,7 +252,8 @@ end
 -- @param connections  Array of { from = "id", to = "id" } tables
 -- @param line_method  "YThenX", "XThenY", or "ShortestDistance"
 -- @param node_size    Node size in px (for center calculation)
-function core.set_connection_data(canvas, connections, line_method, node_size)
+-- @param line_width   Line width in px (optional)
+function core.set_connection_data(canvas, connections, line_method, node_size, line_width)
     if not connections or #connections == 0 then
         return
     end
@@ -269,6 +272,7 @@ function core.set_connection_data(canvas, connections, line_method, node_size)
     canvas:attr("data-iww-tree-connections", json_str)
     canvas:attr("data-iww-tree-node-size", tostring(node_size))
     canvas:attr("data-iww-tree-line-method", line_method or "YThenX")
+    canvas:attr("data-iww-tree-line-width", tostring(line_width or DEFAULT_LINE_WIDTH))
 end
 
 return core
