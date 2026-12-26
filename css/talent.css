@@ -24,7 +24,7 @@
    ===================================================================== */
 .iww-talent-tree-top-bar {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr auto minmax(max-content, 1fr); /* never smaller than the Talents/Solo switch */
     align-items: center;
     background-color: var(--iww-tree-nav-panel-bg);
     border-bottom: 1px solid var(--iww-tree-surface-border-soft);
