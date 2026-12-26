@@ -25,6 +25,91 @@ function core.make_tab_id(cat, idx)
     return id
 end
 
+-- -- Wiki pages of game items ----------------------------------------------
+
+local function in_list(field, values)
+    local quoted = {}
+    for value in pairs(values) do
+        quoted[#quoted + 1] = '"' .. value:gsub('[\\"]', '\\%0') .. '"'
+    end
+    return field .. " IN (" .. table.concat(quoted, ",") .. ")"
+end
+
+-- As the wiki writes page names: no spaces around it, and a capital first letter
+local function page_title(name)
+    return mw.language.getContentLanguage():ucfirst(mw.text.trim(name))
+end
+
+-- Game item names differ in their "Item_" prefix and in upper and lower case
+local function item_key(name)
+    return (mw.ustring.lower(name):gsub("^item_", ""))
+end
+
+--- Find the wiki page of each node through the wiki's Cargo database.
+-- The page with the node's name comes first. If there is none, it's the page whose
+-- item infobox (Template:ItemData) has the node's game item.
+-- Uses one query per table, because pages may only check 500 titles one by one.
+-- @param nodes  { [id] = { name, item (optional), reroute } }
+-- @param query  Replaces mw.ext.cargo.query in tests
+-- @return { [id] = page title, or false when no page exists }
+function core.find_pages(nodes, query)
+    query = query or (mw.ext and mw.ext.cargo and mw.ext.cargo.query)
+    local pages, names = {}, {}
+    for id, node in pairs(nodes) do
+        if not node.reroute and node.name and node.name ~= "" then
+            pages[id] = mw.text.trim(node.name)
+            names[page_title(node.name)] = true
+        end
+    end
+    if not query or not next(names) then
+        return pages
+    end
+
+    local ok, rows = pcall(query, "_pageData", "_pageName=page", {
+        where = "_pageNamespace=0 AND " .. in_list("_pageName", names),
+        limit = 5000,
+    })
+    if not ok or type(rows) ~= "table" or #rows == 0 then
+        return pages -- the database doesn't answer: link every node by its name
+    end
+    local exists = {}
+    for _, row in ipairs(rows) do
+        exists[row.page] = true
+    end
+
+    local wanted = {}
+    for id in pairs(pages) do
+        local name = page_title(nodes[id].name)
+        pages[id] = exists[name] and name or false
+        local item = nodes[id].item
+        if not pages[id] and item then
+            wanted[item] = true
+            wanted["Item_" .. item] = true
+        end
+    end
+    if not next(wanted) then
+        return pages
+    end
+
+    ok, rows = pcall(query, "Itemable", "name=name,_pageName=page", {
+        where = in_list("name", wanted),
+        limit = 5000,
+    })
+    if not ok or type(rows) ~= "table" then
+        return pages
+    end
+    local by_item = {}
+    for _, row in ipairs(rows) do
+        by_item[item_key(row.name)] = row.page
+    end
+    for id, page in pairs(pages) do
+        if not page and nodes[id].item then
+            pages[id] = by_item[item_key(nodes[id].item)] or false
+        end
+    end
+    return pages
+end
+
 -- -- Canvas-based layout (absolute positioning) ---------------------------
 
 --- Create a canvas container for absolutely-positioned nodes.

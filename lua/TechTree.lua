@@ -2,7 +2,7 @@ local p = {}
 local core = require("Module:TreeCore")
 local techData = require("Module:TechTree/TechData")
 
-local function make_tech_node(node_id, data)
+local function make_tech_node(node_id, data, page)
     if data.reroute then
         return mw.html.create("div")
             :attr("data-iww-tree-node-id", node_id)
@@ -17,13 +17,15 @@ local function make_tech_node(node_id, data)
     local icon_file = data.icon ~= "" and (data.icon .. ".png") or "OrbitalNode_Unlocked_Normal.png"
 
     local icon_wt = string.format(
-        "[[File:%s|64x64px|link=%s|alt=%s]]",
-        icon_file, display_name, display_name
+        "[[File:%s|64x64px|link=|alt=%s]]",
+        icon_file, display_name
     )
     node:tag("span"):addClass("iww-tree-icon-wrap"):wikitext(icon_wt)
 
-    node:tag("span"):addClass("iww-tree-page-link")
-        :wikitext(string.format("[[%s|&#8203;]]", display_name))
+    if page then
+        node:tag("span"):addClass("iww-tree-page-link")
+            :wikitext(string.format("[[:%s|&#8203;]]", page))
+    end
 
     node:tag("span"):addClass("iww-tree-node-frame")
     node:tag("span"):addClass("iww-tree-glow")
@@ -67,6 +69,7 @@ function p.render(frame)
 
     local content_area = wrapper:tag("div"):addClass("iww-tree-content-area")
 
+    local pages = core.find_pages(techData.nodes)
     local conns_by_tree = {}
     for _, conn in ipairs(techData.connections) do
         local from_node = techData.nodes[conn.from]
@@ -93,7 +96,7 @@ function p.render(frame)
             local tree_nodes = {}
             for node_id, node_data in pairs(techData.nodes) do
                 if node_data.tree == tree_name then
-                    local element = make_tech_node(node_id, node_data)
+                    local element = make_tech_node(node_id, node_data, pages[node_id])
                     local item = {
                         id = node_id,
                         element = element,

@@ -6,7 +6,7 @@ local workshopData = require("Module:WorkshopTree/WorkshopData")
 -- WORKSHOP NODE BUILDER
 -- ============================================================================
 
-local function make_workshop_node(node_id, data)
+local function make_workshop_node(node_id, data, page)
     -- Reroute nodes: invisible position anchors for line routing
     if data.reroute then
         return mw.html.create("div")
@@ -23,14 +23,16 @@ local function make_workshop_node(node_id, data)
 
     -- Icon
     local icon_wt = string.format(
-        '[[File:%s|64x64px|link=%s|alt=%s]]',
-        icon_file, display_name, display_name
+        '[[File:%s|64x64px|link=|alt=%s]]',
+        icon_file, display_name
     )
     node:tag("span"):addClass("iww-tree-icon-wrap"):wikitext(icon_wt)
 
     -- Page link
-    node:tag("span"):addClass("iww-tree-page-link")
-        :wikitext(string.format("[[%s|&#8203;]]", display_name))
+    if page then
+        node:tag("span"):addClass("iww-tree-page-link")
+            :wikitext(string.format("[[:%s|&#8203;]]", page))
+    end
 
     -- Frame
     node:tag("span"):addClass("iww-tree-node-frame")
@@ -80,6 +82,7 @@ function p.render(frame)
     local content_area = wrapper:tag("div"):addClass("iww-tree-content-area")
 
     -- Index connections by tree
+    local pages = core.find_pages(workshopData.nodes)
     local conns_by_tree = {}
     for _, conn in ipairs(workshopData.connections) do
         local from_node = workshopData.nodes[conn.from]
@@ -110,7 +113,7 @@ function p.render(frame)
             local tree_nodes = {}
             for node_id, node_data in pairs(workshopData.nodes) do
                 if node_data.tree == cat_key then
-                    local element = make_workshop_node(node_id, node_data)
+                    local element = make_workshop_node(node_id, node_data, pages[node_id])
                     local item = {
                         id = node_id,
                         element = element,
