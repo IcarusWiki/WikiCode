@@ -7,8 +7,7 @@ import re
 from game_data import GameFiles, field, is_unreleased, text
 
 WHOLE_CAKE = "Item.Deployable.Food"  # its pieces are the food
-# Animal feed, items the game hides from its field guide, and whole cakes.
-LEFT_OUT = {"Item.AnimalFeed", "FieldGuide.BlackList", WHOLE_CAKE}
+LEFT_OUT = {"Item.AnimalFeed", WHOLE_CAKE}
 # Where players get items: the game's table and the column that names the items.
 SOURCES = {
     "Crafting/D_ProcessorRecipes.json": "Outputs",
@@ -55,10 +54,10 @@ def linked_row(game: GameFiles, item: dict, column: str, table: str) -> dict | N
 
 
 def row_names(value) -> set[str]:
-    """Return every row that a value names, in lower case, because the game ignores case in names."""
+    """Return every item that a value names, in lower case, because the game ignores case in names."""
     if isinstance(value, dict):
         named = {value["RowName"].lower()} if isinstance(value.get("RowName"), str) else set()
-        return named.union(*map(row_names, value.values()))
+        return named.union(*(row_names(part) for key, part in value.items() if key != "Alterations"))
     return set().union(*map(row_names, value)) if isinstance(value, list) else set()
 
 
@@ -69,6 +68,15 @@ def available_items(game: GameFiles) -> set[str]:
     given |= {field(row, "ItemStaticData")["RowName"].lower() for name, row in templates.items() if name.lower() in given}
     cakes = {name.lower() for name, item in game.rows("Items/D_ItemsStatic.json").items() if WHOLE_CAKE in tags(item)}
     return given | {f"{cake}_piece" for cake in cakes & given}
+
+
+def crafted_drinks(game: GameFiles) -> dict[str, dict]:
+    """Return the effects, in lower case, that recipes put into a water container, with their rows of D_AlterationModifiers."""
+    made = {alteration["RowName"].lower() for recipe in game.rows("Crafting/D_ProcessorRecipes.json").values()
+            for output in field(recipe, "Outputs") for alteration in output.get("Alterations", [])}
+    rows = [(field(row, "Alteration")["Value"].lower(), field(row, "Modifier")["RowName"].lower(), row)
+            for row in game.rows("Alterations/D_AlterationModifiers.json").values()]
+    return {modifier: row for alteration, modifier, row in rows if alteration in made and modifier != "none"}
 
 
 def tags(item: dict) -> set[str]:
@@ -117,7 +125,7 @@ def describe(statistics: dict[str, dict], name: str, value: int | float) -> str:
     return description
 
 
-def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available: set[str]) -> list | None:
+def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available: set[str], drinks: dict[str, dict]) -> list | None:
     """Return the table row of an item, or nothing if it isn't a food with an effect."""
     if LEFT_OUT & tags(item) or not is_live(game, item):
         return None
@@ -140,9 +148,15 @@ def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available
     name = text(game_name)
     if not name:
         raise ValueError(f"{item['Name']} has no name")
-    if item["Name"].lower() not in available:
+    drink = drinks.get(modifier_name.lower())
+    if item["Name"].lower() not in available and not drink:
         print(f"Food: {name} is left out, as nothing in the game files gives it")
         return None
+    if drink:
+        # Players make it in a container of their choice, which decides how much water it restores.
+        # The item with its own numbers is at most a quest reward.
+        restores = {}
+        modifier = {"ModifierLifetime": drink.get("ModifierDuration"), "ModifierEffectiveness": drink.get("ModifierEffectiveness", 100)}
     if modifier.get("ModifierEffectiveness", 100) != 100:
         raise ValueError(f"{item['Name']} has the ModifierEffectiveness {modifier['ModifierEffectiveness']}, but the table shows full effects")
     lifetime = number(modifier.get("ModifierLifetime"), f"ModifierLifetime of {item['Name']}")
@@ -171,10 +185,10 @@ def build(game: GameFiles) -> dict:
 
     if not any("Metadata" in item for item in game.rows("Items/D_ItemsStatic.json").values()):
         raise ValueError("No item has the column Metadata. Did the game rename it?")
-    available = available_items(game)
+    available, drinks = available_items(game), crafted_drinks(game)
     foods: dict[str, list] = {}
     for item in game.rows("Items/D_ItemsStatic.json").values():
-        row = food_row(game, item, statistics, available)
+        row = food_row(game, item, statistics, available, drinks)
         if not row:
             continue
         if row[0] in foods:
