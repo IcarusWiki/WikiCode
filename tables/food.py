@@ -70,15 +70,6 @@ def available_items(game: GameFiles) -> set[str]:
     return given | {f"{cake}_piece" for cake in cakes & given}
 
 
-def crafted_drinks(game: GameFiles) -> dict[str, dict]:
-    """Return the effects, in lower case, that recipes put into a water container, with their rows of D_AlterationModifiers."""
-    made = {alteration["RowName"].lower() for recipe in game.rows("Crafting/D_ProcessorRecipes.json").values()
-            for output in field(recipe, "Outputs") for alteration in output.get("Alterations", [])}
-    rows = [(field(row, "Alteration")["Value"].lower(), field(row, "Modifier")["RowName"].lower(), row)
-            for row in game.rows("Alterations/D_AlterationModifiers.json").values()]
-    return {modifier: row for alteration, modifier, row in rows if alteration in made and modifier != "none"}
-
-
 def tags(item: dict) -> set[str]:
     return {tag["TagName"] for tag in field(item, "Manual_Tags")["GameplayTags"]}
 
@@ -125,7 +116,7 @@ def describe(statistics: dict[str, dict], name: str, value: int | float) -> str:
     return description
 
 
-def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available: set[str], drinks: dict[str, dict]) -> list | None:
+def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available: set[str], drinks: dict[str, list]) -> list | None:
     """Return the table row of an item, or nothing if it isn't a food with an effect."""
     if LEFT_OUT & tags(item) or not is_live(game, item):
         return None
@@ -148,15 +139,13 @@ def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available
     name = text(game_name)
     if not name:
         raise ValueError(f"{item['Name']} has no name")
-    drink = drinks.get(modifier_name.lower())
-    if item["Name"].lower() not in available and not drink:
+    drink = drinks.pop(modifier_name.lower(), None)
+    if drink:
+        # The item is at most a quest reward with other numbers. Players make the drink, and know it by the item's name.
+        return [name, *drink[1:]]
+    if item["Name"].lower() not in available:
         print(f"Food: {name} is left out, as nothing in the game files gives it")
         return None
-    if drink:
-        # Players make it in a container of their choice, which decides how much water it restores.
-        # The item with its own numbers is at most a quest reward.
-        restores = {}
-        modifier = {"ModifierLifetime": drink.get("ModifierDuration"), "ModifierEffectiveness": drink.get("ModifierEffectiveness", 100)}
     if modifier.get("ModifierEffectiveness", 100) != 100:
         raise ValueError(f"{item['Name']} has the ModifierEffectiveness {modifier['ModifierEffectiveness']}, but the table shows full effects")
     lifetime = number(modifier.get("ModifierLifetime"), f"ModifierLifetime of {item['Name']}")
@@ -165,6 +154,10 @@ def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available
     decay = linked_row(game, item, "Decayable", "Traits/D_Decayable.json")
     spoils = number(field(decay, "SpoilTime"), f"SpoilTime of {decay['Name']}") if decay else 0
 
+    return table_row(statistics, name, restores, effects, lifetime, spoils)
+
+
+def table_row(statistics: dict[str, dict], name: str, restores: dict, effects: dict, lifetime: int | float, spoils: int | float = 0) -> list:
     columns = {stat: shown_value(statistics, stat, effects.get(stat, 0)) for stat in COLUMNS}
     return [
         name,
@@ -177,6 +170,57 @@ def food_row(game: GameFiles, item: dict, statistics: dict[str, dict], available
     ]
 
 
+def ignoring_case(rows: dict[str, dict]) -> dict[str, dict]:
+    return {name.lower(): row for name, row in rows.items()}
+
+
+def drink_rows(game: GameFiles, statistics: dict[str, dict]) -> dict[str, list]:
+    """Return the table rows of the drinks that recipes make by putting effects into a water container, by the first effect's row name.
+
+    Such a drink is no item of its own. The container decides how much water it restores, so that stays empty.
+    """
+    states = game.rows("Modifiers/D_ModifierStates.json")
+    alterations = ignoring_case(game.rows("Alterations/D_Alterations.json"))
+    given = {field(row, "Alteration")["Value"].lower(): (field(row, "Modifier")["RowName"], row)
+             for row in game.rows("Alterations/D_AlterationModifiers.json").values()}
+    named: dict[str, list] = {}
+    for recipe in game.rows("Crafting/D_ProcessorRecipes.json").values():
+        if field(recipe, "Container")["Value"] == "None" or recipe.get("bForceDisableRecipe") or not is_live(game, recipe):
+            continue
+        for output in field(recipe, "Outputs"):
+            put_in = [alteration["RowName"].lower() for alteration in output.get("Alterations", [])]
+            effects: dict[str, int | float] = {}
+            lifetimes = set()
+            for alteration in put_in:
+                if alteration not in given or alteration not in alterations:
+                    raise ValueError(f"The recipe {recipe['Name']} gives {alteration}, which isn't in the game's lists of alterations")
+                modifier, row = given[alteration]
+                if modifier not in states:
+                    raise ValueError(f"{row['Name']} gives the effect {modifier}, which isn't in Modifiers/D_ModifierStates.json")
+                values = read_stats(states[modifier], "GrantedStats")
+                if not values:
+                    continue
+                lifetime = number(row.get("ModifierDuration"), f"ModifierDuration of {row['Name']}")
+                if lifetime <= 0 or row.get("ModifierEffectiveness", 100) != 100:
+                    raise ValueError(f"{row['Name']} has the ModifierDuration {lifetime} and the ModifierEffectiveness {row.get('ModifierEffectiveness')}")
+                lifetimes.add(lifetime)
+                for stat, value in values.items():
+                    effects[stat] = effects.get(stat, 0) + value
+            if not effects:
+                continue
+            if len(lifetimes) > 1:
+                raise ValueError(f"The effects of the recipe {recipe['Name']} last {sorted(lifetimes)} seconds, but the table shows one duration")
+            first = alterations[put_in[0]]
+            match = re.fullmatch(r"Contains (.+)", text(field(first, "DisplayName")))
+            if not match:
+                raise ValueError(f"{first['Name']} has the name {field(first, 'DisplayName')!r}, which isn't 'Contains' and a drink")
+            modifier = given[put_in[0]][0].lower()
+            row = table_row(statistics, match[1], {}, {stat: value for stat, value in effects.items() if value}, lifetimes.pop())
+            if named.setdefault(modifier, row) != row:
+                raise ValueError(f"Two different drinks are called {match[1]}")
+    return named
+
+
 def build(game: GameFiles) -> dict:
     statistics = game.rows("Stats/D_Stats.json")
     for name in (STOMACH_SLOT, *MEALS, *COLUMNS):
@@ -185,10 +229,10 @@ def build(game: GameFiles) -> dict:
 
     if not any("Metadata" in item for item in game.rows("Items/D_ItemsStatic.json").values()):
         raise ValueError("No item has the column Metadata. Did the game rename it?")
-    available, drinks = available_items(game), crafted_drinks(game)
+    available, drinks = available_items(game), drink_rows(game, statistics)
     foods: dict[str, list] = {}
-    for item in game.rows("Items/D_ItemsStatic.json").values():
-        row = food_row(game, item, statistics, available, drinks)
+    rows = [food_row(game, item, statistics, available, drinks) for item in game.rows("Items/D_ItemsStatic.json").values()]
+    for row in [*rows, *drinks.values()]:  # the drinks that no item has named
         if not row:
             continue
         if row[0] in foods:

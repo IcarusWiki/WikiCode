@@ -42,9 +42,10 @@ def build(folder, foods, change=None):
                                  "Manual_Tags": {"GameplayTags": [{"TagName": tag} for tag in d["tags"]]}, "Metadata": {"RequiredFeatureLevel": {"RowName": d["level"]}}} for i, (_, d) in enumerate(foods)]
         + [{"Name": "Rock", "Itemable": {"RowName": "None"}, "Consumable": {"RowName": "None"}, "Decayable": {"RowName": "None"}, "Manual_Tags": {"GameplayTags": []}, "Metadata": {}}],
         "Items/D_ItemTemplate": [{"Name": f"Template{i}", "ItemStaticData": {"RowName": f"I{i}"}} for i in range(len(foods))],
-        "Crafting/D_ProcessorRecipes": [{"Name": f"R{i}", "Outputs": [{"Element": {"RowName": f"Template{i}"}}]} for i, (_, d) in enumerate(foods) if d["source"]],
+        "Crafting/D_ProcessorRecipes": [{"Name": f"R{i}", "Container": {"Value": "None"}, "Outputs": [{"Element": {"RowName": f"Template{i}"}}]} for i, (_, d) in enumerate(foods) if d["source"]],
         "Items/D_ItemRewards": [{"Name": "None", "Rewards": []}], "MetaWorkshop/D_WorkshopItems": [{"Name": "None", "Item": {"RowName": "None"}}],
         "Quests/D_DynamicQuestRewardItems": [{"Name": "None", "Rewards": []}],
+        "Alterations/D_Alterations": [{"Name": "None", "DisplayName": ""}],
         "Alterations/D_AlterationModifiers": [{"Name": "None", "Alteration": {"Value": "None"}, "Modifier": {"RowName": "None"}, "ModifierDuration": 0, "ModifierEffectiveness": 100}],
         "Development/D_FeatureLevels": [{"Name": name, "bEnableForShip": ship, "bEnableForPreview": preview} for name, ship, preview in (
             ("Laika", True, False), ("DisabledAll", True, False), ("Development", False, False), ("ComingSoon", True, True))],
@@ -138,7 +139,7 @@ def test_food_that_nothing_gives_is_left_out(tmp_path, capsys):
 @pytest.mark.parametrize("table, row", [
     ("Items/D_ItemRewards", {"Rewards": [{"Item": {"RowName": "template1"}}]}), ("Quests/D_DynamicQuestRewardItems", {"Rewards": [{"Item": {"RowName": "Template1"}}]}),
     ("MetaWorkshop/D_WorkshopItems", {"Item": {"RowName": "Template1"}}), ("Traits/D_Decayable", {"SpoiledItem": {"RowName": "Template1"}}),
-    ("Crafting/D_ProcessorRecipes", {"Outputs": [{"Element": {"RowName": "I1"}}]})])
+    ("Crafting/D_ProcessorRecipes", {"Container": {"Value": "None"}, "Outputs": [{"Element": {"RowName": "I1"}}]})])
 def test_other_sources(tmp_path, table, row):
     foods = [("Jerky", dish()), ("Fruit", dish(source=False))]
     assert names(build(tmp_path, foods, lambda tables: tables[table].append({"Name": "New", **row}))) == ["Fruit", "Jerky"]
@@ -151,12 +152,19 @@ def test_piece_of_a_whole_cake_has_a_source(tmp_path):
     assert names(build(tmp_path, [("Cake", dish(tags=["Item.Deployable.Food"])), ("Cake Piece", dish(source=False))], change)) == ["Cake Piece"]
 
 
-def add_drink(tables, duration=300, effectiveness=100, crafted=True):
-    """Let a recipe put the effect of the second food into a water container."""
-    tables["Alterations/D_AlterationModifiers"].append(
-        {"Name": "Tea", "Alteration": {"Value": "Green_Tea"}, "Modifier": {"RowName": "M1"}, "ModifierDuration": duration, "ModifierEffectiveness": effectiveness})
+def add_drink(tables, effects=None, duration=300, effectiveness=100, crafted=True, name="Contains Green Tea", modifier="M1", **recipe):
+    """Let a recipe put effects into a water container: by default the effect of the second food."""
+    effects = effects or {"Green_Tea": None}
+    for number, (alteration, values) in enumerate(effects.items()):
+        tables["Alterations/D_Alterations"].append({"Name": alteration, "DisplayName": localized(name if number == 0 else "Contains Something")})
+        tables["Alterations/D_AlterationModifiers"].append(
+            {"Name": alteration + "_Row", "Alteration": {"Value": alteration}, "Modifier": {"RowName": modifier if values is None else "Mod" + alteration},
+             "ModifierDuration": duration, "ModifierEffectiveness": effectiveness})
+        if values is not None:
+            tables["Modifiers/D_ModifierStates"].append({"Name": "Mod" + alteration, "GrantedStats": stats(values)})
     if crafted:
-        tables["Crafting/D_ProcessorRecipes"].append({"Name": "Tea", "Outputs": [{"Element": {"RowName": "Container"}, "Alterations": [{"RowName": "green_tea"}]}]})
+        tables["Crafting/D_ProcessorRecipes"].append({"Name": "Tea_Recipe", "Container": {"Value": "Water"}, "Outputs": [
+            {"Element": {"RowName": "Container"}, "Alterations": [{"RowName": alteration.lower()} for alteration in effects]}], **recipe})
 
 
 @pytest.mark.parametrize("source", [True, False])
@@ -165,6 +173,62 @@ def test_crafted_drink_shows_what_the_recipe_gives(tmp_path, source):
     rows = build(tmp_path, [("Jerky", dish()), ("Hot Tea", tea)], add_drink)["rows"]
     # The container decides how much water it restores.
     assert rows[0] == ["Hot Tea", [], "+10", "300s", "", "+10", "+0%", "+0", "+0%", "+0%", []]
+
+
+def drinks(folder, change):
+    return [row for row in build(folder, [("Jerky", dish())], change)["rows"] if row[0] != "Jerky"]
+
+
+def test_drink_without_an_item_is_named_after_its_effect(tmp_path):
+    rows = drinks(tmp_path, lambda tables: add_drink(tables, {"Smoothie": {"BaseExperience_+%": 10, "BaseMeleeDamage_+%": 5}}, name="Contains Fruit Smoothie"))
+    assert rows == [["Fruit Smoothie", [], "+0", "300s", "", "+0", "+0%", "+0", "+0%", "+10%", ["+5% Melee Damage"]]]
+
+
+def test_drink_with_several_effects_adds_them_up(tmp_path):
+    effects = {"Treated": {"BaseMeleeDamage_+%": 5}, "Cooling": {"BaseInternalTemperatureModification_+": -500, "BaseMeleeDamage_+%": 5}}
+    assert drinks(tmp_path, lambda tables: add_drink(tables, effects, name="Contains Treated Water"))[0][0] == "Treated Water"
+    assert drinks(tmp_path, lambda tables: add_drink(tables, effects, name="Contains Treated Water"))[0][-1] == ["+10% Melee Damage", "-5C to Temperature"]
+
+
+def test_first_effect_may_be_empty(tmp_path):
+    rows = drinks(tmp_path, lambda tables: add_drink(tables, {"Filtered": {}, "Cooling": {"BaseMeleeDamage_+%": 5}}, name="Contains Filtered Water"))
+    assert (rows[0][0], rows[0][-1]) == ("Filtered Water", ["+5% Melee Damage"])
+
+
+@pytest.mark.parametrize("left_out", [
+    {"Container": {"Value": "None"}}, {"bForceDisableRecipe": True}, {"Metadata": {"RequiredFeatureLevel": {"RowName": "Development"}}}, {"effects": {"Plain": {}}}])
+def test_recipes_that_are_no_drink(tmp_path, left_out):
+    assert drinks(tmp_path, lambda tables: add_drink(tables, **{"effects": {"Smoothie": {"BaseMeleeDamage_+%": 5}}, **left_out})) == []
+
+
+def test_two_recipes_for_the_same_drink_give_one_row(tmp_path):
+    def change(tables):
+        add_drink(tables, {"Smoothie": {"BaseMeleeDamage_+%": 5}})
+        tables["Crafting/D_ProcessorRecipes"].append({**tables["Crafting/D_ProcessorRecipes"][-1], "Name": "Other"})
+    assert len(drinks(tmp_path, change)) == 1
+
+
+def test_different_drinks_with_one_name_stop(tmp_path):
+    def change(tables):
+        add_drink(tables, {"A": {"BaseMeleeDamage_+%": 5}})
+        add_drink(tables, {"B": {"BaseMeleeDamage_+%": 10}})
+        tables["Crafting/D_ProcessorRecipes"][-1]["Name"] = "Other"
+    with pytest.raises(ValueError, match="called Green Tea"):
+        drinks(tmp_path, change)
+
+
+@pytest.mark.parametrize("name", ["", "Has Green Tea", "Contains "])
+def test_drink_without_a_usable_name_stops(tmp_path, name):
+    with pytest.raises(ValueError, match="Smoothie"):
+        drinks(tmp_path, lambda tables: add_drink(tables, {"Smoothie": {"BaseMeleeDamage_+%": 5}}, name=name))
+
+
+def test_drink_with_an_unknown_effect_stops(tmp_path):
+    def change(tables):
+        add_drink(tables, {"Smoothie": {"BaseMeleeDamage_+%": 5}})
+        tables["Alterations/D_AlterationModifiers"].pop()
+    with pytest.raises(ValueError, match="smoothie"):
+        drinks(tmp_path, change)
 
 
 def test_drink_that_nothing_gives_is_left_out(tmp_path):
@@ -184,7 +248,7 @@ def test_effect_of_a_recipe_is_not_an_item(tmp_path):
 
 @pytest.mark.parametrize("wrong", [{"duration": 0}, {"duration": "300"}, {"effectiveness": 50}])
 def test_unusual_drink_stops(tmp_path, wrong):
-    with pytest.raises(ValueError, match="I1"):
+    with pytest.raises(ValueError, match="Green_Tea"):
         build(tmp_path, [("Jerky", dish()), ("Hot Tea", dish(source=False))], lambda tables: add_drink(tables, **wrong))
 
 
@@ -235,7 +299,8 @@ def test_unexpected_data_stops(tmp_path, foods, message):
     ("Traits/D_Decayable", "SpoilTime"), ("Stats/D_Stats", "PositiveDescription"), ("Stats/D_Stats", "DisplayOperations"), ("Items/D_ItemsStatic", "Metadata"),
     ("Items/D_ItemTemplate", "ItemStaticData"), ("Crafting/D_ProcessorRecipes", "Outputs"), ("Items/D_ItemRewards", "Rewards"), ("MetaWorkshop/D_WorkshopItems", "Item"),
     ("Quests/D_DynamicQuestRewardItems", "Rewards"), ("Traits/D_Decayable", "SpoiledItem"), ("Development/D_FeatureLevels", "bEnableForShip"),
-    ("Alterations/D_AlterationModifiers", "Alteration"), ("Alterations/D_AlterationModifiers", "Modifier")])
+    ("Alterations/D_AlterationModifiers", "Alteration"), ("Alterations/D_AlterationModifiers", "Modifier"),
+    ("Crafting/D_ProcessorRecipes", "Container")])
 def test_renamed_column_stops(tmp_path, table, column):
     def rename(tables):
         for row in tables[table]:
