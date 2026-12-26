@@ -2,6 +2,8 @@ local p = {}
 local core = require("Module:TreeCore")
 local techData = require("Module:TechTree/TechData")
 
+local LINE_WIDTH = 5
+
 local function make_tech_node(node_id, data, page)
     if data.reroute then
         return mw.html.create("div")
@@ -29,7 +31,27 @@ local function make_tech_node(node_id, data, page)
 
     node:tag("span"):addClass("iww-tree-node-frame")
     node:tag("span"):addClass("iww-tree-glow")
-    node:tag("span"):addClass("iww-tree-tooltip"):wikitext(display_name)
+    core.add_symbol(node, "iww-tree-symbol-expansion", data.expansion, 20)
+    core.add_symbol(node, "iww-tree-symbol-dlc", data.dlc, 16)
+    if data.recipes then
+        node:tag("span"):addClass("iww-tree-count-badge"):wikitext(data.recipes)
+    end
+
+    -- Long names need smaller letters to fit on two lines, and three for the longest
+    node:tag("div"):addClass("iww-tree-name-plate")
+        :addClass(mw.ustring.len(display_name) > 28 and "is-long" or nil)
+        :wikitext(display_name)
+
+    core.set_hover_info(node, {
+        name = display_name,
+        kind = "Blueprint",
+        desc = data.desc,
+        items = data.unlocks,
+        made_at = data.made_at,
+        source = data.source,
+        dlc = data.dlc and data.dlc.label,
+        expansion = data.expansion and data.expansion.label,
+    })
 
     return node
 end
@@ -87,6 +109,7 @@ function p.render(frame)
         if tier_data then
             local view = content_area:tag("div")
                 :addClass("iww-tree-view")
+                :addClass("iww-tree-tier-" .. tier_data.tier)
                 :attr("data-iww-tree-tab", core.make_tab_id(tree_name, i))
 
             view:tag("h3"):addClass("iww-tree-section-title"):wikitext(string.upper(tier_data.label))
@@ -119,7 +142,8 @@ function p.render(frame)
                     tree_nodes,
                     tree_conns,
                     tier_data.line_method,
-                    tier_data.node_size
+                    tier_data.node_size,
+                    LINE_WIDTH
                 )
             end
 
@@ -129,7 +153,8 @@ function p.render(frame)
                 core.set_connection_data(
                     canvas, tree_conns,
                     tier_data.line_method,
-                    tier_data.node_size
+                    tier_data.node_size,
+                    LINE_WIDTH
                 )
             end
 

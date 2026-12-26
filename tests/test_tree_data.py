@@ -140,3 +140,10 @@ def test_fields_the_published_modules_read_are_still_there(tech, workshop, talen
     for lua in (tech, workshop, talent):
         for field in ("label", "icon", "line_method", "node_size", "canvas_w", "canvas_h"):
             assert f"{field} = " in lua
+
+
+def test_tiles_have_the_name_of_their_item(tech):
+    # The game shows "Character Crafting", although the tile's own name is "Hand Crafting"
+    for name, label in (("Player_Crafting", "Character Crafting"), ("Dirt_Corner", "Dirt Corner"),
+                        ("Water_Purifier_T1", "Basic Water Purifiers")):
+        assert f'name = "{label}",' in block(tech, name)

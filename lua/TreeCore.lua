@@ -310,6 +310,23 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
     return true
 end
 
+-- -- Parts of a node ------------------------------------------------------
+
+--- Add a small picture on top of a node, such as the symbol of a DLC.
+-- @param symbol  { label, icon } from the generated data, or nil
+function core.add_symbol(node, class, symbol, size)
+    if symbol and symbol.icon ~= "" then
+        node:tag("span"):addClass("iww-tree-symbol"):addClass(class)
+            :wikitext(string.format("[[File:%s.png|%dx%dpx|link=|alt=%s]]", symbol.icon, size, size, symbol.label))
+    end
+end
+
+--- Give common.js the content of a node's hover box.
+-- @param info  { name, kind, desc, items, made_at, source, dlc, expansion, costs }
+function core.set_hover_info(node, info)
+    node:attr("data-iww-tree-info", mw.text.jsonEncode(info))
+end
+
 --- Place nodes on a canvas using absolute positioning.
 -- Each node_data entry must have: x, y, and a pre-built 'element' (mw.html node).
 -- @param canvas     The canvas container element

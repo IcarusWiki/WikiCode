@@ -64,7 +64,9 @@ mw.loader.using(['jquery'], function () {
             if (window.innerWidth > MOBILE_BP) return;
             if ($wrapper.hasClass('iww-talent-tree-ui-wrapper') || $wrapper.hasClass('iww-mission-tree-ui-wrapper')) return;
 
-            var SCALE = 0.5;
+            // Blueprint tiles have a name plate that has to stay readable
+            var hasNamePlates = $wrapper.hasClass('iww-tree-tier-ui-wrapper');
+            var SCALE = hasNamePlates ? 0.7 : 0.5;
 
             $wrapper.find('.iww-tree-canvas').each(function() {
                 var canvas = this;
@@ -76,7 +78,7 @@ mw.loader.using(['jquery'], function () {
                 var w = parseInt(canvas.style.width) || 0;
                 var h = parseInt(canvas.style.height) || 0;
                 canvas.style.width = Math.round(w * SCALE) + 'px';
-                canvas.style.height = Math.round(h * SCALE) + 'px';
+                canvas.style.height = Math.round(h * SCALE) + (hasNamePlates ? 20 : 0) + 'px';
 
                 // Scale data-iww-tree-node-size so drawConnections computes correct centers
                 var nodeSize = parseInt($c.attr('data-iww-tree-node-size')) || 80;
@@ -576,7 +578,10 @@ mw.loader.using(['jquery'], function () {
             '--iww-tree-rich-title-bg',
             '--iww-tree-rich-title-text',
             '--iww-tree-rich-title-shadow',
-            '--iww-tree-divider-line'
+            '--iww-tree-divider-line',
+            '--iww-tree-art-base',
+            '--iww-tree-art-panel',
+            '--iww-tree-art-text'
         ];
 
         function clearFloatingTooltipTheme() {
@@ -623,7 +628,8 @@ mw.loader.using(['jquery'], function () {
             $floatingTooltip
                 .hide()
                 .css({ left: '-9999px', top: '-9999px' })
-                .removeClass('iww-talent-tree-tooltip-rich');
+                .removeClass('iww-talent-tree-tooltip-rich iww-tree-tip')
+                .removeData('iwwTreeNode');
             clearFloatingTooltipTheme();
         }
 
@@ -670,6 +676,112 @@ mw.loader.using(['jquery'], function () {
             return frag;
         }
 
+        // -- Blueprint and workshop hover box --------------------------
+        function readTreeInfo(nodeEl) {
+            try {
+                return JSON.parse(nodeEl.getAttribute('data-iww-tree-info')) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function buildTreeTooltipDOM(info, nodeEl) {
+            function add(parent, className, text, tag) {
+                var el = document.createElement(tag || 'div');
+                el.className = className;
+                if (text) {
+                    el.textContent = String(text);
+                }
+                parent.appendChild(el);
+                return el;
+            }
+
+            var frag = document.createDocumentFragment();
+            add(frag, 'iww-tree-tip-name', info.name);
+            add(frag, 'iww-tree-tip-kind', info.kind);
+            var main = add(frag, 'iww-tree-tip-main');
+
+            var img = nodeEl.querySelector('.iww-tree-icon-wrap img');
+            if (img) {
+                var copy = document.createElement('img');
+                copy.src = img.currentSrc || img.src;
+                copy.alt = '';
+                add(main, 'iww-tree-tip-picture').appendChild(copy);
+            }
+
+            var text = add(main, 'iww-tree-tip-text');
+            if (info.desc) {
+                add(text, 'iww-tree-tip-desc', info.desc);
+            }
+            if (info.items && info.items.length) {
+                var group = add(text, 'iww-tree-tip-group');
+                add(group, 'iww-tree-tip-label', 'Unlocks blueprints');
+                var size = info.items.length > 16 ? ' is-large' : (info.items.length > 6 ? ' is-medium' : '');
+                var list = add(group, 'iww-tree-tip-list' + size, '', 'ul');
+                info.items.forEach(function(item) {
+                    add(list, '', item, 'li');
+                });
+            }
+            (info.costs || []).forEach(function(cost) {
+                var row = add(text, 'iww-tree-tip-group');
+                add(row, 'iww-tree-tip-label', cost.label);
+                var amounts = add(row, 'iww-tree-tip-costs');
+                cost.entries.forEach(function(entry) {
+                    var chip = add(amounts, 'iww-tree-tip-cost');
+                    chip.style.color = entry.color || '';
+                    if (entry.icon) {
+                        var icon = document.createElement('img');
+                        icon.src = WIKI_IMAGE_PATH + encodeURIComponent(entry.icon) + '.png';
+                        icon.alt = '';
+                        chip.appendChild(icon);
+                    }
+                    chip.appendChild(document.createTextNode(entry.amount + ' ' + entry.label));
+                });
+            });
+            [
+                ['Crafted at', (info.made_at || []).join(', ')],
+                ['Unlocked by', info.source],
+                ['DLC', info.dlc],
+                ['Expansion', info.expansion]
+            ].forEach(function(row) {
+                if (row[1]) {
+                    var line = add(text, 'iww-tree-tip-group');
+                    add(line, 'iww-tree-tip-label', row[0]);
+                    add(line, 'iww-tree-tip-value', row[1]);
+                }
+            });
+            return frag;
+        }
+
+        // Above the tile if it fits, or else below or beside it, always inside the window
+        function placeFloatingTooltip(nodeEl) {
+            var node = nodeEl.getBoundingClientRect();
+            var plate = nodeEl.querySelector('.iww-tree-name-plate');
+            var bottom = plate ? plate.getBoundingClientRect().bottom : node.bottom;
+            var tip = $floatingTooltip.get(0).getBoundingClientRect();
+            var EDGE = 8;
+            var GAP = 10;
+            var left = node.left + (node.width - tip.width) / 2;
+            var top = node.top - tip.height - GAP;
+
+            if (top < EDGE) {
+                if (bottom + GAP + tip.height <= window.innerHeight - EDGE) {
+                    top = bottom + GAP;
+                } else {
+                    top = node.top + (node.height - tip.height) / 2;
+                    left = node.right + GAP * 2;
+                    if (left + tip.width > window.innerWidth - EDGE && node.left - GAP * 2 - tip.width >= EDGE) {
+                        left = node.left - GAP * 2 - tip.width;
+                    }
+                }
+            }
+
+            $floatingTooltip.css({
+                left: Math.round(Math.max(EDGE, Math.min(window.innerWidth - tip.width - EDGE, left))) + 'px',
+                top: Math.round(Math.max(EDGE, Math.min(window.innerHeight - tip.height - EDGE, top))) + 'px'
+            });
+        }
+
         // -- Tooltip positioning ----------------------------------------
         function positionFloatingTooltip(nodeEl) {
             if (!nodeEl || !nodeEl.isConnected) {
@@ -677,9 +789,20 @@ mw.loader.using(['jquery'], function () {
                 return;
             }
 
-            // Check for rich talent data first
             var talentJson = nodeEl.getAttribute('data-iww-talent-tree-info');
-            if (talentJson) {
+            if (nodeEl.hasAttribute('data-iww-tree-info')) {
+                applyFloatingTooltipTheme(nodeEl);
+                // The mouse moving over the same tile only moves the box
+                if ($floatingTooltip.data('iwwTreeNode') !== nodeEl) {
+                    $floatingTooltip
+                        .empty().append(buildTreeTooltipDOM(readTreeInfo(nodeEl), nodeEl))
+                        .removeClass('iww-talent-tree-tooltip-rich')
+                        .addClass('iww-tree-tip')
+                        .css({ left: 0, top: 0 })
+                        .data('iwwTreeNode', nodeEl);
+                }
+                $floatingTooltip.show();
+            } else if (talentJson) {
                 try {
                     var info = JSON.parse(talentJson);
                     applyFloatingTooltipTheme(nodeEl);
@@ -705,19 +828,7 @@ mw.loader.using(['jquery'], function () {
                     .show();
             }
 
-            var nodeRect = nodeEl.getBoundingClientRect();
-            var tipRect = $floatingTooltip.get(0).getBoundingClientRect();
-            var viewportPadding = 8;
-            var left = nodeRect.left + (nodeRect.width / 2) - (tipRect.width / 2);
-            var top = nodeRect.top - tipRect.height - 10;
-
-            left = Math.max(viewportPadding, Math.min(window.innerWidth - tipRect.width - viewportPadding, left));
-            top = Math.max(viewportPadding, top);
-
-            $floatingTooltip.css({
-                left: Math.round(left) + 'px',
-                top: Math.round(top) + 'px'
-            });
+            placeFloatingTooltip(nodeEl);
         }
 
         // -- Tooltip node setup -----------------------------------------
@@ -725,7 +836,7 @@ mw.loader.using(['jquery'], function () {
             $scope.find('.iww-tree-node').each(function() {
                 var $node = $(this);
                 // Only set data-iww-tree-tooltip for non-talent nodes (talent nodes use data-iww-talent-tree-info)
-                if (!this.hasAttribute('data-iww-talent-tree-info')) {
+                if (!this.hasAttribute('data-iww-talent-tree-info') && !this.hasAttribute('data-iww-tree-info')) {
                     var text = $.trim($node.find('.iww-tree-tooltip').first().text());
                     // Mission cards show everything themselves and grow on hover, as in the game
                     if (!text && !$node.hasClass('iww-mission-tree-node')) {
@@ -737,6 +848,18 @@ mw.loader.using(['jquery'], function () {
 
             $scope.find('.iww-tree-node a, .iww-tree-page-link a, .iww-tree-node img, .iww-talent-tree-tab-icon a, .iww-talent-tree-tab-icon img, .iww-tree-tier-icon a, .iww-tree-tier-icon img')
                 .attr('draggable', 'false');
+
+            // The links are empty and lie over the tiles, so they need a name for screen readers.
+            // Tiles without a page still have to be reachable for their hover box.
+            $scope.find('.iww-tree-node[data-iww-tree-info]').each(function() {
+                var name = readTreeInfo(this).name;
+                var $link = $(this).find('.iww-tree-page-link a');
+                if ($link.length) {
+                    $link.attr('aria-label', name);
+                } else {
+                    $(this).attr({ tabindex: 0, role: 'img', 'aria-label': name });
+                }
+            });
 
             $scope.find('.iww-tree-node [title]').removeAttr('title');
 
@@ -757,8 +880,8 @@ mw.loader.using(['jquery'], function () {
                     }
                 });
 
-            $scope.find('.iww-tree-node a, .iww-tree-page-link a')
-                .off('.techTooltip')
+            $scope.find('.iww-tree-node a, .iww-tree-page-link a, .iww-tree-node[tabindex]')
+                .off('focus.techTooltip blur.techTooltip')
                 .on('focus.techTooltip', function() {
                     var node = $(this).closest('.iww-tree-node').get(0);
                     if (!node) {

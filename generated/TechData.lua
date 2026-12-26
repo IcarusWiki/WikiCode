@@ -256,7 +256,7 @@ data.nodes = {
         made_at = { "Character" },
     },
     ["Dirt_Corner"] = {
-        name = "Dirt Ramp",
+        name = "Dirt Corner",
         icon = "T_ITEM_Dirt_Corner_0",
         tree = "Blueprint_T1_Player",
         x = 3625,
@@ -366,7 +366,7 @@ data.nodes = {
         made_at = { "Character", "Herbalism Bench", "Medicine Bench", "Chemistry Bench" },
     },
     ["Homestead_Retaining_Wall"] = {
-        name = "Dirt Ramp",
+        name = "Retaining Wall",
         icon = "T_ITEM_Homestead_Retaining_Wall",
         tree = "Blueprint_T1_Player",
         x = 3750,
@@ -409,7 +409,7 @@ data.nodes = {
         expansion = { label = "Dangerous Horizons", icon = "T_FeatureLevel_DH" },
     },
     ["Player_Crafting"] = {
-        name = "Hand Crafting",
+        name = "Character Crafting",
         icon = "Icon_PlayerCrafting",
         tree = "Blueprint_T1_Player",
         x = 50,
@@ -5347,7 +5347,7 @@ data.nodes = {
         made_at = { "Machining Bench", "Fabricator", "Manufacturer" },
     },
     ["Steel_Roof"] = {
-        name = "Steel Roofing Set",
+        name = "Steel Roofing",
         icon = "ITEM_Concrete_Ramp_Angle_3",
         tree = "Blueprint_T3_Machine",
         x = 10000,

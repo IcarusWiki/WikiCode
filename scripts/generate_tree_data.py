@@ -1127,7 +1127,7 @@ def main():
                 itemable_icons, itemable_names, itemable_by_lower, template_to_static
             )
             icon = icon or resolved_icon
-            display_name = display_name or resolved_name
+            display_name = resolved_name or display_name  # the game shows the item's name
             description = description or resolved_desc
 
         required_flags = row.get("RequiredFlags", []) or []

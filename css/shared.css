@@ -326,6 +326,34 @@
     color: var(--iww-tree-art-text) !important;
 }
 
+/* The tier's artwork, dimmed. It stays in place while the tree moves. */
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-1.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier1.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-2.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier2.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-3.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier3.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-4.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier4.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-5.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier5.png') center / cover no-repeat;
+}
+
+/* Keyboard users see which tile they are on */
+.iww-tree-node:focus-visible,
+.iww-tree-page-link a:focus-visible {
+    outline: 2px solid var(--iww-tree-theme-line-color);
+    outline-offset: 2px;
+}
+
 /* Tab icons are white pictures */
 .view-light .iww-tree-tier-icon img,
 .view-light .iww-talent-tree-tab-icon img,
@@ -544,6 +572,7 @@
     font-size: 0 !important;
     color: transparent !important;
     position: relative;
+    z-index: 5; /* above the frame, whose middle is filled in some trees */
 }
 
 /* Hide red links for missing files inside nodes */
@@ -553,8 +582,8 @@
 }
 
 /* Handle wiki templates that wrap in extra spans/divs */
-.iww-tree-node > span:not(.iww-tree-tooltip):not(.iww-tree-corner-cut):not(.iww-tree-glow):not(.iww-tree-node-frame):not(.iww-tree-icon-wrap):not(.iww-tree-page-link):not(.iww-talent-tree-level-counter):not(.iww-talent-tree-rank-badge),
-.iww-tree-node > div:not(.iww-mission-tree-node-card) {
+.iww-tree-node > span:not([class*="iww-"]),
+.iww-tree-node > div:not([class*="iww-"]) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -686,6 +715,119 @@
     box-shadow: var(--iww-tree-theme-shadow-soft);
 }
 
+/* Hover box with details. It sits outside the page content, so its styles can't be in a tree's own stylesheet. */
+.iww-tree-tooltip-floating.iww-tree-tip {
+    width: max-content;
+    max-width: min(560px, calc(100vw - 16px));
+    min-width: 260px;
+    padding: 0;
+    border-top-width: 1px;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    text-transform: none;
+    white-space: normal;
+}
+
+.iww-tree-tip-name {
+    padding: 8px 16px;
+    background: var(--iww-tree-rich-title-bg);
+    color: var(--iww-tree-rich-title-text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.iww-tree-tip-kind {
+    padding: 2px 16px;
+    background: var(--iww-tree-art-panel);
+    color: var(--iww-tree-art-text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.iww-tree-tip-main {
+    display: flex;
+}
+
+.iww-tree-tip-picture {
+    display: flex;
+    flex: 0 0 104px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: var(--iww-tree-art-base);
+}
+
+.iww-tree-tip-picture img {
+    max-width: 80px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+}
+
+.iww-tree-tip-text {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 14px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.iww-tree-tip-text > * + * {
+    margin-top: 8px;
+}
+
+.iww-tree-tip-label {
+    color: var(--iww-tree-theme-text);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.iww-tree-tip-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+}
+
+.iww-tree-tip-list li {
+    margin: 0;
+    padding: 1px 0;
+    break-inside: avoid;
+}
+
+.iww-tree-tip-list.is-medium { columns: 2; column-gap: 14px; }
+.iww-tree-tip-list.is-large { columns: 3; column-gap: 14px; font-size: 11px; }
+
+/* Currencies keep the game's colors, so they need the dark base in every theme */
+.iww-tree-tip-costs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
+}
+
+.iww-tree-tip-cost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: var(--iww-tree-art-base);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.iww-tree-tip-cost img {
+    width: 16px;
+    height: 16px;
+}
+
 /* =====================================================================
    9. INBOX (unlinked items)
    ===================================================================== */
@@ -761,6 +903,11 @@
         width: auto !important;
         min-width: 0 !important;
         overflow-x: auto !important;
+    }
+
+    /* All tiers are on one long page here, so no tier's artwork fits */
+    .iww-tree-tier-ui-wrapper .iww-tree-content-area {
+        background: var(--iww-tree-art-base) !important;
     }
 
     /* Talent: hide duplicate solo views if legacy markup is still present */
