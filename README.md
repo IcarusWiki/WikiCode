@@ -56,6 +56,7 @@ python scripts/generate_tables.py --in-dir ../Data/InGameFiles --out-dir . [--on
 | `number` | A number, sorted as a number |
 | `list` | Several texts, separated by commas |
 | `item` | An item with its icon, through `Template:Item icon` |
+| `creature` | A creature with its icon, through `Template:Creature icon` |
 | `file` | A picture, 50 pixels wide |
 
 A table that needs a layout of its own can have `lua(game)` instead, which returns the whole Lua file, and its own display module.

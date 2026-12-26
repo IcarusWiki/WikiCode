@@ -35,6 +35,7 @@ local formats = {
         return table.concat(entries, ", ")
     end,
     item = function(value, frame) return frame:expandTemplate({ title = "Item icon", args = { value } }) end,
+    creature = function(value, frame) return frame:expandTemplate({ title = "Creature icon", args = { value } }) end,
     file = function(value) return ("[[File:%s|50px|link=]]"):format(value) end,
 }
 

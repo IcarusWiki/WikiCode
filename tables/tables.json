@@ -4,6 +4,11 @@
         "file": "generated/tables/Weather.lua",
         "page": "Module:GameTable/Weather"
     },
+    "Phenotypes": {
+        "script": "phenotypes",
+        "file": "generated/tables/Phenotypes.lua",
+        "page": "Module:GameTable/Phenotypes"
+    },
     "Ores": {
         "script": "ores",
         "file": "generated/OreDistributionData.lua",
