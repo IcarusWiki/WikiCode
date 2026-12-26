@@ -28,6 +28,8 @@ Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing th
 
 The shared CSS and JS are loaded as a MediaWiki gadget (`treeCore`) on all pages. Tree-specific CSS is loaded with TemplateStyles only when the corresponding Lua module is invoked.
 
+The publisher stops at a page that doesn't exist, so that a typo doesn't create one. To publish a new page, add `--allow-create` with its title to the workflow.
+
 ## Architecture
 
 ```text

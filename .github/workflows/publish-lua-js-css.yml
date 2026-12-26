@@ -63,4 +63,5 @@ jobs:
             --map "css/mission.css=${MISSION_CSS_PAGE}" \
             --map "lua/TechTree.lua=${TECH_LUA_PAGE}" \
             --map "css/tech.css=${TECH_CSS_PAGE}" \
-            --map "lua/OreDistribution.lua=${ORE_LUA_PAGE}"
+            --map "lua/OreDistribution.lua=${ORE_LUA_PAGE}" \
+            --allow-create "${ORE_LUA_PAGE}"

@@ -61,6 +61,14 @@ def parse_args() -> argparse.Namespace:
         metavar="LOCAL_PATH=PAGE_TITLE",
         help="Map a local Lua file to its target wiki page title.",
     )
+    parser.add_argument(
+        "--allow-create",
+        action="append",
+        default=[],
+        metavar="PAGE_TITLE",
+        help="Create this mapped page if it doesn't exist yet. Other missing pages are an error, "
+        "so that a typo in a title doesn't create a page.",
+    )
     return parser.parse_args()
 
 
@@ -193,7 +201,8 @@ class MediaWikiClient:
         )
         return set(user_data["query"]["userinfo"].get("rights", []))
 
-    def fetch_page_text(self, page_title: str) -> str:
+    def fetch_page_text(self, page_title: str) -> str | None:
+        """Return the page's text, or None if the page doesn't exist."""
         page_data = self.request(
             {
                 "action": "query",
@@ -211,7 +220,7 @@ class MediaWikiClient:
 
         page = pages[0]
         if page.get("missing"):
-            fail(f"Configured wiki page does not exist: {page_title}")
+            return None
 
         revisions = page.get("revisions", [])
         if not revisions:
@@ -220,14 +229,14 @@ class MediaWikiClient:
         slot = revisions[0].get("slots", {}).get("main", {})
         return normalize_text(slot.get("content", ""))
 
-    def edit_page(self, page_title: str, text: str, summary: str) -> None:
+    def edit_page(self, page_title: str, text: str, summary: str, *, create: bool = False) -> None:
         edit_data = self.request(
             {
                 "action": "edit",
                 "title": page_title,
                 "text": text,
                 "summary": summary,
-                "nocreate": "1",
+                ("createonly" if create else "nocreate"): "1",
                 "bot": "1",
                 "assert": "bot",
                 "token": self.csrf_token,
@@ -250,6 +259,9 @@ def main() -> None:
         fail(f"Missing required environment variable: {PASSWORD_ENV}")
 
     mappings = [parse_mapping(item) for item in args.mappings]
+    unknown = set(args.allow_create) - {page_title for _, page_title in mappings}
+    if unknown:
+        fail(f"--allow-create names pages without a --map: {', '.join(sorted(unknown))}")
 
     client = MediaWikiClient(args.api_url, username, password)
     print(f"Logging into wiki API at {args.api_url} as {username}")
@@ -273,6 +285,16 @@ def main() -> None:
         print(f"Checking {local_path} -> {page_title}")
         local_text = normalize_text(local_path.read_text(encoding="utf-8"))
         remote_text = client.fetch_page_text(page_title)
+
+        if remote_text is None:
+            if page_title not in args.allow_create:
+                fail(f"Configured wiki page does not exist: {page_title}")
+            if "createpage" not in rights:
+                fail(f"{username} cannot create {page_title}: missing the right createpage.")
+            client.edit_page(page_title, local_text, args.summary, create=True)
+            updated_count += 1
+            print("  Created wiki page")
+            continue
 
         if local_text == remote_text:
             skipped_count += 1

@@ -54,4 +54,5 @@ jobs:
             --map "generated/AnimalTalentData.lua=${ANIMAL_TALENT_DATA_PAGE}" \
             --map "generated/MissionData.lua=${MISSION_DATA_PAGE}" \
             --map "generated/WorkshopData.lua=${WORKSHOP_DATA_PAGE}" \
-            --map "generated/OreDistributionData.lua=${ORE_DATA_PAGE}"
+            --map "generated/OreDistributionData.lua=${ORE_DATA_PAGE}" \
+            --allow-create "${ORE_DATA_PAGE}"
