@@ -2,11 +2,13 @@ local p = {}
 local core = require("Module:TreeCore")
 local workshopData = require("Module:WorkshopTree/WorkshopData")
 
+local LINE_WIDTH = 5
+
 -- ============================================================================
 -- WORKSHOP NODE BUILDER
 -- ============================================================================
 
-local function make_workshop_node(node_id, data)
+local function make_workshop_node(node_id, data, page)
     -- Reroute nodes: invisible position anchors for line routing
     if data.reroute then
         return mw.html.create("div")
@@ -23,14 +25,16 @@ local function make_workshop_node(node_id, data)
 
     -- Icon
     local icon_wt = string.format(
-        '[[File:%s|64x64px|link=%s|alt=%s]]',
-        icon_file, display_name, display_name
+        '[[File:%s|64x64px|link=|alt=%s]]',
+        icon_file, display_name
     )
     node:tag("span"):addClass("iww-tree-icon-wrap"):wikitext(icon_wt)
 
     -- Page link
-    node:tag("span"):addClass("iww-tree-page-link")
-        :wikitext(string.format("[[%s|&#8203;]]", display_name))
+    if page then
+        node:tag("span"):addClass("iww-tree-page-link")
+            :wikitext(string.format("[[:%s|&#8203;]]", page))
+    end
 
     -- Frame
     node:tag("span"):addClass("iww-tree-node-frame")
@@ -38,8 +42,26 @@ local function make_workshop_node(node_id, data)
     -- Glow
     node:tag("span"):addClass("iww-tree-glow")
 
-    -- Tooltip
+    -- Name label on phones
     node:tag("span"):addClass("iww-tree-tooltip"):wikitext(display_name)
+
+    local costs = {}
+    if data.research then
+        table.insert(costs, { label = "Research cost", entries = data.research })
+    end
+    if data.craft then
+        table.insert(costs, { label = "Crafting cost", entries = data.craft })
+    end
+    core.set_hover_info(node, {
+        name = display_name,
+        kind = "Workshop item",
+        desc = data.desc,
+        costs = costs,
+        made_at = data.made_at,
+        source = data.source,
+        dlc = data.dlc and data.dlc.label,
+        expansion = data.expansion and data.expansion.label,
+    })
 
     return node
 end
@@ -69,7 +91,11 @@ function p.render(frame)
             local btn = sidebar:tag("div")
                 :addClass("iww-tree-sidebar-button")
                 :attr("data-iww-tree-tab", tab_id)
-                :wikitext(cat_data.label)
+            if (cat_data.icon or "") ~= "" then
+                btn:tag("span"):addClass("iww-tree-sidebar-icon")
+                    :wikitext(string.format("[[File:%s.png|frameless|18x18px|link=|alt=]]", cat_data.icon))
+            end
+            btn:tag("span"):wikitext(cat_data.label)
             if i == 1 then
                 btn:addClass("active")
             end
@@ -80,6 +106,7 @@ function p.render(frame)
     local content_area = wrapper:tag("div"):addClass("iww-tree-content-area")
 
     -- Index connections by tree
+    local pages = core.find_pages(workshopData.nodes)
     local conns_by_tree = {}
     for _, conn in ipairs(workshopData.connections) do
         local from_node = workshopData.nodes[conn.from]
@@ -110,7 +137,7 @@ function p.render(frame)
             local tree_nodes = {}
             for node_id, node_data in pairs(workshopData.nodes) do
                 if node_data.tree == cat_key then
-                    local element = make_workshop_node(node_id, node_data)
+                    local element = make_workshop_node(node_id, node_data, pages[node_id])
                     local item = {
                         id = node_id,
                         element = element,
@@ -133,7 +160,8 @@ function p.render(frame)
                     tree_nodes,
                     tree_conns,
                     cat_data.line_method,
-                    cat_data.node_size
+                    cat_data.node_size,
+                    LINE_WIDTH
                 )
             end
 
@@ -144,13 +172,16 @@ function p.render(frame)
                 core.set_connection_data(
                     canvas, tree_conns,
                     cat_data.line_method,
-                    cat_data.node_size
+                    cat_data.node_size,
+                    LINE_WIDTH
                 )
             end
 
             view:node(canvas)
         end
     end
+
+    core.add_search(wrapper)
 
     return workshop_styles .. tostring(wrapper) .. '[[Category:Pages using TreeCore]]'
 end

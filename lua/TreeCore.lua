@@ -7,7 +7,9 @@
 
 local core = {}
 
-local DEFAULT_LINE_COLOR = "#808080"
+-- Only for the picture shown without JavaScript, which can't follow the wiki theme
+local FALLBACK_LINE_COLOR = "#808080"
+local DEFAULT_LINE_WIDTH = 2
 
 -- -- String utilities ----------------------------------------------------
 
@@ -21,6 +23,91 @@ function core.make_tab_id(cat, idx)
         return "tab" .. tostring(idx or "")
     end
     return id
+end
+
+-- -- Wiki pages of game items ----------------------------------------------
+
+local function in_list(field, values)
+    local quoted = {}
+    for value in pairs(values) do
+        quoted[#quoted + 1] = '"' .. value:gsub('[\\"]', '\\%0') .. '"'
+    end
+    return field .. " IN (" .. table.concat(quoted, ",") .. ")"
+end
+
+-- As the wiki writes page names: no spaces around it, and a capital first letter
+local function page_title(name)
+    return mw.language.getContentLanguage():ucfirst(mw.text.trim(name))
+end
+
+-- Game item names differ in their "Item_" prefix and in upper and lower case
+local function item_key(name)
+    return (mw.ustring.lower(name):gsub("^item_", ""))
+end
+
+--- Find the wiki page of each node through the wiki's Cargo database.
+-- The page with the node's name comes first. If there is none, it's the page whose
+-- item infobox (Template:ItemData) has the node's game item.
+-- Uses one query per table, because pages may only check 500 titles one by one.
+-- @param nodes  { [id] = { name, item (optional), reroute } }
+-- @param query  Replaces mw.ext.cargo.query in tests
+-- @return { [id] = page title, or false when no page exists }
+function core.find_pages(nodes, query)
+    query = query or (mw.ext and mw.ext.cargo and mw.ext.cargo.query)
+    local pages, names = {}, {}
+    for id, node in pairs(nodes) do
+        if not node.reroute and node.name and node.name ~= "" then
+            pages[id] = mw.text.trim(node.name)
+            names[page_title(node.name)] = true
+        end
+    end
+    if not query or not next(names) then
+        return pages
+    end
+
+    local ok, rows = pcall(query, "_pageData", "_pageName=page", {
+        where = "_pageNamespace=0 AND " .. in_list("_pageName", names),
+        limit = 5000,
+    })
+    if not ok or type(rows) ~= "table" or #rows == 0 then
+        return pages -- the database doesn't answer: link every node by its name
+    end
+    local exists = {}
+    for _, row in ipairs(rows) do
+        exists[row.page] = true
+    end
+
+    local wanted = {}
+    for id in pairs(pages) do
+        local name = page_title(nodes[id].name)
+        pages[id] = exists[name] and name or false
+        local item = nodes[id].item
+        if not pages[id] and item then
+            wanted[item] = true
+            wanted["Item_" .. item] = true
+        end
+    end
+    if not next(wanted) then
+        return pages
+    end
+
+    ok, rows = pcall(query, "Itemable", "name=name,_pageName=page", {
+        where = in_list("name", wanted),
+        limit = 5000,
+    })
+    if not ok or type(rows) ~= "table" then
+        return pages
+    end
+    local by_item = {}
+    for _, row in ipairs(rows) do
+        by_item[item_key(row.name)] = row.page
+    end
+    for id, page in pairs(pages) do
+        if not page and nodes[id].item then
+            pages[id] = by_item[item_key(nodes[id].item)] or false
+        end
+    end
+    return pages
 end
 
 -- -- Canvas-based layout (absolute positioning) ---------------------------
@@ -151,20 +238,20 @@ local function get_sorted_keys(tbl)
     return keys
 end
 
-local function make_line_tag(x1, y1, x2, y2, line_color)
+local function make_line_tag(x1, y1, x2, y2, line_width)
     return tostring(
         mw.html.create("line")
             :attr("x1", tostring(x1))
             :attr("y1", tostring(y1))
             :attr("x2", tostring(x2))
             :attr("y2", tostring(y2))
-            :attr("stroke", line_color or DEFAULT_LINE_COLOR)
-            :attr("stroke-width", "2")
+            :attr("stroke", FALLBACK_LINE_COLOR)
+            :attr("stroke-width", tostring(line_width or DEFAULT_LINE_WIDTH))
             :attr("stroke-linecap", "round")
     )
 end
 
-function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connections, line_method, node_size, line_color)
+function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connections, line_method, node_size, line_width)
     if not canvas or not connections or #connections == 0 then
         return false
     end
@@ -179,14 +266,14 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
     for _, x in ipairs(get_sorted_keys(verticals)) do
         local segs = merge_intervals(verticals[x])
         for _, seg in ipairs(segs) do
-            parts[#parts + 1] = make_line_tag(x, seg[1], x, seg[2], line_color)
+            parts[#parts + 1] = make_line_tag(x, seg[1], x, seg[2], line_width)
         end
     end
 
     for _, y in ipairs(get_sorted_keys(horizontals)) do
         local segs = merge_intervals(horizontals[y])
         for _, seg in ipairs(segs) do
-            parts[#parts + 1] = make_line_tag(seg[1], y, seg[2], y, line_color)
+            parts[#parts + 1] = make_line_tag(seg[1], y, seg[2], y, line_width)
         end
     end
 
@@ -196,7 +283,7 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
             diagonal.y1,
             diagonal.x2,
             diagonal.y2,
-            line_color
+            line_width
         )
     end
 
@@ -221,6 +308,33 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
     canvas:addClass("has-conn-fallback")
     canvas:wikitext(image)
     return true
+end
+
+--- Add the search box. common.js puts the text field in it and hides it until then.
+function core.add_search(parent)
+    local box = parent:tag("div"):addClass("iww-tree-search")
+    box:tag("span"):addClass("iww-tree-search-field")
+    box:tag("span"):addClass("iww-tree-search-clear")
+        :attr("role", "button"):attr("tabindex", "0"):attr("aria-label", "Clear search")
+        :wikitext("&times;")
+    box:tag("span"):addClass("iww-tree-search-status"):attr("aria-live", "polite")
+end
+
+-- -- Parts of a node ------------------------------------------------------
+
+--- Add a small picture on top of a node, such as the symbol of a DLC.
+-- @param symbol  { label, icon } from the generated data, or nil
+function core.add_symbol(node, class, symbol, size)
+    if symbol and symbol.icon ~= "" then
+        node:tag("span"):addClass("iww-tree-symbol"):addClass(class)
+            :wikitext(string.format("[[File:%s.png|%dx%dpx|link=|alt=%s]]", symbol.icon, size, size, symbol.label))
+    end
+end
+
+--- Give common.js the content of a node's hover box.
+-- @param info  { name, kind, desc, items, made_at, source, dlc, expansion, costs }
+function core.set_hover_info(node, info)
+    node:attr("data-iww-tree-info", mw.text.jsonEncode(info))
 end
 
 --- Place nodes on a canvas using absolute positioning.
@@ -250,7 +364,8 @@ end
 -- @param connections  Array of { from = "id", to = "id" } tables
 -- @param line_method  "YThenX", "XThenY", or "ShortestDistance"
 -- @param node_size    Node size in px (for center calculation)
-function core.set_connection_data(canvas, connections, line_method, node_size)
+-- @param line_width   Line width in px (optional)
+function core.set_connection_data(canvas, connections, line_method, node_size, line_width)
     if not connections or #connections == 0 then
         return
     end
@@ -269,6 +384,7 @@ function core.set_connection_data(canvas, connections, line_method, node_size)
     canvas:attr("data-iww-tree-connections", json_str)
     canvas:attr("data-iww-tree-node-size", tostring(node_size))
     canvas:attr("data-iww-tree-line-method", line_method or "YThenX")
+    canvas:attr("data-iww-tree-line-width", tostring(line_width or DEFAULT_LINE_WIDTH))
 end
 
 return core

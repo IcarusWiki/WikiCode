@@ -1,6 +1,6 @@
 /* === MISSION TREE - rebuilt after the game's mission menu === */
-/* Colors come from .iww-mission-tree-ui-wrapper in shared.css. The look is the game's,
-   so it doesn't follow the wiki's light and dark themes.
+/* The --iww-tree-art-* colors in shared.css follow the wiki theme, but stay dark because of the artwork.
+   Difficulty, tier, currency and warning colors are the game's.
    The wiki drops whole rules that use :focus-visible or :has(), so those are in shared.css. */
 
 .iww-mission-tree-ui-wrapper {
@@ -13,16 +13,16 @@
     height: 82vh;
     max-height: 900px;
     min-height: 600px;
-    border-color: #808d73;
-    background: var(--iww-tree-mission-panel);
-    color: var(--iww-tree-mission-text);
+    border-color: var(--iww-tree-surface-border);
+    background: var(--iww-tree-art-panel);
+    color: var(--iww-tree-art-text);
 }
 
 .iww-mission-tree-ui-background {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-color: var(--iww-tree-mission-panel);
+    background-color: var(--iww-tree-art-panel);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -32,7 +32,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(16, 19, 13, 0.62);
+    background: var(--iww-tree-art-veil);
 }
 
 .iww-mission-tree-selector-surface,
@@ -113,7 +113,7 @@
 }
 
 .iww-mission-tree-selector-world-label {
-    color: #ffffff;
+    color: var(--iww-tree-art-text);
     font-size: 27px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -127,14 +127,14 @@
     display: flex;
     aspect-ratio: 254 / 342;
     padding: 7px;
-    border: 1px solid #e4ebcf;
-    background: rgba(92, 104, 80, 0.86);
+    border: 1px solid var(--iww-tree-art-frame);
+    background: var(--iww-tree-art-button);
     cursor: pointer;
 }
 
 .iww-mission-tree-selector-card:hover {
-    border-color: #ffffff;
-    background: #ffffff;
+    border-color: var(--iww-tree-art-text);
+    background: var(--iww-tree-art-text);
 }
 
 /* Corner brackets */
@@ -146,10 +146,10 @@
     opacity: 0;
     pointer-events: none;
     background-image:
-        linear-gradient(#ffffff, #ffffff), linear-gradient(#ffffff, #ffffff),
-        linear-gradient(#ffffff, #ffffff), linear-gradient(#ffffff, #ffffff),
-        linear-gradient(#ffffff, #ffffff), linear-gradient(#ffffff, #ffffff),
-        linear-gradient(#ffffff, #ffffff), linear-gradient(#ffffff, #ffffff);
+        linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)), linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)),
+        linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)), linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)),
+        linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)), linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)),
+        linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line)), linear-gradient(var(--iww-tree-art-line), var(--iww-tree-art-line));
     background-position:
         left top, left top, right top, right top,
         left bottom, left bottom, right bottom, right bottom;
@@ -165,7 +165,7 @@
     position: absolute;
     inset: 7px;
     overflow: hidden;
-    background: var(--iww-tree-mission-panel);
+    background: var(--iww-tree-art-panel);
 }
 
 /* Fade that keeps the description readable */
@@ -173,7 +173,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(8, 11, 7, 0.86) 0%, rgba(8, 11, 7, 0.55) 26%, rgba(8, 11, 7, 0) 52%);
+    background: linear-gradient(180deg, rgba(8, 10, 14, 0.86) 0%, rgba(8, 10, 14, 0.55) 26%, rgba(8, 10, 14, 0) 52%);
 }
 
 .iww-mission-tree-selector-preview span {
@@ -230,9 +230,9 @@
     min-width: 74px;
     height: 26px;
     padding: 0 12px 0 7px;
-    background: #f4f8e2;
-    box-shadow: 3px 3px 0 rgba(120, 134, 100, 0.75);
-    color: #3c4531;
+    background: var(--iww-tree-art-frame);
+    box-shadow: 3px 3px 0 var(--iww-tree-art-button);
+    color: var(--iww-tree-art-frame-text);
     font-size: 13px;
     font-weight: 700;
 }
@@ -250,7 +250,7 @@
 
 .iww-mission-tree-selector-desc {
     margin-top: 12px;
-    color: #ffffff;
+    color: var(--iww-tree-art-text);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.35;
@@ -269,8 +269,8 @@
     align-items: center;
     gap: 6px;
     padding: 4px 9px;
-    background: rgba(12, 15, 10, 0.72);
-    color: var(--iww-tree-mission-text);
+    background: var(--iww-tree-art-panel);
+    color: var(--iww-tree-art-text);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.6px;
@@ -301,7 +301,7 @@
 
 .iww-mission-tree-ui-wrapper .iww-tree-section-title {
     padding: 14px 16px;
-    color: #ffffff;
+    color: var(--iww-tree-art-text);
     font-size: 22px;
     font-weight: 700;
     text-transform: uppercase;
@@ -320,15 +320,14 @@
     gap: 8px;
 }
 
-.iww-mission-tree-button,
-.iww-mission-tree-search-box {
+.iww-mission-tree-button {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 36px;
-    border: 1px solid #a7b58b;
-    background: rgba(74, 85, 62, 0.94);
-    color: var(--iww-tree-mission-text);
+    border: 1px solid var(--iww-tree-art-line);
+    background: var(--iww-tree-art-button);
+    color: var(--iww-tree-art-text);
     font-size: 14px;
     font-weight: 700;
 }
@@ -339,15 +338,15 @@
 }
 
 .iww-mission-tree-button:hover {
-    border-color: #ffffff;
-    background: var(--iww-tree-mission-frame);
-    color: var(--iww-tree-mission-frame-text);
+    border-color: var(--iww-tree-art-text);
+    background: var(--iww-tree-art-frame);
+    color: var(--iww-tree-art-frame-text);
 }
 
 .iww-mission-tree-button.is-disabled {
-    border-color: #6d775c;
-    background: #3b4431;
-    color: #7f8a6d;
+    border-color: var(--iww-tree-art-button);
+    background: var(--iww-tree-art-panel);
+    color: var(--iww-tree-art-text-muted);
     cursor: default;
 }
 
@@ -356,42 +355,10 @@
     text-transform: uppercase;
 }
 
-.iww-mission-tree-search-box {
+.iww-mission-tree-toolbar .iww-tree-search {
     position: relative;
-    gap: 4px;
-    padding: 3px;
-}
-
-.iww-mission-tree-search-box .iww-mission-tree-button {
-    min-width: 28px;
-    height: 28px;
-    font-size: 18px;
-}
-
-.iww-mission-tree-search input {
-    width: 150px;
-    height: 28px;
-    padding: 0 8px;
-    border: 0;
-    background: #12150e;
-    color: var(--iww-tree-mission-text);
-    font: inherit;
-    font-weight: 600;
-}
-
-.iww-mission-tree-search-status {
-    position: absolute;
-    right: 0;
-    bottom: 100%;
-    margin-bottom: 6px;
-    padding: 3px 8px;
-    background: rgba(12, 15, 10, 0.85);
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.iww-mission-tree-search-status:empty {
-    display: none;
+    right: auto;
+    bottom: auto;
 }
 
 /* =====================================================================
@@ -402,7 +369,7 @@
     align-items: flex-start;
     background: transparent;
     box-shadow: none;
-    color: var(--iww-tree-mission-text);
+    color: var(--iww-tree-art-text);
     overflow: visible;
 }
 
@@ -435,12 +402,12 @@
     padding: 0 26px 0 5px;
     background: linear-gradient(
         to top right,
-        var(--iww-tree-mission-frame) 50%,
+        var(--iww-tree-art-frame) 50%,
         transparent 52%
     ) right top / 18px 14px no-repeat,
-    linear-gradient(var(--iww-tree-mission-frame), var(--iww-tree-mission-frame)) left top / calc(100% - 17px) 100% no-repeat,
-    linear-gradient(var(--iww-tree-mission-frame), var(--iww-tree-mission-frame)) left bottom / 100% 5px no-repeat;
-    color: var(--iww-tree-mission-frame-text);
+    linear-gradient(var(--iww-tree-art-frame), var(--iww-tree-art-frame)) left top / calc(100% - 17px) 100% no-repeat,
+    linear-gradient(var(--iww-tree-art-frame), var(--iww-tree-art-frame)) left bottom / 100% 5px no-repeat;
+    color: var(--iww-tree-art-frame-text);
     font-size: 12px;
     font-weight: 800;
     line-height: 17px;
@@ -452,9 +419,9 @@
     position: relative;
     height: 190px;
     overflow: hidden;
-    border: solid var(--iww-tree-mission-frame);
+    border: solid var(--iww-tree-art-frame);
     border-width: 0 2px;
-    background: #1a1e15;
+    background: var(--iww-tree-art-base);
 }
 
 .iww-mission-tree-node-image,
@@ -490,7 +457,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(8, 10, 6, 0.4) 0%, rgba(8, 10, 6, 0) 24%, rgba(8, 10, 6, 0) 58%, rgba(8, 10, 6, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(8, 10, 14, 0.4) 0%, rgba(8, 10, 14, 0) 24%, rgba(8, 10, 14, 0) 58%, rgba(8, 10, 14, 0.72) 100%);
 }
 
 .iww-mission-tree-node-top {
@@ -608,7 +575,7 @@
     align-items: flex-end;
     justify-content: center;
     gap: 4px;
-    color: #f3f5ea;
+    color: var(--iww-tree-art-text);
     text-shadow: 0 1px 2px #000000;
 }
 
@@ -668,8 +635,8 @@
 /* Bottom bar, which grows to hold the unlock text */
 .iww-mission-tree-node-strip {
     min-height: 12px;
-    background: var(--iww-tree-mission-frame);
-    color: var(--iww-tree-mission-frame-text);
+    background: var(--iww-tree-art-frame);
+    color: var(--iww-tree-art-frame-text);
     font-size: 10px;
     font-weight: 700;
     line-height: 12px;

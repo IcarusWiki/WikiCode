@@ -52,7 +52,7 @@ common.js                   MediaWiki gadget: tabs, tooltips, SVG lines, pan
 
 | File | Purpose |
 |------|---------|
-| `lua/TreeCore.lua` | Shared utilities: canvas creation, node positioning, SVG connection fallback, string helpers |
+| `lua/TreeCore.lua` | Shared utilities: canvas creation, node positioning, SVG connection fallback, wiki page lookup, search box, hover box data, string helpers |
 | `lua/TalentTree.lua` | Talent tree renderer with top-bar tabs, talents/solo mode toggle, rank badges, level counters, and rich JSON tooltips |
 | `lua/AnimalTalentTree.lua` | Animal talent renderer using the same talent presentation patterns |
 | `lua/WorkshopTree.lua` | Workshop tree renderer with sidebar navigation and wiki page links |
@@ -73,24 +73,29 @@ All files in `generated/` are auto-generated. Do not edit them manually; re-run 
 
 ### Stylesheets
 
-| File | Scope | Theme color |
-|------|-------|-------------|
-| `css/shared.css` | All trees: layout, nodes, tooltips, shared mobile behavior | n/a |
-| `css/talent.css` | Talent tree tabs, mode toggle, rank badges, sub-sections | `#d4a832` |
-| `css/workshop.css` | Workshop sidebar and category buttons | `#b580c9` |
-| `css/mission.css` | Map selection, mission cards, toolbar. Rules that TemplateStyles rejects (masks, `zoom`, `:focus-visible`, `:has()`) are in `css/shared.css` | `#cbdfa0` |
-| `css/tech.css` | Blueprint tier top bar and tier buttons | `#59bfff` |
+| File | Scope |
+|------|-------|
+| `css/shared.css` | All trees: theme colors, layout, nodes, hover boxes, search, shared mobile behavior. Also every rule that TemplateStyles rejects (`color-mix`, masks, `zoom`, `:focus-visible`, `:has()`) |
+| `css/talent.css` | Talent tree tabs, mode toggle, column artwork, rank badges, sub-sections |
+| `css/workshop.css` | Workshop sidebar and category buttons |
+| `css/mission.css` | Map selection, mission cards, toolbar |
+| `css/tech.css` | Blueprint tier bar, name plates, set badges, symbols |
+
+The trees have no theme colors of their own. `css/shared.css` derives them from the wiki theme's variables, so lines, plates,
+tabs and hover boxes follow the theme a reader picks. Parts on top of game artwork use the `--iww-tree-art-*` variables, which
+stay dark in light themes. Game pictures, skulls, tier badges, currencies and rewards keep the game's colors.
 
 ### JavaScript
 
 `common.js` is loaded as a MediaWiki gadget and provides:
 
 - Tab/sidebar switching for workshop, mission, and blueprint trees, plus talent tabs and modes
-- Floating tooltips: simple text for workshop, mission, and tech; rich structured tooltips for talents
+- Hover boxes: blueprints show what they unlock and where they're crafted, workshop items show their costs, talents show their levels
+- Search in the blueprint, workshop, talent and mission trees, by name and by what a blueprint set unlocks
 - SVG connection drawing from `data-iww-tree-connections`
 - Drag-to-pan on `.iww-tree-content-area`
-- Mission tree zoom (two levels) and mission search
-- Mobile behavior: workshop and tech nodes are scaled to 50 percent and mission cards to 65 percent on small viewports; talent trees keep their native sizing; JS panning is disabled so native scrolling takes over
+- Mission tree zoom (two levels)
+- Mobile behavior: workshop nodes are scaled to 50 percent, blueprint nodes to 70 percent and mission cards to 65 percent on small viewports; talent trees keep their native sizing; JS panning is disabled so native scrolling takes over
 
 ### Scripts
 
@@ -191,6 +196,13 @@ The generator includes fallback strategies for game-data naming inconsistencies:
 - Missing underscores before trailing digits such as `Shengong2` -> `Shengong_2`
 - Compound-word joins such as `World_Boss` -> `WorldBoss`
 
+## Links to Wiki Pages
+
+Blueprint and workshop tiles link to the wiki page with their display name. For names without a page, `core.find_pages` in
+`lua/TreeCore.lua` looks up the item's internal name in the wiki's [Cargo](https://support.wiki.gg/wiki/Cargo) table `Itemable`.
+A tile without any page gets no link. That takes at most two queries per tree. If the first one fails, all tiles link to their
+display name. The trees only read from Cargo; they don't store anything in it.
+
 ## Wiki Icon Naming
 
 Icons are referenced in wiki markup as `[[File:<name>.png|...]]`. The Lua modules append the `.png` extension; generated data stores only the base name.
@@ -233,7 +245,7 @@ These values are set in the generator and control how game coordinates translate
 | Player (talents) | 0.45 | 56 |
 | Solo | 0.45 | 56 |
 | Workshop | 0.40 | 100 |
-| Blueprint | 0.50 | 100 |
+| Blueprint | 0.50 | 92 |
 | Creature | 0.65 | 80 |
 | Prospect | 1/3 | 200 |
 
@@ -259,7 +271,7 @@ On viewports at or below 768px:
 
 - All tabs/views are unfolded vertically with section headers
 - Navigation bars and sidebars are hidden
-- Workshop and tech trees are scaled to 50 percent
+- Workshop trees are scaled to 50 percent, blueprint trees to 70 percent so their name plates stay readable
 - Mission trees are scaled to 65 percent (in `css/shared.css`)
 - Talent trees keep their native node sizing
 - JS panning is disabled and native scroll takes over
@@ -272,5 +284,5 @@ On viewports at or below 768px:
 | Scale factors and node sizes | `scripts/generate_tree_data.py` | Presentation choices, not raw game data |
 | Map backgrounds, colors and difficulty | `scripts/generate_tree_data.py` | Set in the game's interface files, not in its data |
 | Mission links that would open a disambiguation page | `scripts/generate_tree_data.py` | Wiki page names, not game data |
-| Line colors | `*Tree.lua` | Presentation choices per tree type |
+| Line widths | `*Tree.lua` | Presentation choices per tree type |
 | Talent icon naming convention | `scripts/generate_tree_data.py` | Wiki convention, not game icon paths |

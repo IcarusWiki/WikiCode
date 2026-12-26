@@ -61,6 +61,10 @@ def configure_paths(args):
     OUT_DIR = resolve_cli_path(args.out_dir)
     DATA_FILE_CACHE.clear()
 
+# Name plates hang below blueprint tiles and are wider than them
+BLUEPRINT_PLATE_SIDE = 50
+BLUEPRINT_PLATE_BOTTOM = 60
+
 # ── Rendering constants (web-only, not in game data) ──────────────────────
 # Game stride → web pixel mapping. These control how game coordinates
 # translate to CSS pixels for each view type (keyed by D_TalentViews Name).
@@ -77,7 +81,7 @@ NODE_SIZE = {
     "Player":    56,
     "Solo":      56,
     "Workshop":  100,
-    "Blueprint": 100,
+    "Blueprint": 92,
     "Creature":  80,
     "Prospect":  200,
 }
@@ -200,10 +204,10 @@ def _static_fallback_keys(static_key, item_row):
 
 
 def resolve_item(item_row, workshop_to_static, static_to_itemable,
-                 itemable_icons, itemable_names, itemable_by_lower):
+                 itemable_icons, itemable_names, itemable_by_lower, template_to_static):
     """Resolve an ExtraData.RowName through the full chain with fallbacks.
 
-    Returns (icon, display_name, description).
+    Returns (icon, display_name, description, D_Itemable row name).
     """
     # UE row names are case-insensitive (e.g. Item_GunPowder → Item_Gunpowder)
     item_row = itemable_by_lower.get(item_row.lower(), item_row)
@@ -211,21 +215,23 @@ def resolve_item(item_row, workshop_to_static, static_to_itemable,
     # Fast path: item_row directly in D_Itemable
     if item_row in itemable_icons:
         info = itemable_names.get(item_row, {})
-        return itemable_icons[item_row], info.get("display", ""), info.get("desc", "")
+        return itemable_icons[item_row], info.get("display", ""), info.get("desc", ""), item_row
 
     # Normal chain: D_WorkshopItems → D_ItemsStatic → D_Itemable
     static_key = workshop_to_static.get(item_row, item_row)
-    itemable_key = static_to_itemable.get(static_key, "")
+    # Workshop items name an item template, which usually has the same name as its item
+    itemable_key = (static_to_itemable.get(static_key, "")
+                    or static_to_itemable.get(template_to_static.get(static_key, ""), ""))
     if itemable_key and itemable_key in itemable_icons:
         info = itemable_names.get(itemable_key, {})
-        return itemable_icons[itemable_key], info.get("display", ""), info.get("desc", "")
+        return itemable_icons[itemable_key], info.get("display", ""), info.get("desc", ""), itemable_key
 
     # Fallback: try variant keys in D_ItemsStatic
     for candidate in _static_fallback_keys(static_key, item_row):
         ik = static_to_itemable.get(candidate, "")
         if ik and ik in itemable_icons:
             info = itemable_names.get(ik, {})
-            return itemable_icons[ik], info.get("display", ""), info.get("desc", "")
+            return itemable_icons[ik], info.get("display", ""), info.get("desc", ""), ik
 
     # Last resort: try Item_ prefix directly in D_Itemable
     for key in [static_key, item_row]:
@@ -233,9 +239,9 @@ def resolve_item(item_row, workshop_to_static, static_to_itemable,
             direct = "Item_" + key[5:]
             if direct in itemable_icons:
                 info = itemable_names.get(direct, {})
-                return itemable_icons[direct], info.get("display", ""), info.get("desc", "")
+                return itemable_icons[direct], info.get("display", ""), info.get("desc", ""), direct
 
-    return "", "", ""
+    return "", "", "", ""
 
 
 def find_data_file(*path_parts):
@@ -513,6 +519,82 @@ def collect_mission_unlocks(flag_names, account_flags, item_info, workshop_items
     return unlocks
 
 
+def collect_recipes(recipes, recipe_sets, output_name):
+    """Group what blueprints unlock: talent name → { count, unlocks, made_at }."""
+    result = {}
+    for recipe in recipes:
+        talent = recipe.get("Requirement", {}).get("RowName", "None")
+        if talent == "None" or recipe.get("bForceDisableRecipe"):
+            continue
+        # Row names are case-insensitive in the game
+        entry = result.setdefault(talent.lower(), {"count": 0, "unlocks": [], "made_at": []})
+        entry["count"] += 1
+        for output in recipe.get("Outputs", []) or []:
+            label = output_name(output.get("Element", {}).get("RowName", ""))
+            if label and label not in entry["unlocks"]:
+                entry["unlocks"].append(label)
+        for ref in recipe.get("RecipeSets", []) or []:
+            bench = recipe_sets.get(ref.get("RowName", ""), "")
+            if bench and bench not in entry["made_at"]:
+                entry["made_at"].append(bench)
+    return result
+
+
+def collect_costs(costs, currency_info):
+    return [
+        {
+            "label": info.get("label", format_enum_label(cost["Meta"]["RowName"])),
+            "icon": info.get("icon", ""),
+            "color": info.get("color", ""),
+            "amount": cost["Amount"],
+        }
+        for cost in costs or []
+        for info in [currency_info.get(cost["Meta"]["RowName"], {})]
+        if cost.get("Amount")
+    ]
+
+
+def describe_unlock_source(flags, account_flags, mission_names, flag_talents):
+    """Say how a blueprint is unlocked when it takes more than talent points."""
+    for flag in flags:
+        name = flag.get("RowName", "")
+        if flag.get("DataTableName") == "D_AccountFlags":
+            missions = [
+                mission_names[ref["RowName"]]
+                for ref in account_flags.get(name, {}).get("RewardedFromMissions", []) or []
+                if mission_names.get(ref["RowName"])
+            ]
+            if missions:
+                return "Mission reward: " + ", ".join(missions)
+        elif flag.get("DataTableName") == "D_CharacterFlags" and name in flag_talents:
+            return f"Talent: {flag_talents[name]}"
+    return ""
+
+
+def append_optional_fields(lines, node):
+    """Write the fields that only some blueprint and workshop nodes have."""
+    if node.get("item"):
+        lines.append(f"        item = {lua_string(node['item'])},")
+    if node.get("recipes"):
+        lines.append(f"        recipes = {node['recipes']},")
+    for field in ("unlocks", "made_at"):
+        if node.get(field):
+            lines.append(f"        {field} = {{ {', '.join(lua_string(v) for v in node[field])} }},")
+    for field in ("dlc", "expansion"):
+        if node.get(field):
+            lines.append(f"        {field} = {{ label = {lua_string(node[field]['label'])}, "
+                         f"icon = {lua_string(node[field]['icon'])} }},")
+    if node.get("source"):
+        lines.append(f"        source = {lua_string(node['source'])},")
+    for field in ("research", "craft"):
+        if node.get(field):
+            lines.append(f"        {field} = {{")
+            for cost in node[field]:
+                lines.append(f"            {{ label = {lua_string(cost['label'])}, icon = {lua_string(cost['icon'])}, "
+                             f"color = {lua_string(cost['color'])}, amount = {cost['amount']} }},")
+            lines.append("        },")
+
+
 def get_region_style(theme_key):
     """Return the curated selector styling block for a mission region theme."""
     return MISSION_REGION_STYLE.get(normalize_lookup_key(theme_key), {})
@@ -709,6 +791,16 @@ def main():
     item_templates_data = load_json("Items", "D_ItemTemplate.json")
     talent_modifiers_data = load_json("Talents", "D_PlayerTalentModifiers.json")
     dlc_packages_data = load_json("DLC", "D_DLCPackageData.json")
+    recipes_data = load_json("Crafting", "D_ProcessorRecipes.json")
+    recipe_sets_data = load_json("Crafting", "D_RecipeSets.json")
+    feature_levels_data = load_json("Development", "D_FeatureLevels.json")
+    expansions = {
+        row["Name"]: {
+            "label": parse_nsloctext(row.get("DisplayName", "")) or row["Name"],
+            "icon": clean_icon_path(row["Icon"]),
+        }
+        for row in feature_levels_data.get("Rows", []) if clean_icon_path(row.get("Icon", "None"))
+    }
     dlc_packages = {
         row["Name"]: {
             "label": parse_nsloctext(row.get("DLCName", "")).strip() or row["Name"].replace("_", " "),
@@ -952,7 +1044,9 @@ def main():
             display = name.split("_", 1)[-1].replace("_", " ") if "_" in name else name
         icon = clean_icon_path(row.get("Icon", "None"))
         model = archetype_info.get(archetype, {}).get("model", "")
+        background = clean_icon_path(row.get("BackgroundTexture", "None"))
         tree_info[name] = {
+            "background": "" if background == "EmptyAsset" else background,
             "archetype": archetype,
             "display": display,
             "icon": icon,
@@ -963,6 +1057,34 @@ def main():
         if archetype not in trees_by_archetype:
             trees_by_archetype[archetype] = []
         trees_by_archetype[archetype].append(name)
+
+    # ── What blueprints and workshop items unlock, cost and need ──────────
+    # Recipes don't always write a template's name with the same capitals: WildFlower, Wildflower
+    static_by_lower_template = {name.lower(): static for name, static in template_to_static.items()}
+
+    def output_name(template):
+        _, label, _, _ = resolve_item(
+            template_to_static.get(template) or static_by_lower_template.get(template.lower()) or template, workshop_to_static, static_to_itemable,
+            itemable_icons, itemable_names, itemable_by_lower, template_to_static
+        )
+        return label or template.replace("_", " ")
+
+    recipes_by_talent = collect_recipes(
+        recipes_data.get("Rows", []),
+        {row["Name"]: parse_nsloctext(row.get("RecipeSetName", "")) for row in recipe_sets_data.get("Rows", [])},
+        output_name,
+    )
+    workshop_items = {row.get("Name", ""): row for row in workshop_items_data.get("Rows", [])}
+    mission_names = {
+        row.get("Name", ""): format_page_title(row.get("DropName", ""))
+        for row in prospect_list_data.get("Rows", [])
+    }
+    flag_talents = {
+        flag["RowName"]: parse_nsloctext(row.get("DisplayName", ""))
+        for row in talents_data.get("Rows", [])
+        for reward in row.get("Rewards", []) or []
+        for flag in reward.get("GrantedFlags", []) or []
+    }
 
     # ── Process all talents ────────────────────────────────────────────────
     defaults = talents_data.get("Defaults", {})
@@ -997,19 +1119,26 @@ def main():
         direct_icon = row.get("Icon", defaults.get("Icon", "None"))
         extra_data = row.get("ExtraData", defaults.get("ExtraData", {}))
 
+        extra_row = extra_data.get("RowName", "None")
+        has_item = extra_row != "None" and extra_data.get("DataTableName") in ("D_Itemable", "D_WorkshopItems")
+        item = ""
         if direct_icon and direct_icon != "None":
             icon = clean_icon_path(direct_icon)
-        elif extra_data.get("RowName", "None") != "None":
-            item_row = extra_data["RowName"]
-            resolved_icon, resolved_name, resolved_desc = resolve_item(
-                item_row, workshop_to_static, static_to_itemable,
-                itemable_icons, itemable_names, itemable_by_lower
+        if has_item:
+            resolved_icon, resolved_name, resolved_desc, item = resolve_item(
+                extra_row, workshop_to_static, static_to_itemable,
+                itemable_icons, itemable_names, itemable_by_lower, template_to_static
             )
-            icon = resolved_icon
-            if not display_name and resolved_name:
-                display_name = resolved_name
-            if not description and resolved_desc:
-                description = resolved_desc
+            icon = icon or resolved_icon
+            display_name = resolved_name or display_name  # the game shows the item's name
+            description = description or resolved_desc
+
+        required_flags = row.get("RequiredFlags", []) or []
+        feature_level = (row.get("Metadata", {}) or {}).get("RequiredFeatureLevel", {}).get("RowName", "")
+        recipes = recipes_by_talent.get(node_name.lower(), {})
+        # The game shows a count and a list when a blueprint isn't tied to one item
+        is_set = not has_item and bool(recipes)
+        workshop_item = workshop_items.get(extra_row, {})
 
         # Required rank
         req_rank = row.get("RequiredRank", defaults.get("RequiredRank", {}))
@@ -1050,10 +1179,18 @@ def main():
             "rank": rank_level,
             "extra_row": extra_data.get("RowName", ""),
             "extra_table": extra_data.get("DataTableName", ""),
-            "feature_level": (row.get("Metadata", {}) or {}).get("RequiredFeatureLevel", {}).get("RowName", ""),
+            "feature_level": feature_level,
+            "item": re.sub(r"^Item_", "", item),
+            "recipes": recipes.get("count", 0) if is_set else 0,
+            "unlocks": recipes.get("unlocks", []) if is_set else [],
+            "made_at": recipes.get("made_at", []),
+            "expansion": expansions.get(feature_level),
+            "source": describe_unlock_source(required_flags, account_flags, mission_names, flag_talents),
+            "research": collect_costs(workshop_item.get("ResearchCost"), meta_currency_info),
+            "craft": collect_costs(workshop_item.get("ReplicationCost"), meta_currency_info),
             "default_unlocked": bool(row.get("bDefaultUnlocked", False)),
             "dlc": next((
-                dlc_packages[flag["RowName"]] for flag in row.get("RequiredFlags", [])
+                dlc_packages[flag["RowName"]] for flag in required_flags
                 if flag.get("DataTableName") == "D_DLCPackageData" and flag.get("RowName") in dlc_packages
             ), None),
         })
@@ -1176,12 +1313,15 @@ def main():
 
 
 def normalize_tree_positions(nodes_by_tree, scale, node_size, padding=10,
-                             use_node_dimensions=False):
+                             use_node_dimensions=False, side=None, bottom=None):
     """
     Normalize positions per tree: subtract min coords so each tree starts
     near (padding, padding). Mutates nodes in-place by setting 'sx' and 'sy'.
+    'side' and 'bottom' replace the padding at the sides and below the nodes.
     Returns dict of tree_name → {canvas_w, canvas_h}.
     """
+    side = padding if side is None else side
+    bottom = padding if bottom is None else bottom
     tree_dims = {}
     for tree_name, nodes in nodes_by_tree.items():
         if not nodes:
@@ -1192,7 +1332,7 @@ def normalize_tree_positions(nodes_by_tree, scale, node_size, padding=10,
         max_edge_x = 0
         max_edge_y = 0
         for n in nodes:
-            n["sx"] = round((n["x"] - min_x) * scale) + padding
+            n["sx"] = round((n["x"] - min_x) * scale) + side
             n["sy"] = round((n["y"] - min_y) * scale) + padding
 
             if use_node_dimensions:
@@ -1205,8 +1345,8 @@ def normalize_tree_positions(nodes_by_tree, scale, node_size, padding=10,
             max_edge_x = max(max_edge_x, n["sx"] + n["sw"])
             max_edge_y = max(max_edge_y, n["sy"] + n["sh"])
         tree_dims[tree_name] = {
-            "canvas_w": max_edge_x + padding,
-            "canvas_h": max_edge_y + padding,
+            "canvas_w": max_edge_x + side,
+            "canvas_h": max_edge_y + bottom,
         }
     return tree_dims
 
@@ -1304,7 +1444,8 @@ def generate_talent_data(talent_nodes, solo_nodes, all_connections, tree_info,
             display = info.get("display", t)
             icon = info.get("icon", "")
             dims = tree_dims.get(t, {"canvas_w": 0, "canvas_h": 0})
-            lines.append(f"            [\"{t}\"] = {{ label = {lua_string(display)}, icon = {lua_string(icon)}, canvas_w = {dims['canvas_w']}, canvas_h = {dims['canvas_h']} }},")
+            background = f"background = {lua_string(info['background'])}, " if info.get("background") else ""
+            lines.append(f"            [\"{t}\"] = {{ label = {lua_string(display)}, icon = {lua_string(icon)}, {background}canvas_w = {dims['canvas_w']}, canvas_h = {dims['canvas_h']} }},")
         lines.append("        },")
 
         lines.append("    },")
@@ -1535,7 +1676,8 @@ def generate_workshop_data(workshop_nodes, all_connections, tree_info,
         arch = info.get("archetype", "")
         arch_display = archetype_info.get(arch, {}).get("display_name", "")
         display = arch_display or info.get("display", tree_name.replace("Workshop_", ""))
-        icon = info.get("icon", "")
+        # The trees themselves only have a placeholder icon
+        icon = archetype_info.get(arch, {}).get("icon", "") or info.get("icon", "")
         dims = tree_dims.get(tree_name, {"canvas_w": 0, "canvas_h": 0})
         lines.append(f"    [\"{tree_name}\"] = {{")
         lines.append(f"        label = {lua_string(display)},")
@@ -1585,6 +1727,7 @@ def generate_workshop_data(workshop_nodes, all_connections, tree_info,
         lines.append(f"        y = {node['sy']},")
         if node["description"]:
             lines.append(f"        desc = {lua_string(node['description'])},")
+        append_optional_fields(lines, node)
         if is_reroute:
             lines.append(f"        reroute = true,")
         lines.append("    },")
@@ -1636,7 +1779,8 @@ def generate_tech_data(tech_nodes, all_connections, tree_info,
             trees[tree] = []
         trees[tree].append(node)
 
-    tree_dims = normalize_tree_positions(trees, scale, node_size)
+    tree_dims = normalize_tree_positions(
+        trees, scale, node_size, side=BLUEPRINT_PLATE_SIDE, bottom=BLUEPRINT_PLATE_BOTTOM)
 
     tech_names = {n["name"] for n in tech_nodes}
     tech_connections = [
@@ -1706,6 +1850,7 @@ def generate_tech_data(tech_nodes, all_connections, tree_info,
         lines.append(f"        y = {node['sy']},")
         if node["description"]:
             lines.append(f"        desc = {lua_string(node['description'])},")
+        append_optional_fields(lines, node)
         if is_reroute:
             lines.append("        reroute = true,")
         lines.append("    },")

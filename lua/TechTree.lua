@@ -2,7 +2,9 @@ local p = {}
 local core = require("Module:TreeCore")
 local techData = require("Module:TechTree/TechData")
 
-local function make_tech_node(node_id, data)
+local LINE_WIDTH = 5
+
+local function make_tech_node(node_id, data, page)
     if data.reroute then
         return mw.html.create("div")
             :attr("data-iww-tree-node-id", node_id)
@@ -17,17 +19,39 @@ local function make_tech_node(node_id, data)
     local icon_file = data.icon ~= "" and (data.icon .. ".png") or "OrbitalNode_Unlocked_Normal.png"
 
     local icon_wt = string.format(
-        "[[File:%s|64x64px|link=%s|alt=%s]]",
-        icon_file, display_name, display_name
+        "[[File:%s|64x64px|link=|alt=%s]]",
+        icon_file, display_name
     )
     node:tag("span"):addClass("iww-tree-icon-wrap"):wikitext(icon_wt)
 
-    node:tag("span"):addClass("iww-tree-page-link")
-        :wikitext(string.format("[[%s|&#8203;]]", display_name))
+    if page then
+        node:tag("span"):addClass("iww-tree-page-link")
+            :wikitext(string.format("[[:%s|&#8203;]]", page))
+    end
 
     node:tag("span"):addClass("iww-tree-node-frame")
     node:tag("span"):addClass("iww-tree-glow")
-    node:tag("span"):addClass("iww-tree-tooltip"):wikitext(display_name)
+    core.add_symbol(node, "iww-tree-symbol-expansion", data.expansion, 20)
+    core.add_symbol(node, "iww-tree-symbol-dlc", data.dlc, 16)
+    if data.recipes then
+        node:tag("span"):addClass("iww-tree-count-badge"):wikitext(data.recipes)
+    end
+
+    -- Long names need smaller letters to fit on two lines, and three for the longest
+    node:tag("div"):addClass("iww-tree-name-plate")
+        :addClass(mw.ustring.len(display_name) > 28 and "is-long" or nil)
+        :wikitext(display_name)
+
+    core.set_hover_info(node, {
+        name = display_name,
+        kind = "Blueprint",
+        desc = data.desc,
+        items = data.unlocks,
+        made_at = data.made_at,
+        source = data.source,
+        dlc = data.dlc and data.dlc.label,
+        expansion = data.expansion and data.expansion.label,
+    })
 
     return node
 end
@@ -67,6 +91,7 @@ function p.render(frame)
 
     local content_area = wrapper:tag("div"):addClass("iww-tree-content-area")
 
+    local pages = core.find_pages(techData.nodes)
     local conns_by_tree = {}
     for _, conn in ipairs(techData.connections) do
         local from_node = techData.nodes[conn.from]
@@ -84,6 +109,7 @@ function p.render(frame)
         if tier_data then
             local view = content_area:tag("div")
                 :addClass("iww-tree-view")
+                :addClass("iww-tree-tier-" .. tier_data.tier)
                 :attr("data-iww-tree-tab", core.make_tab_id(tree_name, i))
 
             view:tag("h3"):addClass("iww-tree-section-title"):wikitext(string.upper(tier_data.label))
@@ -93,7 +119,7 @@ function p.render(frame)
             local tree_nodes = {}
             for node_id, node_data in pairs(techData.nodes) do
                 if node_data.tree == tree_name then
-                    local element = make_tech_node(node_id, node_data)
+                    local element = make_tech_node(node_id, node_data, pages[node_id])
                     local item = {
                         id = node_id,
                         element = element,
@@ -116,7 +142,8 @@ function p.render(frame)
                     tree_nodes,
                     tree_conns,
                     tier_data.line_method,
-                    tier_data.node_size
+                    tier_data.node_size,
+                    LINE_WIDTH
                 )
             end
 
@@ -126,13 +153,16 @@ function p.render(frame)
                 core.set_connection_data(
                     canvas, tree_conns,
                     tier_data.line_method,
-                    tier_data.node_size
+                    tier_data.node_size,
+                    LINE_WIDTH
                 )
             end
 
             view:node(canvas)
         end
     end
+
+    core.add_search(wrapper)
 
     return tech_styles .. tostring(wrapper) .. '[[Category:Pages using TreeCore]]'
 end

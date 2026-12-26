@@ -17,9 +17,9 @@ data.views = {
         line_method = "YThenX",
         node_size = 56,
         tree_info = {
-            ["Survival_Resources"] = { label = "Resources", icon = "Icon_ContextGrab", canvas_w = 391, canvas_h = 616 },
-            ["Survival_Hunting"] = { label = "Hunting", icon = "Icon_ContextSkin", canvas_w = 346, canvas_h = 796 },
-            ["Survival_Produce"] = { label = "Cooking / Farming", icon = "Icon_ContextGrab", canvas_w = 391, canvas_h = 796 },
+            ["Survival_Resources"] = { label = "Resources", icon = "Icon_ContextGrab", background = "Survival_Resources_Background", canvas_w = 391, canvas_h = 616 },
+            ["Survival_Hunting"] = { label = "Hunting", icon = "Icon_ContextSkin", background = "Construction_Hunting_Background", canvas_w = 346, canvas_h = 796 },
+            ["Survival_Produce"] = { label = "Cooking / Farming", icon = "Icon_ContextGrab", background = "Survival_CookingFarming_Background", canvas_w = 391, canvas_h = 796 },
         },
     },
     Adventure = {
@@ -29,10 +29,10 @@ data.views = {
         line_method = "YThenX",
         node_size = 56,
         tree_info = {
-            ["Survival_Exploration"] = { label = "Exploration", icon = "Icon_Agility", canvas_w = 391, canvas_h = 796 },
-            ["Construction_Husbandry"] = { label = "Husbandry", icon = "ICON_MountStay", canvas_w = 346, canvas_h = 706 },
-            ["Construction_Genetics"] = { label = "Genetics", icon = "ICON_MountStay", canvas_w = 324, canvas_h = 706 },
-            ["Adventure_Fishing"] = { label = "Fishing", icon = "Icon_FishHook", canvas_w = 368, canvas_h = 774 },
+            ["Survival_Exploration"] = { label = "Exploration", icon = "Icon_Agility", background = "Survival_Exploration_Background", canvas_w = 391, canvas_h = 796 },
+            ["Construction_Husbandry"] = { label = "Husbandry", icon = "ICON_MountStay", background = "Construction_Husbandry_Background", canvas_w = 346, canvas_h = 706 },
+            ["Construction_Genetics"] = { label = "Genetics", icon = "ICON_MountStay", background = "Construction_Husbandry_Background", canvas_w = 324, canvas_h = 706 },
+            ["Adventure_Fishing"] = { label = "Fishing", icon = "Icon_FishHook", background = "Adventure_Fishing_Background", canvas_w = 368, canvas_h = 774 },
         },
     },
     Habitation = {
@@ -42,9 +42,9 @@ data.views = {
         line_method = "YThenX",
         node_size = 56,
         tree_info = {
-            ["Construction_Repairing"] = { label = "Repairing", icon = "Icon_Fuel", canvas_w = 346, canvas_h = 616 },
-            ["Construction_Tools"] = { label = "Tools", icon = "Icon_ContextChop", canvas_w = 346, canvas_h = 616 },
-            ["Construction_Building"] = { label = "Building", icon = "Icon_ContextMine", canvas_w = 436, canvas_h = 616 },
+            ["Construction_Repairing"] = { label = "Repairing", icon = "Icon_Fuel", background = "Construction_Repairing_Background", canvas_w = 346, canvas_h = 616 },
+            ["Construction_Tools"] = { label = "Tools", icon = "Icon_ContextChop", background = "Construction_Tools_Background", canvas_w = 346, canvas_h = 616 },
+            ["Construction_Building"] = { label = "Building", icon = "Icon_ContextMine", background = "Construction_Building_Background", canvas_w = 436, canvas_h = 616 },
         },
     },
     Combat = {
@@ -54,10 +54,10 @@ data.views = {
         line_method = "YThenX",
         node_size = 56,
         tree_info = {
-            ["Combat_Bows"] = { label = "Bows / Crossbows", icon = "Icon_Ranged", canvas_w = 346, canvas_h = 706 },
-            ["Combat_Spears"] = { label = "Spears", icon = "Icon_ContextSkin", canvas_w = 391, canvas_h = 616 },
-            ["Combat_Blades"] = { label = "Blades", icon = "Icon_Bleeding", canvas_w = 368, canvas_h = 706 },
-            ["Combat_Firearms"] = { label = "Firearms", icon = "Icon_ClassGun", canvas_w = 346, canvas_h = 616 },
+            ["Combat_Bows"] = { label = "Bows / Crossbows", icon = "Icon_Ranged", background = "Combat_Bow_Background", canvas_w = 346, canvas_h = 706 },
+            ["Combat_Spears"] = { label = "Spears", icon = "Icon_ContextSkin", background = "Combat_Spear_Background", canvas_w = 391, canvas_h = 616 },
+            ["Combat_Blades"] = { label = "Blades", icon = "Icon_Bleeding", background = "Combat_Blades_Background", canvas_w = 368, canvas_h = 706 },
+            ["Combat_Firearms"] = { label = "Firearms", icon = "Icon_ClassGun", background = "Combat_Firearms_Background", canvas_w = 346, canvas_h = 616 },
         },
     },
     Solo = {
@@ -67,7 +67,7 @@ data.views = {
         line_method = "YThenX",
         node_size = 56,
         tree_info = {
-            ["Solo_Player"] = { label = "Solo", icon = "Icon_Radar", canvas_w = 841, canvas_h = 638 },
+            ["Solo_Player"] = { label = "Solo", icon = "Icon_Radar", background = "Solo_Background", canvas_w = 841, canvas_h = 638 },
         },
     },
 }

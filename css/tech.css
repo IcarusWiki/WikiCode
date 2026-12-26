@@ -94,11 +94,10 @@
 
 .iww-tree-tier-ui-wrapper .iww-tree-content-area {
     padding: 22px 28px 30px;
-    background: var(--iww-tree-tier-content-bg);
 }
 
 .iww-tree-tier-ui-wrapper .iww-tree-section-title {
-    color: var(--iww-tree-theme-text) !important;
+    color: var(--iww-tree-art-text) !important;
     border-bottom-color: var(--iww-tree-panel-border);
 }
 
@@ -119,8 +118,73 @@
     background: transparent;
 }
 
-.iww-tree-tooltip-floating {
-    background-color: var(--iww-tree-theme-tooltip-bg, #1a1a1a);
+.iww-tree-name-plate {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 136px;
+    min-height: 32px;
+    margin: 1px 0 0 -68px; /* the tile's frame has some empty space below it */
+    padding: 3px 4px;
+    background: var(--iww-tree-art-button);
+    color: var(--iww-tree-art-text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13px;
+    text-align: center;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.iww-tree-name-plate.is-long {
+    font-size: 9.5px;
+}
+
+/* Number of blueprints in a set */
+.iww-tree-count-badge {
+    position: absolute;
+    right: -6px;
+    bottom: 0;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: url('/images/BlueprintCount_Unlocked_Normal.png') center / 100% 100% no-repeat;
+    color: var(--iww-tree-art-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.iww-tree-symbol {
+    position: absolute;
+    z-index: 12;
+    display: flex;
+    line-height: 0;
+    pointer-events: none;
+}
+
+.iww-tree-symbol-expansion {
+    top: 10px;
+    left: 11px;
+}
+
+.iww-tree-symbol-dlc {
+    bottom: 4px;
+    left: 4px;
+    padding: 2px;
+    border: 1px solid #f8c944;
+    background: #14161a;
+}
+
+.iww-tree-symbol-dlc img {
+    filter: brightness(0) invert(77%) sepia(56%) saturate(690%) hue-rotate(349deg);
 }
 
 @media (max-width: 1100px) {
@@ -141,5 +205,21 @@
     /* Hide tier tabs - all tiers shown as stacked sections */
     .iww-tree-tier-top-bar {
         display: none !important;
+    }
+
+    /* common.js makes the tiles 64px */
+    .iww-tree-tier-ui-wrapper.js-ready .iww-tree-name-plate {
+        width: 100px;
+        min-height: 24px;
+        margin: -3px 0 0 -50px;
+        padding: 2px;
+        font-size: 10px;
+        line-height: 11px;
+    }
+
+    .iww-tree-tier-ui-wrapper.js-ready .iww-tree-count-badge {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
     }
 }

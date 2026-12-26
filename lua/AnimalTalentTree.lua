@@ -71,7 +71,7 @@ local function make_talent_node(node_id, data)
     local icon_file = data.icon ~= "" and (data.icon .. ".png") or "OrbitalNode_Unlocked_Normal.png"
     local display_name = data.name ~= "" and data.name or node_id
     local icon_wt = string.format(
-        "[[File:%s|44x44px|link=|alt=%s]]",
+        "[[File:%s|64x64px|link=|alt=%s]]",
         icon_file, display_name
     )
     node:tag("span"):addClass("iww-tree-icon-wrap"):wikitext(icon_wt)

@@ -41,7 +41,23 @@
     --iww-tree-theme-success: var(--wiki-success-color, #13aa45);
     --iww-tree-theme-warning: var(--wiki-warning-color, #cf721c);
     --iww-tree-theme-alert: var(--wiki-alert-color, #ff576a);
-    --iww-tree-theme-line-color: var(--iww-tree-theme-accent);
+    /* Mixed with the text color, so lines stay visible with dark accents and on light pages */
+    --iww-tree-theme-line-color: color-mix(in srgb, var(--iww-tree-theme-accent) 55%, var(--iww-tree-surface-text-strong));
+    --iww-tree-search-bg: var(--iww-tree-panel-bg-strong);
+    --iww-tree-search-field-bg: var(--iww-tree-surface-bg);
+    --iww-tree-search-border: var(--iww-tree-panel-border-strong);
+    --iww-tree-search-text: var(--iww-tree-surface-text-strong);
+    --iww-tree-match: #ffd51f; /* the game's yellow */
+    /* For parts on top of game artwork, which stays dark in every theme */
+    --iww-tree-art-base: #0b0d11;
+    --iww-tree-art-text: #f2f4f7;
+    --iww-tree-art-text-muted: color-mix(in srgb, var(--iww-tree-art-text) 50%, var(--iww-tree-art-panel));
+    --iww-tree-art-line: color-mix(in srgb, var(--iww-tree-theme-accent) 55%, #ffffff);
+    --iww-tree-art-panel: color-mix(in srgb, var(--iww-tree-theme-accent) 30%, #0d1014);
+    --iww-tree-art-button: color-mix(in srgb, var(--iww-tree-theme-accent) 42%, #0d1014);
+    --iww-tree-art-frame: color-mix(in srgb, var(--iww-tree-theme-accent) 45%, #ffffff);
+    --iww-tree-art-frame-text: #101318;
+    --iww-tree-art-veil: color-mix(in srgb, var(--iww-tree-art-base) 65%, transparent);
     --iww-tree-theme-glow-18: color-mix(in srgb, var(--iww-tree-theme-accent) 18%, transparent);
     --iww-tree-theme-glow-30: color-mix(in srgb, var(--iww-tree-theme-accent) 30%, transparent);
     --iww-tree-theme-glow-35: color-mix(in srgb, var(--iww-tree-theme-accent) 35%, transparent);
@@ -53,7 +69,7 @@
     --iww-tree-panel-border: color-mix(in srgb, var(--iww-tree-theme-accent) 28%, var(--iww-tree-surface-border) 72%);
     --iww-tree-panel-border-strong: color-mix(in srgb, var(--iww-tree-theme-accent) 48%, var(--iww-tree-surface-border) 52%);
     --iww-tree-nav-panel-bg: var(--iww-tree-panel-bg);
-    --iww-tree-nav-text-muted: color-mix(in srgb, var(--iww-tree-surface-text) 46%, transparent);
+    --iww-tree-nav-text-muted: color-mix(in srgb, var(--iww-tree-surface-text) 68%, transparent);
     --iww-tree-nav-text: var(--iww-tree-theme-text);
     --iww-tree-nav-text-hover: var(--iww-tree-surface-text-strong);
     --iww-tree-nav-hover-bg: linear-gradient(
@@ -259,15 +275,6 @@
         color-mix(in srgb, var(--iww-tree-surface-bg-alt) 88%, var(--iww-tree-theme-tooltip-bg) 12%) 0%,
         color-mix(in srgb, var(--iww-tree-surface-bg) 92%, var(--iww-tree-theme-tooltip-bg) 8%) 100%
     );
-    --iww-tree-tier-content-bg: radial-gradient(
-        circle at 50% 0%,
-        color-mix(in srgb, var(--iww-tree-theme-accent) 16%, transparent),
-        transparent 34%
-    ), linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iww-tree-surface-bg) 92%, var(--iww-tree-theme-tooltip-bg) 8%) 0%,
-        color-mix(in srgb, var(--iww-tree-surface-bg-alt) 88%, var(--iww-tree-theme-tooltip-bg) 12%) 100%
-    );
     --iww-tree-tier-button-border: color-mix(in srgb, var(--iww-tree-theme-text) 16%, transparent);
     --iww-tree-tier-button-active-bg: linear-gradient(
         180deg,
@@ -308,17 +315,66 @@
     --iww-tree-rank-badge-bg: color-mix(in srgb, var(--iww-tree-surface-bg) 88%, var(--iww-tree-surface-bg-alt));
 }
 
+.iww-tree-tier-ui-wrapper,
+.iww-talent-tree-ui-wrapper:not(.iww-animal-talent-tree-ui-wrapper),
 .iww-mission-tree-ui-wrapper {
-    /* Colors measured in the game's mission menu */
-    --iww-tree-mission-frame: #cbdfa0;
-    --iww-tree-mission-frame-text: #1b2014;
-    --iww-tree-mission-text: #eef2df;
-    --iww-tree-mission-panel: #14180f;
-    --iww-tree-theme-text: var(--iww-tree-mission-text);
-    --iww-tree-theme-accent: var(--iww-tree-mission-frame);
-    --iww-tree-theme-line-color: #b4c78d;
-    --iww-tree-theme-tooltip-bg: var(--iww-tree-mission-panel);
-    --iww-tree-theme-tooltip-text: var(--iww-tree-mission-text);
+    --iww-tree-theme-line-color: var(--iww-tree-art-line);
+    --iww-tree-search-bg: var(--iww-tree-art-button);
+    --iww-tree-search-field-bg: var(--iww-tree-art-base);
+    --iww-tree-search-border: var(--iww-tree-art-line);
+    --iww-tree-search-text: var(--iww-tree-art-text);
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area,
+.iww-talent-tree-ui-wrapper:not(.iww-animal-talent-tree-ui-wrapper) .iww-tree-content-area {
+    background: var(--iww-tree-art-base);
+    color: var(--iww-tree-art-text);
+}
+
+.iww-talent-tree-ui-wrapper:not(.iww-animal-talent-tree-ui-wrapper) .iww-talent-tree-sub-header {
+    color: var(--iww-tree-art-text) !important;
+}
+
+/* The tier's artwork, dimmed. It stays in place while the tree moves. */
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-1.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier1.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-2.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier2.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-3.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier3.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-4.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier4.png') center / cover no-repeat;
+}
+
+.iww-tree-tier-ui-wrapper .iww-tree-content-area:has(> .iww-tree-tier-5.active) {
+    background: linear-gradient(var(--iww-tree-art-veil), var(--iww-tree-art-veil)), var(--iww-tree-art-base) url('/images/T_Background_Tier5.png') center / cover no-repeat;
+}
+
+/* Keyboard users see which tile they are on */
+.iww-tree-node:focus-visible,
+.iww-tree-page-link a:focus-visible {
+    outline: 2px solid var(--iww-tree-theme-line-color);
+    outline-offset: 2px;
+}
+
+/* Bright yellow is hard to see on a white page */
+.view-light .iww-workshop-tree-ui-wrapper,
+.view-light .iww-tree-tier-top-bar,
+.view-light .iww-talent-tree-top-bar {
+    --iww-tree-match: #b57700;
+}
+
+/* Tab icons are white pictures */
+.view-light .iww-tree-tier-icon img,
+.view-light .iww-talent-tree-tab-icon img,
+.view-light .iww-tree-sidebar-icon img {
+    filter: brightness(0) opacity(0.75);
 }
 
 /* The rules below belong to css/mission.css, but TemplateStyles doesn't allow
@@ -330,8 +386,8 @@
 }
 
 .iww-mission-tree-selector-card:focus-visible {
-    border-color: #ffffff;
-    background: #ffffff;
+    border-color: var(--iww-tree-art-text);
+    background: var(--iww-tree-art-text);
     outline: none;
 }
 
@@ -339,9 +395,8 @@
     opacity: 1;
 }
 
-.iww-mission-tree-button:focus-visible,
-.iww-mission-tree-search input:focus-visible {
-    outline: 2px solid #ffffff;
+.iww-mission-tree-button:focus-visible {
+    outline: 2px solid var(--iww-tree-art-text);
     outline-offset: 1px;
 }
 
@@ -532,6 +587,7 @@
     font-size: 0 !important;
     color: transparent !important;
     position: relative;
+    z-index: 5; /* above the frame, whose middle is filled in some trees */
 }
 
 /* Hide red links for missing files inside nodes */
@@ -541,8 +597,8 @@
 }
 
 /* Handle wiki templates that wrap in extra spans/divs */
-.iww-tree-node > span:not(.iww-tree-tooltip):not(.iww-tree-corner-cut):not(.iww-tree-glow):not(.iww-tree-node-frame):not(.iww-tree-icon-wrap):not(.iww-tree-page-link):not(.iww-talent-tree-level-counter):not(.iww-talent-tree-rank-badge),
-.iww-tree-node > div:not(.iww-mission-tree-node-card) {
+.iww-tree-node > span:not([class*="iww-"]),
+.iww-tree-node > div:not([class*="iww-"]) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -674,6 +730,213 @@
     box-shadow: var(--iww-tree-theme-shadow-soft);
 }
 
+/* Hover box with details. It sits outside the page content, so its styles can't be in a tree's own stylesheet. */
+.iww-tree-tooltip-floating.iww-tree-tip {
+    width: max-content;
+    max-width: min(560px, calc(100vw - 16px));
+    min-width: 260px;
+    padding: 0;
+    border-top-width: 1px;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    text-transform: none;
+    white-space: normal;
+}
+
+.iww-tree-tip-name {
+    padding: 8px 16px;
+    background: var(--iww-tree-rich-title-bg);
+    color: var(--iww-tree-rich-title-text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.iww-tree-tip-kind {
+    position: relative; /* above the title's shadow */
+    padding: 2px 16px;
+    background: var(--iww-tree-art-panel);
+    color: var(--iww-tree-art-text);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.iww-tree-tip-main {
+    display: flex;
+}
+
+.iww-tree-tip-picture {
+    display: flex;
+    flex: 0 0 104px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: var(--iww-tree-art-base);
+}
+
+.iww-tree-tip-picture img {
+    max-width: 80px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+}
+
+.iww-tree-tip-text {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 14px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.iww-tree-tip-text > * + * {
+    margin-top: 8px;
+}
+
+.iww-tree-tip-label {
+    color: var(--iww-tree-theme-text);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.iww-tree-tip-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+}
+
+.iww-tree-tip-list li {
+    margin: 0;
+    padding: 1px 0;
+    break-inside: avoid;
+}
+
+.iww-tree-tip-list.is-medium { columns: 2; column-gap: 14px; }
+.iww-tree-tip-list.is-large { columns: 3; column-gap: 14px; font-size: 11px; }
+
+/* Room for the set with 40 blueprints. The picture is on the tile as well. */
+@media (max-width: 768px) {
+    .iww-tree-tip-picture { display: none; }
+    .iww-tree-tip-list.is-large { columns: 2; column-gap: 10px; font-size: 10px; line-height: 1.25; }
+}
+
+/* Currencies keep the game's colors, so they need the dark base in every theme */
+.iww-tree-tip-costs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
+}
+
+.iww-tree-tip-cost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: var(--iww-tree-art-base);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.iww-tree-tip-cost img {
+    width: 16px;
+    height: 16px;
+}
+
+/* =====================================================================
+   SEARCH
+   ===================================================================== */
+.iww-tree-search {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 22;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 3px;
+    border: 1px solid var(--iww-tree-search-border);
+    background-color: var(--iww-tree-search-bg);
+    color: var(--iww-tree-search-text);
+    font-size: 14px;
+}
+
+.iww-tree-ui-wrapper.js-ready .iww-tree-search {
+    display: flex;
+}
+
+.iww-tree-search input {
+    display: block;
+    width: 170px;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: var(--iww-tree-search-field-bg);
+    color: var(--iww-tree-search-text);
+    font: inherit;
+}
+
+.iww-tree-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--iww-tree-search-border);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.iww-tree-search-clear:hover {
+    background: var(--iww-tree-search-text);
+    color: var(--iww-tree-search-field-bg);
+}
+
+.iww-tree-search input:focus-visible,
+.iww-tree-search-clear:focus-visible {
+    outline: 2px solid var(--iww-tree-search-text);
+    outline-offset: 1px;
+}
+
+.iww-tree-search-status {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: 6px;
+    padding: 3px 8px;
+    background: var(--iww-tree-search-bg);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.iww-tree-search-status:empty {
+    display: none;
+}
+
+.iww-tree-node.is-match .iww-tree-node-frame {
+    filter:
+        drop-shadow(0 0 1px var(--iww-tree-match))
+        drop-shadow(0 0 2px var(--iww-tree-match))
+        drop-shadow(0 0 5px var(--iww-tree-match));
+}
+
+.has-match:not(.active) {
+    outline: 2px solid var(--iww-tree-match);
+    outline-offset: -2px;
+}
+
 /* =====================================================================
    9. INBOX (unlinked items)
    ===================================================================== */
@@ -749,6 +1012,31 @@
         width: auto !important;
         min-width: 0 !important;
         overflow-x: auto !important;
+    }
+
+    /* All tiers are on one long page here, so no tier's artwork fits */
+    .iww-tree-tier-ui-wrapper .iww-tree-content-area {
+        background: var(--iww-tree-art-base) !important;
+    }
+
+    /* The search is above the first section */
+    .iww-tree-ui-wrapper.js-ready > .iww-tree-search {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        order: -1;
+        align-self: flex-end;
+        margin: 10px 10px 0;
+    }
+
+    .iww-tree-ui-wrapper > .iww-tree-search .iww-tree-search-status {
+        right: 100%;
+        bottom: 4px;
+        margin: 0 6px 0 0;
+    }
+
+    .iww-tree-ui-wrapper {
+        flex-direction: column;
     }
 
     /* Talent: hide duplicate solo views if legacy markup is still present */
