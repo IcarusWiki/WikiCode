@@ -6,8 +6,8 @@
    ===================================================================== */
 .iww-talent-tree-ui-wrapper {
     --iww-tree-pan-buffer-top: 0px;
-    --iww-tree-node-frame-image: url('/images/TalentNode_Normal.png');
-    --iww-tree-node-frame-image-hover: var(--iww-tree-node-frame-image);
+    --iww-tree-node-frame-image: url('/images/SkillNode_Unlocked_Normal.png');
+    --iww-tree-node-frame-image-hover: url('/images/SkillNode_Unlocked_Hovered.png');
     --iww-tree-node-frame-filter: none;
     --iww-tree-node-frame-filter-hover: brightness(1.08) saturate(1.12);
 }
@@ -131,25 +131,51 @@
 .iww-talent-tree-sub-container {
     display: flex;
     justify-content: space-evenly;
-    gap: 40px;
-    align-items: flex-start;
+    align-items: stretch;
     width: max-content;
     min-width: 100%;
 }
 
 .iww-talent-tree-sub-section {
-    flex-shrink: 0;
+    flex: 1 0 auto;
+    position: relative;
+    z-index: 0;
+    padding: 20px;
+}
+
+.iww-talent-tree-sub-section .iww-tree-canvas {
+    margin: 0 auto;
+}
+
+/* Fills the column behind its talents, dimmed like in the game */
+.iww-talent-tree-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.iww-talent-tree-art img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
 }
 
 /* Solo view: single tree, centered */
 .iww-talent-tree-solo-view .iww-talent-tree-sub-container {
     justify-content: center;
-    width: auto;
-    min-width: 0;
 }
 
 .iww-talent-tree-ui-wrapper.js-ready .iww-tree-view.active > :not(.iww-tree-section-title) {
-    margin: 0 auto auto;
+    margin: 0 auto;
 }
 
 .iww-talent-tree-sub-header {
@@ -158,8 +184,9 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    max-width: 220px;
     padding: 0 0 8px;
-    margin: 0 0 4px;
+    margin: 0 auto 14px;
     border-bottom: 2px solid var(--iww-tree-theme-accent-dim);
     text-align: center;
     white-space: nowrap;
@@ -194,10 +221,6 @@
     background: var(--iww-tree-rank-badge-bg);
     padding: 1px;
     line-height: 0;
-}
-
-.iww-talent-tree-node-frame {
-    background-image: url('/images/TalentNode_Normal.png');
 }
 
 /* =====================================================================
@@ -358,8 +381,8 @@
         font-size: 12px;
     }
 
-    .iww-talent-tree-sub-container {
-        gap: 24px;
+    .iww-talent-tree-sub-section {
+        padding: 16px 12px;
     }
 
     .iww-talent-tree-ui-wrapper .iww-tree-content-area {

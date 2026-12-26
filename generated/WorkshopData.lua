@@ -5,7 +5,7 @@ local data = {}
 data.categories = {
     ["Workshop_Envirosuits"] = {
         label = "Envirosuits",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_PlayerSlot",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1500,
@@ -13,7 +13,7 @@ data.categories = {
     },
     ["Workshop_Armors"] = {
         label = "Armors",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_BodyArmor",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 2940,
@@ -21,7 +21,7 @@ data.categories = {
     },
     ["Workshop_Backpacks"] = {
         label = "Backpacks",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "T_ICON_inventoryOpen",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1360,
@@ -29,7 +29,7 @@ data.categories = {
     },
     ["Workshop_Modules"] = {
         label = "Modules",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "T_ICON_FieldGuide_SuitsModules",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 2180,
@@ -37,7 +37,7 @@ data.categories = {
     },
     ["Workshop_Gadgets"] = {
         label = "Gadgets",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Alteration_Item",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1020,
@@ -45,7 +45,7 @@ data.categories = {
     },
     ["Workshop_Axes"] = {
         label = "Axes",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ContextChop",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1520,
@@ -53,7 +53,7 @@ data.categories = {
     },
     ["Workshop_Pickaxes"] = {
         label = "Pickaxes",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ContextMine",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1520,
@@ -61,7 +61,7 @@ data.categories = {
     },
     ["Workshop_Knives"] = {
         label = "Knives",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ContextSkin",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1520,
@@ -69,7 +69,7 @@ data.categories = {
     },
     ["Workshop_Spears"] = {
         label = "Spears",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Spear",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1520,
@@ -77,7 +77,7 @@ data.categories = {
     },
     ["Workshop_Sickles"] = {
         label = "Sickles",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ContextSickle",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 980,
@@ -85,7 +85,7 @@ data.categories = {
     },
     ["Workshop_Hammers"] = {
         label = "Hammers",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Hammer",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 740,
@@ -93,7 +93,7 @@ data.categories = {
     },
     ["Workshop_Bows"] = {
         label = "Bows",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ClassBow",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1520,
@@ -101,7 +101,7 @@ data.categories = {
     },
     ["Workshop_Crossbows"] = {
         label = "Crossbows",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ClassCrossbow",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 920,
@@ -109,7 +109,7 @@ data.categories = {
     },
     ["Workshop_Firearms"] = {
         label = "Firearms",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ClassShotgun",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 720,
@@ -117,7 +117,7 @@ data.categories = {
     },
     ["Workshop_Deployables"] = {
         label = "Deployables",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Construction",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 640,
@@ -125,7 +125,7 @@ data.categories = {
     },
     ["Workshop_Farming"] = {
         label = "Farming",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_ContextPlant",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1360,
@@ -133,7 +133,7 @@ data.categories = {
     },
     ["Workshop_Consumables"] = {
         label = "Consumables",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Consume",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1520,
@@ -141,7 +141,7 @@ data.categories = {
     },
     ["Workshop_Extraction"] = {
         label = "Extraction",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Meta1",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 420,
@@ -149,7 +149,7 @@ data.categories = {
     },
     ["Workshop_Resources"] = {
         label = "Raw Resources",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "ICON_MAPBeacon_Stone",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 920,
@@ -157,7 +157,7 @@ data.categories = {
     },
     ["Workshop_Resources_Refined"] = {
         label = "Refined Resources",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_Crate",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 120,
@@ -165,7 +165,7 @@ data.categories = {
     },
     ["Workshop_Creature_Equipment"] = {
         label = "Creature Equipment",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_BestTrait_FollowsParent",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 280,
@@ -173,7 +173,7 @@ data.categories = {
     },
     ["Workshop_Creatures"] = {
         label = "Livestock",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_BestTrait_FollowsParent",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 260,
@@ -181,7 +181,7 @@ data.categories = {
     },
     ["Workshop_Tames"] = {
         label = "Mount/Tames",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_BestTrait_FollowsParent",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 680,
@@ -189,7 +189,7 @@ data.categories = {
     },
     ["Workshop_Pets"] = {
         label = "Pets",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "Icon_BestTrait_FollowsParent",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 1240,
@@ -197,7 +197,7 @@ data.categories = {
     },
     ["Workshop_Biolab"] = {
         label = "Norex",
-        icon = "ITEM_Meta_Pickaxe",
+        icon = "T_Icon_Workshop_Biolab",
         line_method = "XThenY",
         node_size = 100,
         canvas_w = 440,

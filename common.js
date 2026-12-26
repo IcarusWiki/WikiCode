@@ -892,6 +892,8 @@ mw.loader.using(['jquery'], function () {
                     applyFloatingTooltipTheme(nodeEl);
                     $floatingTooltip
                         .empty().append(buildTalentTooltipDOM(info))
+                        .removeClass('iww-tree-tip')
+                        .removeData('iwwTreeNode')
                         .addClass('iww-talent-tree-tooltip-rich')
                         .show();
                 } catch (e) {
@@ -908,7 +910,8 @@ mw.loader.using(['jquery'], function () {
                 applyFloatingTooltipTheme(nodeEl);
                 $floatingTooltip
                     .text(text)
-                    .removeClass('iww-talent-tree-tooltip-rich')
+                    .removeClass('iww-talent-tree-tooltip-rich iww-tree-tip')
+                    .removeData('iwwTreeNode')
                     .show();
             }
 

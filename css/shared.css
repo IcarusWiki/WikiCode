@@ -755,6 +755,7 @@
 }
 
 .iww-tree-tip-kind {
+    position: relative; /* above the title's shadow */
     padding: 2px 16px;
     background: var(--iww-tree-art-panel);
     color: var(--iww-tree-art-text);

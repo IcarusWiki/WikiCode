@@ -56,6 +56,21 @@
     position: relative;
 }
 
+.iww-workshop-tree-ui-wrapper .iww-tree-sidebar-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.iww-workshop-tree-ui-wrapper .iww-tree-sidebar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
 /* Hover: themed fill gradient */
 .iww-workshop-tree-ui-wrapper .iww-tree-sidebar-button:hover {
     color: var(--iww-tree-nav-text-hover);

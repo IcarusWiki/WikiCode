@@ -2,6 +2,8 @@ local p = {}
 local core = require("Module:TreeCore")
 local talentData = require("Module:TalentTree/TalentData")
 
+local LINE_WIDTH = 3
+
 -- Rank badge images (index = rank level)
 local rank_icons = {
     [1] = "ICARUS-Talents_Tree-Rank-1.png",  -- Apprentice
@@ -76,6 +78,14 @@ local function make_talent_node(node_id, data)
     node:tag("span"):addClass("iww-tree-tooltip"):wikitext(display_name)
 
     return node
+end
+
+--- The artwork behind a column of talents.
+local function add_artwork(section, background)
+    if (background or "") ~= "" then
+        section:tag("div"):addClass("iww-talent-tree-art")
+            :wikitext(string.format("[[File:%s.png|link=|alt=]]", background))
+    end
 end
 
 -- ============================================================================
@@ -164,6 +174,7 @@ function p.render(frame)
                 local tree_meta = view_data.tree_info[tree_name]
                 if tree_meta then
                     local section = sub_container:tag("div"):addClass("iww-talent-tree-sub-section")
+                    add_artwork(section, tree_meta.background)
 
                     -- Sub-category header
                     section:tag("h4"):addClass("iww-talent-tree-sub-header")
@@ -199,7 +210,8 @@ function p.render(frame)
                             tree_nodes,
                             tree_conns,
                             view_data.line_method,
-                            view_data.node_size
+                            view_data.node_size,
+                            LINE_WIDTH
                         )
                     end
 
@@ -210,7 +222,8 @@ function p.render(frame)
                         core.set_connection_data(
                             canvas, tree_conns,
                             view_data.line_method,
-                            view_data.node_size
+                            view_data.node_size,
+                            LINE_WIDTH
                         )
                     end
 
@@ -237,6 +250,7 @@ function p.render(frame)
             local tree_meta = solo_view_data.tree_info[tree_name]
             if tree_meta then
                 local section = sub_container:tag("div"):addClass("iww-talent-tree-sub-section")
+                add_artwork(section, tree_meta.background)
                 -- No sub-header for solo mode
 
                 local canvas = core.create_canvas(tree_meta.canvas_w, tree_meta.canvas_h)
@@ -267,7 +281,8 @@ function p.render(frame)
                         tree_nodes,
                         tree_conns,
                         solo_view_data.line_method,
-                        solo_view_data.node_size
+                        solo_view_data.node_size,
+                        LINE_WIDTH
                     )
                 end
 
@@ -277,7 +292,8 @@ function p.render(frame)
                     core.set_connection_data(
                         canvas, tree_conns,
                         solo_view_data.line_method,
-                        solo_view_data.node_size
+                        solo_view_data.node_size,
+                        LINE_WIDTH
                     )
                 end
 

@@ -2,6 +2,8 @@ local p = {}
 local core = require("Module:TreeCore")
 local workshopData = require("Module:WorkshopTree/WorkshopData")
 
+local LINE_WIDTH = 5
+
 -- ============================================================================
 -- WORKSHOP NODE BUILDER
 -- ============================================================================
@@ -40,8 +42,26 @@ local function make_workshop_node(node_id, data, page)
     -- Glow
     node:tag("span"):addClass("iww-tree-glow")
 
-    -- Tooltip
+    -- Name label on phones
     node:tag("span"):addClass("iww-tree-tooltip"):wikitext(display_name)
+
+    local costs = {}
+    if data.research then
+        table.insert(costs, { label = "Research cost", entries = data.research })
+    end
+    if data.craft then
+        table.insert(costs, { label = "Crafting cost", entries = data.craft })
+    end
+    core.set_hover_info(node, {
+        name = display_name,
+        kind = "Workshop item",
+        desc = data.desc,
+        costs = costs,
+        made_at = data.made_at,
+        source = data.source,
+        dlc = data.dlc and data.dlc.label,
+        expansion = data.expansion and data.expansion.label,
+    })
 
     return node
 end
@@ -71,7 +91,11 @@ function p.render(frame)
             local btn = sidebar:tag("div")
                 :addClass("iww-tree-sidebar-button")
                 :attr("data-iww-tree-tab", tab_id)
-                :wikitext(cat_data.label)
+            if (cat_data.icon or "") ~= "" then
+                btn:tag("span"):addClass("iww-tree-sidebar-icon")
+                    :wikitext(string.format("[[File:%s.png|frameless|18x18px|link=|alt=]]", cat_data.icon))
+            end
+            btn:tag("span"):wikitext(cat_data.label)
             if i == 1 then
                 btn:addClass("active")
             end
@@ -136,7 +160,8 @@ function p.render(frame)
                     tree_nodes,
                     tree_conns,
                     cat_data.line_method,
-                    cat_data.node_size
+                    cat_data.node_size,
+                    LINE_WIDTH
                 )
             end
 
@@ -147,7 +172,8 @@ function p.render(frame)
                 core.set_connection_data(
                     canvas, tree_conns,
                     cat_data.line_method,
-                    cat_data.node_size
+                    cat_data.node_size,
+                    LINE_WIDTH
                 )
             end
 

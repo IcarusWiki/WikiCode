@@ -147,3 +147,9 @@ def test_tiles_have_the_name_of_their_item(tech):
     for name, label in (("Player_Crafting", "Character Crafting"), ("Dirt_Corner", "Dirt Corner"),
                         ("Water_Purifier_T1", "Basic Water Purifiers")):
         assert f'name = "{label}",' in block(tech, name)
+
+
+def test_workshop_categories_have_their_own_icons(workshop):
+    assert 'label = "Envirosuits",\n        icon = "Icon_PlayerSlot",' in workshop
+    assert 'label = "Norex",\n        icon = "T_Icon_Workshop_Biolab",' in workshop
+    assert "ITEM_Meta_Pickaxe" not in workshop.split("data.nodes")[0]

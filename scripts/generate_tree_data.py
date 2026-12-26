@@ -1673,7 +1673,8 @@ def generate_workshop_data(workshop_nodes, all_connections, tree_info,
         arch = info.get("archetype", "")
         arch_display = archetype_info.get(arch, {}).get("display_name", "")
         display = arch_display or info.get("display", tree_name.replace("Workshop_", ""))
-        icon = info.get("icon", "")
+        # The trees themselves only have a placeholder icon
+        icon = archetype_info.get(arch, {}).get("icon", "") or info.get("icon", "")
         dims = tree_dims.get(tree_name, {"canvas_w": 0, "canvas_h": 0})
         lines.append(f"    [\"{tree_name}\"] = {{")
         lines.append(f"        label = {lua_string(display)},")
