@@ -9,6 +9,10 @@ on:
         description: "Optional IcarusWiki/Data ref or SHA to generate from"
         required: false
         type: string
+      accept_smaller:
+        description: "Name of a table that a game update really cut to less than half (see tables/tables.json)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -89,11 +93,14 @@ jobs:
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
-      # A failure keeps the last good version and doesn't hold up the trees. The last step fails the run.
-      - name: Generate ore distribution data
-        id: ores
+      # A table that fails keeps its last good version and doesn't hold up the others. The last step fails the run.
+      - name: Generate tables
+        id: tables
         continue-on-error: true
-        run: python scripts/generate_ore_data.py --in-dir ./upstream-data/InGameFiles --out-dir ./generated
+        shell: bash
+        env:
+          ACCEPT_SMALLER: ${{ inputs.accept_smaller }}
+        run: python scripts/generate_tables.py --in-dir ./upstream-data/InGameFiles --out-dir . --accept-smaller "$ACCEPT_SMALLER"
 
       - name: Commit generated Lua if changed
         id: commit
@@ -104,7 +111,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add generated/*.lua
+          git add generated
 
           if git diff --cached --quiet -- generated/; then
             echo "Generated Lua unchanged, skipping commit"
@@ -124,9 +131,9 @@ jobs:
           echo "::error::The mission tree was not updated. See the Generate Lua data step."
           exit 1
 
-      - name: Report ore distribution problem
-        if: always() && steps.ores.outcome == 'failure'
+      - name: Report table problem
+        if: always() && steps.tables.outcome == 'failure'
         shell: bash
         run: |
-          echo "::error::The ore distribution was not updated. See the Generate ore distribution data step."
+          echo "::error::A table was not updated. See the Generate tables step."
           exit 1

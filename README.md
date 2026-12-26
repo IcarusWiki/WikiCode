@@ -1,6 +1,6 @@
 # Icarus Wiki Tree UI
 
-Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing the game's Talent Trees, Animal Talent Trees, Workshop Trees, Mission Trees, and Blueprint (Tech) Trees. The repo is built around MediaWiki Lua modules, TemplateStyles CSS, and a shared JavaScript gadget.
+Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing the game's Talent Trees, Animal Talent Trees, Workshop Trees, Mission Trees, and Blueprint (Tech) Trees, and tables of game data in articles. The repo is built around MediaWiki Lua modules, TemplateStyles CSS, and a shared JavaScript gadget.
 
 ## Wiki Page Mapping
 
@@ -25,10 +25,45 @@ Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing th
 | `css/tech.css` | [Module:TechTree/styles.css](https://icarus.wiki.gg/wiki/Module:TechTree/styles.css) |
 | `lua/OreDistribution.lua` | [Module:OreDistribution](https://icarus.wiki.gg/wiki/Module:OreDistribution) |
 | `generated/OreDistributionData.lua` | [Module:OreDistribution/Data](https://icarus.wiki.gg/wiki/Module:OreDistribution/Data) |
+| `lua/GameTable.lua` | [Module:GameTable](https://icarus.wiki.gg/wiki/Module:GameTable) |
+| `generated/tables/<Name>.lua` | `Module:GameTable/<Name>`, as listed in `tables/tables.json` |
 
 The shared CSS and JS are loaded as a MediaWiki gadget (`treeCore`) on all pages. Tree-specific CSS is loaded with TemplateStyles only when the corresponding Lua module is invoked.
 
 The publisher stops at a page that doesn't exist, so that a typo doesn't create one. To publish a new page, add `--allow-create` with its title to the workflow.
+Pages of tables don't need that: every page in `tables/tables.json` is created if it's missing.
+
+## Tables in Articles
+
+`{{Game table|Weather}}` shows a table that a script in `tables/` builds from the game files, and
+`{{Game table|Weather|pictures=Arctic}}` one group of its pictures. After a game update they change by themselves.
+
+To add a table:
+
+1. Write `tables/<name>.py` with `build(game)`. It returns `columns` (each with `label` and `type`), `rows`, and optionally `pictures`.
+   `game.rows("Weather/D_WeatherEvents.json")` reads a game table; `scripts/game_data.py` has the other helpers.
+   Raise a `ValueError` that says what is wrong if the game data isn't as expected.
+2. Add it to `tables/tables.json` with its script, generated file and wiki page.
+3. Add tests, run the generator, and commit the generated file with the rest.
+
+```bash
+python scripts/generate_tables.py --in-dir ../Data/InGameFiles --out-dir . [--only Weather]
+```
+
+| Column type | Shows |
+|-------------|-------|
+| `text` | The text as it is |
+| `number` | A number, sorted as a number |
+| `list` | Several texts, separated by commas |
+| `item` | An item with its icon, through `Template:Item icon` |
+| `file` | A picture, 50 pixels wide |
+
+A table that needs a layout of its own can have `lua(game)` instead, which returns the whole Lua file, and its own display module.
+The ore tables (`tables/ores.py`, `Module:OreDistribution`) do that.
+
+If a table fails, its last file stays, the others are still updated, and the workflow run ends as failed with the reason. A table that shrinks to less
+than half its size also fails, as that usually means broken input. If a game update really removed that much, run "Update Generated Tree Data" by hand
+with the table's name in `accept_smaller`.
 
 ## Architecture
 
@@ -63,6 +98,7 @@ common.js                   MediaWiki gadget: tabs, tooltips, SVG lines, pan
 | `lua/MissionTree.lua` | Mission tree renderer that follows the in-game mission menu: map selection, mission cards, zoom and search |
 | `lua/TechTree.lua` | Blueprint tree renderer with tier tab bar (Tier 1-5) |
 | `lua/OreDistribution.lua` | Tables of how often each ore occurs, used through `Template:Ore Distribution` |
+| `lua/GameTable.lua` | Shows any table of `tables/`, used through `Template:Game table` |
 
 ### Generated Data
 
@@ -76,6 +112,7 @@ All files in `generated/` are auto-generated. Do not edit them manually; re-run 
 | `MissionData.lua` | `region_order`, `regions`, `nodes` (including card sizes and prospect metadata), `connections` |
 | `TechData.lua` | `tier_order`, `tiers`, `nodes`, `connections` |
 | `OreDistributionData.lua` | `lists`: the ores of each of the game's ore lists with their weights |
+| `tables/<Name>.lua` | `columns`, `rows` and `pictures` of a table in `tables/tables.json` |
 
 ### Stylesheets
 
@@ -111,12 +148,8 @@ stay dark in light themes. Game pictures, skulls, tier badges, currencies and re
 `scripts/generate_tree_data.py` reads `InGameFiles/` JSON and writes the Lua data modules in `generated/`.
 Use `--in-dir` and `--out-dir` to point it at a sibling checkout during automation.
 
-`scripts/generate_ore_data.py` does the same for `OreDistributionData.lua`. It takes the ore lists from `World/D_VoxelDistributionRegion.json`,
-but only those of maps that the wiki has (`LIST_PREFIXES`). It stops if an ore has no item name, and the last good file stays.
-
-```bash
-python scripts/generate_ore_data.py --in-dir ../Data/InGameFiles --out-dir ./generated
-```
+`scripts/generate_tables.py` writes the data of all tables (see [Tables in Articles](#tables-in-articles)). `tables/ores.py` takes the ore lists from
+`World/D_VoxelDistributionRegion.json`, but only those of maps that the wiki has (`LIST_PREFIXES`), and stops if an ore has no item name.
 
 Usage:
 

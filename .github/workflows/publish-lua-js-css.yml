@@ -21,6 +21,7 @@ env:
   TECH_LUA_PAGE: "Module:TechTree"
   TECH_CSS_PAGE: "Module:TechTree/styles.css"
   ORE_LUA_PAGE: "Module:OreDistribution"
+  GAME_TABLE_LUA_PAGE: "Module:GameTable"
 
 concurrency:
   group: publish-lua-js-css
@@ -64,4 +65,5 @@ jobs:
             --map "lua/TechTree.lua=${TECH_LUA_PAGE}" \
             --map "css/tech.css=${TECH_CSS_PAGE}" \
             --map "lua/OreDistribution.lua=${ORE_LUA_PAGE}" \
-            --allow-create "${ORE_LUA_PAGE}"
+            --map "lua/GameTable.lua=${GAME_TABLE_LUA_PAGE}" \
+            --allow-create "${GAME_TABLE_LUA_PAGE}"
