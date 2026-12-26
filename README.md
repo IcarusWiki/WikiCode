@@ -23,6 +23,8 @@ Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing th
 | `lua/TechTree.lua` | [Module:TechTree](https://icarus.wiki.gg/wiki/Module:TechTree) |
 | `generated/TechData.lua` | [Module:TechTree/TechData](https://icarus.wiki.gg/wiki/Module:TechTree/TechData) |
 | `css/tech.css` | [Module:TechTree/styles.css](https://icarus.wiki.gg/wiki/Module:TechTree/styles.css) |
+| `lua/OreDistribution.lua` | [Module:OreDistribution](https://icarus.wiki.gg/wiki/Module:OreDistribution) |
+| `generated/OreDistributionData.lua` | [Module:OreDistribution/Data](https://icarus.wiki.gg/wiki/Module:OreDistribution/Data) |
 
 The shared CSS and JS are loaded as a MediaWiki gadget (`treeCore`) on all pages. Tree-specific CSS is loaded with TemplateStyles only when the corresponding Lua module is invoked.
 
@@ -58,6 +60,7 @@ common.js                   MediaWiki gadget: tabs, tooltips, SVG lines, pan
 | `lua/WorkshopTree.lua` | Workshop tree renderer with sidebar navigation and wiki page links |
 | `lua/MissionTree.lua` | Mission tree renderer that follows the in-game mission menu: map selection, mission cards, zoom and search |
 | `lua/TechTree.lua` | Blueprint tree renderer with tier tab bar (Tier 1-5) |
+| `lua/OreDistribution.lua` | Tables of how often each ore occurs, used through `Template:Ore Distribution` |
 
 ### Generated Data
 
@@ -70,6 +73,7 @@ All files in `generated/` are auto-generated. Do not edit them manually; re-run 
 | `WorkshopData.lua` | `category_order`, `categories`, `nodes`, `connections` |
 | `MissionData.lua` | `region_order`, `regions`, `nodes` (including card sizes and prospect metadata), `connections` |
 | `TechData.lua` | `tier_order`, `tiers`, `nodes`, `connections` |
+| `OreDistributionData.lua` | `lists`: the ores of each of the game's ore lists with their weights |
 
 ### Stylesheets
 
@@ -104,6 +108,13 @@ stay dark in light themes. Game pictures, skulls, tier badges, currencies and re
 
 `scripts/generate_tree_data.py` reads `InGameFiles/` JSON and writes the Lua data modules in `generated/`.
 Use `--in-dir` and `--out-dir` to point it at a sibling checkout during automation.
+
+`scripts/generate_ore_data.py` does the same for `OreDistributionData.lua`. It takes the ore lists from `World/D_VoxelDistributionRegion.json`,
+but only those of maps that the wiki has (`LIST_PREFIXES`). It stops if an ore has no item name, and the last good file stays.
+
+```bash
+python scripts/generate_ore_data.py --in-dir ../Data/InGameFiles --out-dir ./generated
+```
 
 Usage:
 

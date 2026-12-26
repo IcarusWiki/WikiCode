@@ -20,6 +20,7 @@ env:
   MISSION_CSS_PAGE: "Module:MissionTree/styles.css"
   TECH_LUA_PAGE: "Module:TechTree"
   TECH_CSS_PAGE: "Module:TechTree/styles.css"
+  ORE_LUA_PAGE: "Module:OreDistribution"
 
 concurrency:
   group: publish-lua-js-css
@@ -61,4 +62,5 @@ jobs:
             --map "lua/MissionTree.lua=${MISSION_LUA_PAGE}" \
             --map "css/mission.css=${MISSION_CSS_PAGE}" \
             --map "lua/TechTree.lua=${TECH_LUA_PAGE}" \
-            --map "css/tech.css=${TECH_CSS_PAGE}"
+            --map "css/tech.css=${TECH_CSS_PAGE}" \
+            --map "lua/OreDistribution.lua=${ORE_LUA_PAGE}"

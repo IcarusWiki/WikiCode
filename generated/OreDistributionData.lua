@@ -1,0 +1,53 @@
+-- Auto-generated from game data by scripts/generate_ore_data.py
+-- Do not edit manually. Re-run the script to update.
+local data = {}
+
+-- Ores with their weights. An ore's chance is its weight divided by the sum of the list.
+data.lists = {
+    ["Arctic_Caves_1"] = { { "Iron Ore", 250 }, { "Copper Ore", 75 }, { "Coal Ore", 50 }, { "Platinum Ore", 25 }, { "Titanium Ore", 25 }, { "Aluminium Ore", 20 }, { "Gold Ore", 20 } },
+    ["Arctic_Outside_1"] = { { "Oxite", 350 }, { "Silica Ore", 200 }, { "Sulfur", 100 }, { "Salt", 50 }, { "Coal Ore", 10 } },
+    ["Conifer_Caves_1"] = { { "Iron Ore", 250 }, { "Copper Ore", 75 }, { "Coal Ore", 50 }, { "Platinum Ore", 25 }, { "Titanium Ore", 25 }, { "Aluminium Ore", 20 }, { "Gold Ore", 20 } },
+    ["Conifer_Outside_1"] = { { "Oxite", 350 }, { "Silica Ore", 200 }, { "Sulfur", 100 }, { "Salt", 50 }, { "Coal Ore", 10 } },
+    ["Desert_Caves_1"] = { { "Iron Ore", 250 }, { "Copper Ore", 75 }, { "Coal Ore", 50 }, { "Platinum Ore", 25 }, { "Titanium Ore", 25 }, { "Aluminium Ore", 20 }, { "Gold Ore", 20 } },
+    ["Desert_Outside_1"] = { { "Oxite", 350 }, { "Silica Ore", 200 }, { "Sulfur", 100 }, { "Salt", 50 }, { "Coal Ore", 10 } },
+    ["Elysium_Arctic"] = { { "Oxite", 40 }, { "Sulfur", 40 }, { "Silica Ore", 30 }, { "Coal Ore", 10 }, { "Salt", 10 }, { "Crystallized Ruby", 2 } },
+    ["Elysium_Arctic_Caves"] = { { "Copper Ore", 40 }, { "Iron Ore", 40 }, { "Platinum Ore", 15 }, { "Titanium Ore", 15 }, { "Aluminium Ore", 10 }, { "Coal Ore", 10 }, { "Gold Ore", 10 }, { "Crystallized Ruby", 5 } },
+    ["Elysium_Arctic_Ridges"] = { { "Oxite", 40 }, { "Sulfur", 40 }, { "Silica Ore", 30 }, { "Coal Ore", 10 }, { "Crystallized Ruby", 10 }, { "Salt", 10 } },
+    ["Elysium_Desert"] = { { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Oxite", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Lithium Ore", 2 } },
+    ["Elysium_Desert_Caves"] = { { "Copper Ore", 50 }, { "Iron Ore", 50 }, { "Aluminium Ore", 10 }, { "Gold Ore", 10 }, { "Lithium Ore", 10 }, { "Coal Ore", 5 }, { "Platinum Ore", 5 }, { "Titanium Ore", 2 } },
+    ["Elysium_Desert_Oasis"] = { { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Oxite", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Lithium Ore", 5 } },
+    ["Elysium_Desert_Ridges"] = { { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Oxite", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Lithium Ore", 5 } },
+    ["Elysium_Geothermal"] = { { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Oxite", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Lithium Ore", 5 } },
+    ["Elysium_Geothermal_Caves"] = { { "Copper Ore", 50 }, { "Iron Ore", 50 }, { "Aluminium Ore", 10 }, { "Gold Ore", 10 }, { "Lithium Ore", 10 }, { "Coal Ore", 5 }, { "Platinum Ore", 5 }, { "Titanium Ore", 2 } },
+    ["Elysium_Geothermal_Pools"] = { { "Sulfur", 6 }, { "Silica Ore", 5 }, { "Lithium Ore", 4 }, { "Salt", 3 } },
+    ["Elysium_Geothermal_Ridges"] = { { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Oxite", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Lithium Ore", 5 } },
+    ["Elysium_Swamp"] = { { "Silica Ore", 30 }, { "Oxite", 20 }, { "Sulfur", 20 }, { "Coal Ore", 10 }, { "Salt", 10 } },
+    ["Elysium_Swamp_Caves"] = { { "Copper Ore", 30 }, { "Iron Ore", 30 }, { "Aluminium Ore", 10 }, { "Platinum Ore", 10 }, { "Coal Ore", 5 }, { "Gold Ore", 5 }, { "Lithium Ore", 5 }, { "Titanium Ore", 5 } },
+    ["Elysium_Swamp_Ridges"] = { { "Silica Ore", 30 }, { "Oxite", 20 }, { "Sulfur", 20 }, { "Coal Ore", 10 }, { "Salt", 10 } },
+    ["Elysium_Tundra"] = { { "Oxite", 40 }, { "Sulfur", 40 }, { "Silica Ore", 30 }, { "Coal Ore", 10 }, { "Salt", 10 } },
+    ["Elysium_Tundra_Caves"] = { { "Copper Ore", 50 }, { "Iron Ore", 50 }, { "Aluminium Ore", 10 }, { "Gold Ore", 10 }, { "Platinum Ore", 10 }, { "Titanium Ore", 8 }, { "Coal Ore", 5 } },
+    ["Elysium_Tundra_Gorge"] = { { "Copper Ore", 10 }, { "Iron Ore", 10 }, { "Aluminium Ore", 8 }, { "Gold Ore", 7 }, { "Platinum Ore", 4 }, { "Coal Ore", 3 }, { "Titanium Ore", 2 } },
+    ["Elysium_Tundra_Ridges"] = { { "Oxite", 40 }, { "Sulfur", 40 }, { "Silica Ore", 30 }, { "Coal Ore", 10 }, { "Salt", 10 } },
+    ["Elysium_Volcanic"] = { { "Coal Ore", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Oxite", 5 }, { "Silica Ore", 5 } },
+    ["Elysium_Volcanic_Caves"] = { { "Copper Ore", 40 }, { "Iron Ore", 40 }, { "Aluminium Ore", 10 }, { "Gold Ore", 10 }, { "Titanium Ore", 10 }, { "Coal Ore", 5 }, { "Platinum Ore", 5 } },
+    ["Elysium_Volcanic_Ridges"] = { { "Coal Ore", 20 }, { "Salt", 10 }, { "Sulfur", 10 }, { "Oxite", 5 }, { "Silica Ore", 5 } },
+    ["Prometheus_Arctic"] = { { "Silica Ore", 40 }, { "Oxite", 30 }, { "Salt", 15 }, { "Coal Ore", 5 }, { "Sulfur", 5 } },
+    ["Prometheus_Arctic_Caves"] = { { "Aluminium Ore", 15 }, { "Gold Ore", 15 }, { "Iron Ore", 15 }, { "Silica Ore", 15 }, { "Copper Ore", 5 }, { "Platinum Ore", 5 }, { "Titanium Ore", 5 } },
+    ["Prometheus_Grasslands"] = { { "Oxite", 40 }, { "Salt", 10 }, { "Silica Ore", 10 }, { "Sulfur", 10 }, { "Coal Ore", 5 } },
+    ["Prometheus_Grasslands_Caves"] = { { "Iron Ore", 60 }, { "Copper Ore", 20 }, { "Coal Ore", 10 }, { "Aluminium Ore", 5 }, { "Gold Ore", 5 } },
+    ["Prometheus_NS_Abyss_Cluster"] = { { "Iron Ore", 45 }, { "Copper Ore", 15 }, { "Coal Ore", 10 }, { "Aluminium Ore", 5 }, { "Gold Ore", 5 }, { "Platinum Ore", 5 }, { "Titanium Ore", 5 } },
+    ["Prometheus_NS_Abyss_Spread"] = { { "Oxite", 60 }, { "Silica Ore", 20 }, { "Sulfur", 15 }, { "Salt", 10 }, { "Coal Ore", 5 } },
+    ["Prometheus_NS_Arctic_Caves"] = { { "Aluminium Ore", 15 }, { "Gold Ore", 15 }, { "Iron Ore", 15 }, { "Silica Ore", 15 }, { "Copper Ore", 5 }, { "Platinum Ore", 5 }, { "Titanium Ore", 5 } },
+    ["Prometheus_NS_Arctic_Cluster"] = { { "Silica Ore", 40 }, { "Oxite", 30 }, { "Salt", 15 }, { "Coal Ore", 5 }, { "Sulfur", 5 } },
+    ["Prometheus_NS_Arctic_Spread"] = { { "Silica Ore", 40 }, { "Oxite", 30 }, { "Salt", 15 }, { "Coal Ore", 5 }, { "Sulfur", 5 } },
+    ["Prometheus_NS_Volcanic_Caves"] = { { "Iron Ore", 25 }, { "Aluminium Ore", 20 }, { "Gold Ore", 20 }, { "Platinum Ore", 15 }, { "Titanium Ore", 15 }, { "Coal Ore", 10 }, { "Copper Ore", 5 } },
+    ["Prometheus_NS_Volcanic_Cluster"] = { { "Sulfur", 50 }, { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Iron Ore", 20 }, { "Salt", 10 } },
+    ["Prometheus_NS_Volcanic_Spread"] = { { "Sulfur", 50 }, { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Iron Ore", 20 }, { "Salt", 10 } },
+    ["Prometheus_Swamp"] = { { "Oxite", 60 }, { "Silica Ore", 20 }, { "Sulfur", 15 }, { "Salt", 10 }, { "Coal Ore", 5 } },
+    ["Prometheus_Swamp_Caves"] = { { "Iron Ore", 60 }, { "Copper Ore", 30 }, { "Coal Ore", 10 }, { "Gold Ore", 5 }, { "Platinum Ore", 5 } },
+    ["Prometheus_Volcanic"] = { { "Sulfur", 50 }, { "Silica Ore", 30 }, { "Coal Ore", 20 }, { "Iron Ore", 20 }, { "Salt", 10 } },
+    ["Prometheus_Volcanic_Caves"] = { { "Iron Ore", 25 }, { "Aluminium Ore", 20 }, { "Gold Ore", 20 }, { "Platinum Ore", 15 }, { "Titanium Ore", 15 }, { "Coal Ore", 10 }, { "Copper Ore", 5 } },
+    ["Underwater"] = { { "Limestone", 25 } },
+}
+
+return data

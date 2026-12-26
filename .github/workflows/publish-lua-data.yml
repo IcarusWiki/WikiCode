@@ -18,6 +18,7 @@ env:
   ANIMAL_TALENT_DATA_PAGE: "Module:AnimalTalentTree/AnimalTalentData"
   MISSION_DATA_PAGE: "Module:MissionTree/MissionData"
   WORKSHOP_DATA_PAGE: "Module:WorkshopTree/WorkshopData"
+  ORE_DATA_PAGE: "Module:OreDistribution/Data"
 
 concurrency:
   group: publish-lua-data
@@ -52,4 +53,5 @@ jobs:
             --map "generated/TechData.lua=${TECH_DATA_PAGE}" \
             --map "generated/AnimalTalentData.lua=${ANIMAL_TALENT_DATA_PAGE}" \
             --map "generated/MissionData.lua=${MISSION_DATA_PAGE}" \
-            --map "generated/WorkshopData.lua=${WORKSHOP_DATA_PAGE}"
+            --map "generated/WorkshopData.lua=${WORKSHOP_DATA_PAGE}" \
+            --map "generated/OreDistributionData.lua=${ORE_DATA_PAGE}"

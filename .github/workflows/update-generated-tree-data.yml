@@ -89,6 +89,12 @@ jobs:
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
+      # A failure keeps the last good version and doesn't hold up the trees. The last step fails the run.
+      - name: Generate ore distribution data
+        id: ores
+        continue-on-error: true
+        run: python scripts/generate_ore_data.py --in-dir ./upstream-data/InGameFiles --out-dir ./generated
+
       - name: Commit generated Lua if changed
         id: commit
         shell: bash
@@ -116,4 +122,11 @@ jobs:
         shell: bash
         run: |
           echo "::error::The mission tree was not updated. See the Generate Lua data step."
+          exit 1
+
+      - name: Report ore distribution problem
+        if: always() && steps.ores.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::error::The ore distribution was not updated. See the Generate ore distribution data step."
           exit 1
