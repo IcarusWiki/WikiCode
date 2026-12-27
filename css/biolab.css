@@ -1,0 +1,528 @@
+/* === BIO-LAB - store, weapon stage, upgrades, stats === */
+/* Colors follow the wiki theme. Game pictures and currencies keep theirs, and parts on top of game pictures stay dark. */
+
+.iww-biolab {
+    --iww-biolab-accent: var(--wiki-accent-color, #b580c9);
+    --iww-biolab-text: var(--wiki-content-text-color, #e0e0e0);
+    --iww-biolab-strong: var(--wiki-content-dynamic-color, #ffffff);
+    --iww-biolab-muted: var(--wiki-content-text-mix-color, #9a9a9a);
+    --iww-biolab-surface: var(--wiki-content-background-color, #050505);
+    --iww-biolab-panel: var(--wiki-content-background-color--secondary, #1a1a1a);
+    --iww-biolab-border: color-mix(in srgb, var(--iww-biolab-accent) 45%, var(--wiki-content-border-color, #333));
+    --iww-biolab-good: var(--wiki-success-color, #13aa45);
+    --iww-biolab-bad: var(--wiki-alert-color, #ff576a);
+    --iww-biolab-hover: color-mix(in srgb, var(--iww-biolab-accent) 25%, var(--iww-biolab-panel));
+    --iww-biolab-picked: color-mix(in srgb, var(--iww-biolab-good) 14%, transparent);
+    /* On top of game pictures */
+    --iww-biolab-art-panel: color-mix(in srgb, var(--iww-biolab-accent) 25%, #0d1014);
+    --iww-biolab-art-line: color-mix(in srgb, var(--iww-biolab-accent) 45%, #ffffff);
+    --iww-biolab-art-text: #f2f4f7;
+    --iww-biolab-art-panel-thin: color-mix(in srgb, var(--iww-biolab-art-panel) 85%, transparent);
+    --iww-biolab-art-hover: color-mix(in srgb, var(--iww-biolab-accent) 55%, #0d1014);
+    position: relative;
+    margin: 1em 0;
+    color: var(--iww-biolab-text);
+    line-height: 1.4;
+}
+
+.iww-biolab,
+.iww-biolab * {
+    box-sizing: border-box;
+}
+
+.iww-biolab img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Until the script has started, the plain version scrolls in a box, so the page doesn't jump */
+html.client-js .iww-biolab:not(.is-ready) {
+    max-height: 640px;
+    overflow: auto;
+}
+
+.iww-biolab.is-ready .iww-biolab-store:not(.is-active),
+.iww-biolab.is-ready .iww-biolab-weapon:not(.is-active),
+.iww-biolab:not(.is-ready) .iww-biolab-back,
+.iww-biolab:not(.is-ready) .iww-biolab-slot-button {
+    display: none;
+}
+
+.iww-biolab [role="button"] {
+    cursor: pointer;
+}
+
+.iww-biolab [role="button"]:focus {
+    outline: 3px solid var(--iww-biolab-art-line);
+    outline-offset: 2px;
+}
+
+/* --- Store --- */
+.iww-biolab-store {
+    padding: 16px;
+    border: 1px solid var(--iww-biolab-border);
+    background: var(--iww-biolab-surface);
+}
+
+.iww-biolab-store-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.iww-biolab-card {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    overflow: hidden;
+    border: 2px solid var(--iww-biolab-border);
+    background: #101318;
+    color: var(--iww-biolab-art-text);
+}
+
+.iww-biolab-card[role="button"]:hover,
+.iww-biolab-card[role="button"]:focus {
+    border-color: var(--iww-biolab-art-line);
+}
+
+.iww-biolab-background,
+.iww-biolab-background img,
+.iww-biolab-card-picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.iww-biolab-background img {
+    max-width: none;
+    object-fit: cover;
+}
+
+.iww-biolab-background span,
+.iww-biolab-card-picture span,
+.iww-biolab-picture span {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.iww-biolab-card-picture {
+    padding: 22px 8px 24px;
+    transition: transform 0.15s;
+}
+
+.iww-biolab-card[role="button"]:hover .iww-biolab-card-picture {
+    transform: scale(1.05);
+}
+
+.iww-biolab-card-picture img,
+.iww-biolab-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.iww-biolab-card-name,
+.iww-biolab-card-cost {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding: 2px 8px;
+    background: var(--iww-biolab-art-panel-thin);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.iww-biolab-card-name {
+    top: 0;
+    text-transform: uppercase;
+}
+
+.iww-biolab-card-cost {
+    bottom: 0;
+    text-align: right;
+}
+
+.iww-biolab-card-cost .iww-biolab-currency {
+    display: none;
+}
+
+.iww-biolab-licence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 6px 14px;
+    border: 1px solid var(--iww-biolab-border);
+    background: var(--iww-biolab-art-panel);
+    color: var(--iww-biolab-art-text);
+}
+
+/* --- Costs --- */
+.iww-biolab-cost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+}
+
+.iww-biolab-cost img {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border-radius: 3px;
+    background: var(--iww-biolab-art-panel); /* the pictures are white */
+    object-fit: contain;
+}
+
+/* --- Weapon --- */
+.iww-biolab-weapon {
+    margin-top: 24px;
+    padding: 14px;
+    border: 1px solid var(--iww-biolab-border);
+    background: var(--iww-biolab-surface);
+}
+
+.iww-biolab.is-ready .iww-biolab-weapon {
+    margin-top: 0;
+}
+
+.iww-biolab-title,
+.iww-biolab-heading {
+    color: var(--iww-biolab-strong);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.iww-biolab-title {
+    font-size: 1.3em;
+}
+
+.iww-biolab-flavor {
+    color: var(--iww-biolab-muted);
+    font-style: italic;
+}
+
+.iww-biolab-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.iww-biolab-stage {
+    position: relative;
+    flex: 3 1 460px;
+    min-width: 0;
+    align-self: flex-start;
+    background: #0d1014;
+}
+
+.iww-biolab.is-ready .iww-biolab-stage {
+    aspect-ratio: 2500 / 1680;
+}
+
+.iww-biolab-panel {
+    flex: 1 1 250px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--iww-biolab-border);
+    background: var(--iww-biolab-panel);
+    font-size: 14px;
+}
+
+.iww-biolab-heading {
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--iww-biolab-border);
+}
+
+.iww-biolab-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.iww-biolab-row-value {
+    color: var(--iww-biolab-strong);
+    text-align: right;
+}
+
+.iww-biolab-added {
+    color: var(--iww-biolab-good);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.iww-biolab-removed {
+    color: var(--iww-biolab-muted);
+}
+
+.iww-biolab-effect .iww-biolab-removed {
+    color: var(--iww-biolab-bad);
+}
+
+.iww-biolab-total {
+    margin-top: 10px;
+}
+
+.iww-biolab-back {
+    width: fit-content;
+    margin: 14px auto 0;
+    padding: 6px 28px;
+    border: 1px solid var(--iww-biolab-border);
+    background: var(--iww-biolab-panel);
+    color: var(--iww-biolab-strong);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.iww-biolab-back:hover {
+    border-color: var(--iww-biolab-accent);
+    background: var(--iww-biolab-hover);
+}
+
+/* --- Upgrades as a list: without the script, and on phones --- */
+
+.iww-biolab-line,
+.iww-biolab-pin {
+    display: none;
+}
+
+.iww-biolab-slot {
+    position: relative;
+    margin: 10px;
+    border: 1px solid var(--iww-biolab-border);
+    background: var(--iww-biolab-panel);
+}
+
+.iww-biolab-upgrade {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+}
+
+.iww-biolab-upgrade + .iww-biolab-upgrade {
+    border-top: 1px solid var(--iww-biolab-border);
+}
+
+.iww-biolab-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    padding: 4px;
+    border: 2px solid var(--iww-biolab-border);
+    background: #101318;
+}
+
+.iww-biolab-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.iww-biolab-icon span {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.iww-biolab-upgrade[aria-pressed="true"] .iww-biolab-icon {
+    border-color: var(--iww-biolab-good);
+    box-shadow: 0 0 0 1px var(--iww-biolab-good);
+}
+
+.iww-biolab-upgrade[aria-pressed="true"] {
+    background: var(--iww-biolab-picked);
+}
+
+.iww-biolab-upgrade-name {
+    color: var(--iww-biolab-strong);
+    font-weight: bold;
+}
+
+.iww-biolab-details {
+    font-size: 14px;
+}
+
+.iww-biolab-details .iww-biolab-effect {
+    color: var(--iww-biolab-strong);
+}
+
+.iww-biolab-tip {
+    display: none;
+}
+
+.iww-biolab:not(.is-ready) .iww-biolab-picture {
+    position: relative;
+    /* The place in its style is for the stage */
+    left: 0 !important;
+    top: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* --- Phones: the slots are lists of upgrades, so they need no buttons --- */
+@media (max-width: 720px) {
+    .iww-biolab-card {
+        width: 44%;
+        min-width: 130px;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-stage {
+        aspect-ratio: auto;
+        flex-basis: 100%;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-picture {
+        position: relative;
+        /* The place in its style is for the stage */
+        left: 0 !important;
+        top: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .iww-biolab-slot-button {
+        display: none;
+    }
+}
+
+/* --- The stage with slots around the weapon --- */
+@media (min-width: 721px) {
+    .iww-biolab.is-ready .iww-biolab-picture {
+        position: absolute;
+        max-width: none;
+        margin: 0;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-slot {
+        position: static;
+        margin: 0;
+        border: 0;
+        background: none;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-line {
+        display: block;
+        position: absolute;
+        opacity: 0.6;
+    }
+
+    .iww-biolab-line.is-horizontal {
+        border-top: 2px solid var(--iww-biolab-art-line);
+    }
+
+    .iww-biolab-line.is-vertical {
+        border-left: 2px solid var(--iww-biolab-art-line);
+    }
+
+    .iww-biolab.is-ready .iww-biolab-slot.is-open .iww-biolab-line {
+        opacity: 1;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-pin {
+        display: block;
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        margin: -6px 0 0 -6px;
+        border: 2px solid var(--iww-biolab-art-line);
+        border-radius: 50%;
+        background: var(--iww-biolab-art-panel-thin);
+    }
+
+    .iww-biolab-slot-button {
+        position: absolute;
+        z-index: 2;
+        width: 6.6%;
+        min-width: 40px;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        border: 2px solid var(--iww-biolab-art-line);
+        background: var(--iww-biolab-art-panel);
+        color: var(--iww-biolab-art-text);
+    }
+
+    .iww-biolab-slot-button:hover,
+    .iww-biolab-slot.is-open .iww-biolab-slot-button {
+        background: var(--iww-biolab-art-hover);
+    }
+
+    .iww-biolab-slot-button .iww-biolab-icon {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: none;
+    }
+
+    .iww-biolab-plus {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -54%);
+        font-size: 30px;
+        line-height: 1;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-upgrades {
+        display: none;
+        position: absolute;
+        z-index: 3;
+        gap: 6px;
+        padding: 6px;
+        transform: translate(44px, -50%);
+        border: 1px solid var(--iww-biolab-art-line);
+        background: var(--iww-biolab-art-panel);
+    }
+
+    .iww-biolab.is-ready .iww-biolab-upgrades.is-left {
+        transform: translate(-100%, -50%) translateX(-44px);
+    }
+
+    .iww-biolab.is-ready .iww-biolab-slot.is-open .iww-biolab-upgrades {
+        display: flex;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-upgrade {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .iww-biolab.is-ready .iww-biolab-upgrade:hover .iww-biolab-icon {
+        border-color: var(--iww-biolab-art-line);
+    }
+
+    .iww-biolab.is-ready .iww-biolab-upgrade .iww-biolab-details {
+        display: none;
+    }
+
+    .iww-biolab-tip.is-shown {
+        display: block;
+        position: fixed;
+        z-index: 1000;
+        width: max-content;
+        max-width: 340px;
+        padding: 10px 14px;
+        border: 1px solid var(--iww-biolab-border);
+        background: var(--iww-biolab-panel);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        font-size: 14px;
+        pointer-events: none;
+    }
+}

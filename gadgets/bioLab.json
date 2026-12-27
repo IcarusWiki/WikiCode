@@ -1,0 +1,27 @@
+{
+	"settings": {
+		"section": "",
+		"package": true,
+		"default": true,
+		"hidden": false,
+		"supportsUrlLoad": false
+	},
+	"loadConditions": {
+		"actions": [],
+		"categories": [
+			"Pages using Bio-Lab"
+		],
+		"namespaces": [],
+		"contentModels": [],
+		"rights": []
+	},
+	"module": {
+		"pages": [
+			"main.js"
+		],
+		"dependencies": [],
+		"peers": [],
+		"messages": [],
+		"type": "general"
+	}
+}

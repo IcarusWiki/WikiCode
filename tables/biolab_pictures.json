@@ -1,1 +1,11 @@
-{}
+{
+    "Legendary_Sniper": { "pins": [[462, -300], [-121, -239], null, null] },
+    "Legendary_Bow": { "pins": [null, [-750, 171], [0, 60], null] },
+    "Rock_Golem": { "pins": [null, [-90, 205], null, null] },
+    "Black_Wolf": { "pins": [null, null, [-167, 78], [-368, 101]] },
+    "Scorpion": { "pins": [[369, -272], [136, -29], [-4, -188], [-634, 125]] },
+    "Sandworm": { "pins": [[485, -225], null, null, null] },
+    "Lava_Hunter": { "pins": [null, [-125, 111], [416, 69], [346, -85]] },
+    "Ape": { "pins": [[557, -375], null, null, [-788, 317]] },
+    "Sandwyrm_Chainsaw": { "pins": [null, [19, -375], null, [509, -85]] }
+}

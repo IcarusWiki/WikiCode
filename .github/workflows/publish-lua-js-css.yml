@@ -22,6 +22,10 @@ env:
   TECH_CSS_PAGE: "Module:TechTree/styles.css"
   ORE_LUA_PAGE: "Module:OreDistribution"
   GAME_TABLE_LUA_PAGE: "Module:GameTable"
+  BIOLAB_LUA_PAGE: "Module:BioLab"
+  BIOLAB_CSS_PAGE: "Module:BioLab/styles.css"
+  BIOLAB_JS_PAGE: "MediaWiki:Gadgets/bioLab/main.js"
+  BIOLAB_GADGET_PAGE: "MediaWiki:Gadgets/bioLab"
 
 concurrency:
   group: publish-lua-js-css
@@ -66,4 +70,12 @@ jobs:
             --map "css/tech.css=${TECH_CSS_PAGE}" \
             --map "lua/OreDistribution.lua=${ORE_LUA_PAGE}" \
             --map "lua/GameTable.lua=${GAME_TABLE_LUA_PAGE}" \
-            --allow-create "${GAME_TABLE_LUA_PAGE}"
+            --map "lua/BioLab.lua=${BIOLAB_LUA_PAGE}" \
+            --map "css/biolab.css=${BIOLAB_CSS_PAGE}" \
+            --map "biolab.js=${BIOLAB_JS_PAGE}" \
+            --map "gadgets/bioLab.json=${BIOLAB_GADGET_PAGE}" \
+            --allow-create "${GAME_TABLE_LUA_PAGE}" \
+            --allow-create "${BIOLAB_LUA_PAGE}" \
+            --allow-create "${BIOLAB_CSS_PAGE}" \
+            --allow-create "${BIOLAB_JS_PAGE}" \
+            --allow-create "${BIOLAB_GADGET_PAGE}"

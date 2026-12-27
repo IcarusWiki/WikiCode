@@ -27,11 +27,24 @@ Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing th
 | `generated/OreDistributionData.lua` | [Module:OreDistribution/Data](https://icarus.wiki.gg/wiki/Module:OreDistribution/Data) |
 | `lua/GameTable.lua` | [Module:GameTable](https://icarus.wiki.gg/wiki/Module:GameTable) |
 | `generated/tables/<Name>.lua` | `Module:GameTable/<Name>`, as listed in `tables/tables.json` |
+| `lua/BioLab.lua`, `css/biolab.css` | `Module:BioLab`, `Module:BioLab/styles.css` |
+| `generated/BioLabData.lua` | `Module:BioLab/Data`, as listed in `tables/tables.json` |
+| `biolab.js`, `gadgets/bioLab.json` | `MediaWiki:Gadgets/bioLab/main.js`, `MediaWiki:Gadgets/bioLab` |
 
 The shared CSS and JS are loaded as a MediaWiki gadget (`treeCore`) on all pages. Tree-specific CSS is loaded with TemplateStyles only when the corresponding Lua module is invoked.
 
 The publisher stops at a page that doesn't exist, so that a typo doesn't create one. To publish a new page, add `--allow-create` with its title to the workflow.
 Pages of tables don't need that: every page in `tables/tables.json` is created if it's missing.
+
+## Bio-Lab
+
+`{{#invoke:BioLab|render}}` shows the Bio-Lab's store and a build planner for its legendary weapons, `{{#invoke:BioLab|render|weapon=Biotech Maul}}` one weapon.
+`tables/biolab.py` reads the weapons from the game files. `tables/biolab_pictures.json` moves connector points that don't fit the wiki's flat pictures;
+a new weapon works without an entry.
+
+The planner is a gadget of its own, loaded on pages in `Category:Pages using Bio-Lab`, which the module adds. It shares no code with `common.js`.
+Editors can write the HTML it reads, so it treats page data as untrusted. Keep the rules at the top of `biolab.js`.
+Its tests need Node: `node --test tests/biolab.test.js` (`pytest` runs them too).
 
 ## Tables in Articles
 
