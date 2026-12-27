@@ -16,6 +16,11 @@ local function plain(text)
     return mw.text.nowiki(text)
 end
 
+--- JSON for an attribute. MediaWiki would run a "{{" in a game text as a template, also inside an attribute.
+local function json(value)
+    return (mw.text.jsonEncode(value):gsub("{{", "\\u007b\\u007b"))
+end
+
 local function image(name, size, alt)
     return ("[[File:%s.png|%s|link=|alt=%s]]"):format(name, size, plain(alt or ""))
 end
@@ -26,7 +31,7 @@ end
 
 local function format_number(value, decimals)
     local scale = 10 ^ decimals
-    local rounded = math.floor(math.abs(value) * scale + 0.5) / scale
+    local rounded = math.floor(tonumber(("%.12g"):format(math.abs(value) * scale)) + 0.5) / scale
     local text = mw.getLanguage("en"):formatNum(rounded)
     return (value < 0 and rounded ~= 0) and "-" .. text or text
 end
@@ -38,17 +43,22 @@ local STAT_FORMATS = {
     ["weight"] = function(value) return format_number(value / 1000, 2) .. " kg" end,
 }
 
+-- The game's note where an effect has no negative wording
+local NO_WORDING = "This should not be a negative value."
+
 --- The game's wording for an effect. The same as effectText in biolab.js.
 local function effect_text(name, amount)
     local effect = data.effects[name]
     local value = amount * (effect.factor or 1)
     local wording, number = effect.plus, format_number(math.abs(value), 2)
     if value < 0 then
-        if effect.minus:find("{0}", 1, true) then
+        if effect.minus:find("{0}", 1, true) and effect.minus ~= effect.plus then
             wording = effect.minus
-        else
+        elseif effect.plus:find("{0}", 1, true) then
             wording = wording:gsub("%+{0}", "{0}", 1)
             number = "-" .. number
+        elseif effect.minus ~= "" and effect.minus ~= NO_WORDING then
+            wording = effect.minus
         end
     end
     return (wording:gsub("{0}", number))
@@ -75,7 +85,7 @@ end
 
 local function add_about(parent, weapon)
     local about = parent:tag("div"):addClass("iww-biolab-about")
-    about:tag("div"):addClass("iww-biolab-title"):wikitext(plain(weapon.name))
+    about:tag("div"):addClass("iww-biolab-title"):attr({ role = "heading", ["aria-level"] = "3" }):wikitext(plain(weapon.name))
     about:tag("div"):addClass("iww-biolab-description"):wikitext(plain(weapon.description))
     if weapon.flavor ~= "" then
         about:tag("div"):addClass("iww-biolab-flavor"):wikitext(plain(weapon.flavor))
@@ -147,7 +157,7 @@ local function weapon_json(weapon)
             result.slots[index][number] = { cost = copy_pairs(upgrade.cost), effects = copy_pairs(upgrade.effects) }
         end
     end
-    return mw.text.jsonEncode(result)
+    return json(result)
 end
 
 --- The effects that the shown weapons use, with their wording
@@ -167,7 +177,7 @@ local function effects_json(weapons)
             end
         end
     end
-    return mw.text.jsonEncode({ effects = effects })
+    return json({ effects = effects })
 end
 
 local function add_weapon(parent, weapon)
@@ -196,7 +206,7 @@ local function add_weapon(parent, weapon)
     for _, stat in ipairs(weapon.stats) do
         if stat.base ~= 0 then
             local row = rows:tag("div"):addClass("iww-biolab-row")
-            row:tag("span"):addClass("iww-biolab-row-label"):wikitext(stat.label)
+            row:tag("span"):addClass("iww-biolab-row-label"):wikitext(plain(stat.label))
             row:tag("span"):addClass("iww-biolab-row-value"):wikitext(STAT_FORMATS[stat.kind](stat.base))
         end
     end
@@ -207,7 +217,7 @@ end
 
 local function add_store(parent)
     local store = parent:tag("div"):addClass("iww-biolab-store")
-    for _, row in ipairs(data.rows) do
+    for _, row in ipairs(data.store) do
         local line = store:tag("div"):addClass("iww-biolab-store-row")
         for _, index in ipairs(row) do
             local weapon = data.weapons[index]
@@ -221,7 +231,7 @@ local function add_store(parent)
     local licence = store:tag("div"):addClass("iww-biolab-licence")
     add_costs(licence, { { data.licence.currency, data.licence.amount } })
     licence:tag("span"):wikitext("→")
-    add_costs(licence, { { "Licence", 1 } })
+    add_costs(licence, { { data.licence.received_currency, data.licence.received } })
 end
 
 local function find_weapon(name)

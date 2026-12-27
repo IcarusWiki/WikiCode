@@ -6,6 +6,7 @@ A weapon's stats name the effects that change them: flat is added, percent multi
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -47,6 +48,13 @@ def row_name(row: dict, name: str) -> str:
     return row.get(name, {}).get("RowName", "None")
 
 
+def number(row: dict, name: str, owner: str) -> float:
+    value = field(row, name)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{owner} has no usable number in {name}: {value!r}")
+    return value
+
+
 def picture(value: str, owner: str) -> str:
     name = asset(value)
     # The name goes into a file link, so nothing else than a plain name may pass
@@ -83,7 +91,9 @@ class BioLab:
             raise ValueError(f"Unknown currency {name}")
         row = self.currency_rows[name]
         color = row.get("Color", {})
-        red, green, blue = (int(color.get(part, 0)) for part in "RGB")
+        red, green, blue = (color.get(part, 0) for part in "RGB")
+        if not all(type(part) is int and 0 <= part <= 255 for part in (red, green, blue)):
+            raise ValueError(f"Currency {name} has no usable color: {color}")
         self.currencies[name] = {
             "name": label(row, f"Currency {name}"),
             "icon": picture(row.get("Icon", ""), f"Currency {name}"),
@@ -94,7 +104,7 @@ class BioLab:
     def cost(self, entries: list[dict], owner: str) -> list[list]:
         if not entries:
             raise ValueError(f"{owner} has no cost")
-        return [[self.currency(row_name(entry, "Meta")), field(entry, "Amount")] for entry in entries]
+        return [[self.currency(row_name(entry, "Meta")), number(entry, "Amount", owner)] for entry in entries]
 
     def effect_text(self, name: str) -> dict | None:
         """Return an effect's wording, or None for the game's internal settings, which have no text."""
@@ -118,7 +128,7 @@ class BioLab:
             match = re.fullmatch(r'\(Value="([^"]+)"\)', key)
             name = match[1] if match else key
             wording = self.effect_text(name)
-            if wording and amount:
+            if wording and number(values, key, f"Effect {name}"):
                 self.effects[name] = wording
                 effects.append([name, amount])
         return effects
@@ -146,7 +156,7 @@ class BioLab:
             raise ValueError(f"{PICTURES_FILE.name} has {len(pins)} points for {weapon}, which has {len(rows)} slots")
         slots = []
         for row, corrected in zip(rows, pins):
-            at, bend, pin = ([row.get(name, {}).get(axis, 0) for axis in "XY"] for name in ("SlotPosition2D", "PinBendPosition2D", "PinPosition2D"))
+            at, bend, pin = ([number({"X": 0, "Y": 0, **row.get(name, {})}, axis, f"A slot of {weapon}") for axis in "XY"] for name in ("SlotPosition2D", "PinBendPosition2D", "PinPosition2D"))
             if [at[0], pin[1]] == bend:
                 sideways_first = False
             elif [pin[0], at[1]] == bend:
@@ -162,16 +172,21 @@ class BioLab:
 
     def weapon(self, name: str, row: dict) -> dict:
         static = self.statics.get(row_name(self.templates.get(row_name(row, "ItemTemplate"), {}), "ItemStaticData"), {})
-        traits = {trait: rows.get(row_name(static, trait), {}) for trait, rows in self.traits.items()}
+        traits = {}
+        for trait, rows in self.traits.items():
+            wanted = row_name(static, trait)
+            if wanted != "None" and wanted not in rows:
+                raise ValueError(f"{name} names the row {wanted}, which {TRAIT_FILES[trait]} doesn't have")
+            traits[trait] = rows.get(wanted, {})
         itemable, firearm = traits["Itemable"], traits["FirearmData"]
         stats = []
         for title, trait, column, kind, changes in STATS:
             if trait and not traits[trait]:
                 continue
-            base = round(field(traits[trait], column), 3) if trait else 0
+            base = round(number(traits[trait], column, name), 3) if trait else 0
             stats.append({"label": title, "kind": kind, "base": base, **changes})
         effects = self.read_effects(static.get("AdditionalStats", {}))
-        bonus = round((firearm.get("DamageMultiplier", 1) - 1) * 100)
+        bonus = round((number({"DamageMultiplier": 1, **firearm}, "DamageMultiplier", name) - 1) * 100)
         if bonus:
             self.effects[WEAPON_DAMAGE] = self.effect_text("BaseProjectileDamage_+%")
             effects.insert(0, [WEAPON_DAMAGE, bonus])
@@ -192,7 +207,10 @@ class BioLab:
     def licence(self) -> dict:
         for row in self.conversions.values():
             if row_name(row, "ConvertedCurrency") == "Licence":
-                return {"amount": field(row, "StartingAmount"), "currency": self.currency(row_name(row, "StartingCurrency"))}
+                return {
+                    "amount": number(row, "StartingAmount", "The licence"), "currency": self.currency(row_name(row, "StartingCurrency")),
+                    "received": number(row, "ConvertedAmount", "The licence"), "received_currency": self.currency("Licence"),
+                }
         raise ValueError("The game files have no price for a licence")
 
     def store_rows(self) -> list[list[int]]:
@@ -211,7 +229,7 @@ class BioLab:
             raise ValueError("The game's store sells no weapons")
         weapons = [self.weapon(name, row) for name, row in self.shop.items()]
         licence = self.licence()
-        return {"currencies": self.currencies, "effects": self.effects, "licence": licence, "rows": self.store_rows(), "weapons": weapons}
+        return {"currencies": self.currencies, "effects": self.effects, "licence": licence, "store": self.store_rows(), "weapons": weapons}
 
 
 def build(game: GameFiles, pictures: dict) -> dict:

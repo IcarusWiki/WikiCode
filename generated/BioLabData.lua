@@ -125,8 +125,8 @@ return {
         ["BaseFellingDamage_+"] = { ["plus"] = "+{0} Felling Damage", ["minus"] = "-{0} Felling Damage" },
         ["BasePhysicalDamage_+"] = { ["plus"] = "+{0} Physical (Melee + Projectile) Damage", ["minus"] = "-{0} Physical (Melee + Projectile) Damage" },
     },
-    ["licence"] = { ["amount"] = 15000, ["currency"] = "Credits" },
-    ["rows"] = {
+    ["licence"] = { ["amount"] = 15000, ["currency"] = "Credits", ["received"] = 1, ["received_currency"] = "Licence" },
+    ["store"] = {
         { 1, 2, 3 },
         { 4, 5, 6, 7, 8 },
         { 9 },

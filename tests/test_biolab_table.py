@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tables")]
 
 import biolab
+import generate_tables
 from game_data import GameFiles
 
 GAME_FILES = ROOT.parent / "Data" / "InGameFiles"
@@ -98,7 +99,7 @@ def test_weapon(tmp_path, tables):
     assert club["name"] == "Big Club" and club["description"] == "Hits." and club["flavor"] == "Ouch."
     assert (club["picture"], club["background"], club["shop_background"]) == ("T_Club", "T_Screen", "T_Shop")
     assert club["cost"] == [["Licence", 1]]
-    assert data["licence"] == {"amount": 15000, "currency": "Credits"}
+    assert data["licence"] == {"amount": 15000, "currency": "Credits", "received": 1, "received_currency": "Licence"}
     assert data["currencies"]["Biomass"] == {"name": "Legendary Biomass", "icon": "Bio", "color": "#00a565"}
 
 
@@ -145,7 +146,7 @@ def test_rows_put_dlc_weapons_first_and_split_by_expansion(tmp_path, tables):
         {**first, "Name": "New", "Metadata": {"RequiredFeatureLevel": {"RowName": "DangerousHorizons"}}}, {**first, "Name": "Old2"},
     ]
     data = biolab.build(game(tmp_path, tables), {})
-    assert [[data["weapons"][index - 1]["id"] for index in row] for row in data["rows"]] == [["Dlc"], ["Old", "Old2"], ["New"]]
+    assert [[data["weapons"][index - 1]["id"] for index in row] for row in data["store"]] == [["Dlc"], ["Old", "Old2"], ["New"]]
 
 
 def no_slots(t): t["Traits/D_LivingItem.json"][0]["UpgradeSlots"] = []
@@ -159,18 +160,41 @@ def unknown_effect(t): t["Stats/D_Stats.json"].pop(0)
 def diagonal(t): t["Traits/D_LivingItem.json"][0]["UpgradeSlots"][0]["PinBendPosition2D"] = point(1, 2)
 def no_licence_price(t): t["Currency/D_CurrencyConversions.json"].clear()
 def no_shop(t): t["LivingItems/D_LivingItemShopItems.json"].clear()
+def dangling_trait(t): t["Items/D_ItemsStatic.json"][0]["FirearmData"]["RowName"] = "Renamed"
+def text_amount(t): t["LivingItems/D_LivingItemUpgrades.json"][0]["UpgradeCost"][0]["Amount"] = "20"
+def infinite_effect(t): t["Alterations/D_Alterations.json"][0]["Stats"]['(Value="BaseMeleeDamage_+")'] = float("inf")
+def text_stat(t): t["Tools/D_ToolDamage.json"][0]["Melee_Damage"] = "130"
+def bad_color(t): t["Currency/D_MetaCurrency.json"][1]["Color"]["G"] = 1000
+def bad_position(t): t["Traits/D_LivingItem.json"][0]["UpgradeSlots"][0]["SlotPosition2D"]["X"] = "500"
 def bad_picture(t): t["Alterations/D_Alterations.json"][0]["Icon"] = "/Game/UI/A.A|link=evil]]"
 
 
 @pytest.mark.parametrize("change, message", [
     (no_slots, "slots"), (no_upgrades, "upgrades"), (unknown_upgrade, "Plate"), (no_name, "name"), (no_cost, "cost"), (unknown_currency, "Gold"),
     (unknown_operation, "Modulo"), (unknown_effect, "BaseMeleeDamage_"), (diagonal, "Club"), (no_licence_price, "[Ll]icence"), (no_shop, "weapons"),
-    (bad_picture, "picture"),
+    (bad_picture, "picture"), (dangling_trait, "Renamed"), (text_amount, "Amount"), (infinite_effect, "BaseMeleeDamage_"), (text_stat, "Melee_Damage"),
+    (bad_color, "color"), (bad_position, "Club"),
 ])
 def test_stops_on_data_it_does_not_understand(tmp_path, tables, change, message):
     change(tables)
     with pytest.raises(ValueError, match=message):
         biolab.build(game(tmp_path, tables), {})
+
+
+def test_licence_is_known_even_if_no_weapon_costs_one(tmp_path, tables):
+    tables["LivingItems/D_LivingItemShopItems.json"][0]["Cost"][0]["Meta"]["RowName"] = "Biomass"
+    tables["Currency/D_CurrencyConversions.json"][0]["ConvertedAmount"] = 5
+    data = biolab.build(game(tmp_path, tables), {})
+    assert "Licence" in data["currencies"] and data["licence"]["received"] == 5
+
+
+def test_the_size_check_notices_lost_weapons(tmp_path, tables):
+    shop = tables["LivingItems/D_LivingItemShopItems.json"]
+    first = shop[0]
+    one = biolab.lua(game(tmp_path, tables))
+    shop[:] = [{**first, "Name": f"Club{number}"} for number in range(9)]
+    many = biolab.lua(game(tmp_path, tables))
+    assert generate_tables.size(one)[0] * 2 < generate_tables.size(many)[0]
 
 
 def test_lua(tmp_path, tables):
@@ -182,7 +206,7 @@ def test_lua(tmp_path, tables):
 def test_real_game_files():
     data = biolab.build(GameFiles(GAME_FILES), biolab.read_pictures())
     weapons = {weapon["name"]: weapon for weapon in data["weapons"]}
-    assert [[data["weapons"][index - 1]["name"] for index in row] for row in data["rows"]][0] == ["Anti-materiel Rifle", "Tactical Bow", "Mining Armature"]
+    assert [[data["weapons"][index - 1]["name"] for index in row] for row in data["store"]][0] == ["Anti-materiel Rifle", "Tactical Bow", "Mining Armature"]
     assert len(weapons) >= 9 and all(weapon["slots"] for weapon in weapons.values())
     assert weapons["Frontier Revolver"]["effects"] == [["WeaponDamage", 50], ["BaseCriticalDamage_+%", 25]]
     assert set(biolab.read_pictures()) <= {weapon["id"] for weapon in data["weapons"]}

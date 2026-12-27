@@ -344,6 +344,7 @@ def lua_string(s):
     s = s.replace("\\", "\\\\")  # escape backslashes first
     s = s.replace('"', '\\"')    # escape double quotes
     s = s.replace("\n", "\\n")   # escape newlines
+    s = re.sub(r"[\x00-\x1f]", lambda match: f"\\{ord(match[0]):03d}", s)  # other control characters would break the file
     # Single quotes don't need escaping in Lua double-quoted strings
     return f'"{s}"'
 

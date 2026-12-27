@@ -54,3 +54,10 @@ def test_asset_name():
 def test_to_lua():
     assert to_lua({"a": ['Viper\'s "Run"', 1, 0.5]}) == '{\n    ["a"] = { "Viper\'s \\"Run\\"", 1, 0.5 },\n}'
     assert to_lua([["x", ["y", "z"]], [True, []]]) == '{\n    { "x", { "y", "z" } },\n    { true, {} },\n}'
+
+
+def test_to_lua_never_writes_a_broken_file():
+    assert to_lua("a\r\x00b\nc") == '"a\\013\\000b\\nc"'
+    for number in (float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            to_lua(number)

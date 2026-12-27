@@ -86,6 +86,29 @@ test('writes effects with the wording for their sign and unit', () => {
     assert.equal(lab.effectText({ plus: '+{0} $& $1', minus: '', factor: 1 }, 1234567), '+1,234,567 $& $1');
 });
 
+test('writes a negative effect without a number, or without a sign of its own', () => {
+    assert.equal(lab.effectText({ plus: 'Weak Point Damage Enabled', minus: 'No Weak Point Damage', factor: 1 }, -1), 'No Weak Point Damage');
+    assert.equal(lab.effectText({ plus: 'Weak Point Damage Enabled', minus: 'This should not be a negative value.', factor: 1 }, -1), 'Weak Point Damage Enabled');
+    assert.equal(lab.effectText({ plus: '{0}% Screenshake', minus: '{0}% Screenshake', factor: 1 }, -75), '-75% Screenshake');
+});
+
+test('two negative parts never make a positive stat', () => {
+    const w = lab.readWeapon(JSON.stringify({ ...WEAPON, effects: [['Melee_+', -200], ['Melee_+%', -150]] }), effects());
+    assert.equal(lab.calculate(w, effects(), NONE).stats.find((s) => s.label === 'Melee Damage').text, '0');
+});
+
+test('trying another upgrade of the same slot compares with the picked one', () => {
+    const rows = lab.compare(lab.calculate(weapon(), effects(), [0, -1, -1]), lab.calculate(weapon(), effects(), [1, -1, -1]));
+    assert.deepStrictEqual(rows.stats.find((r) => r.label === 'Melee Damage'), { label: 'Melee Damage', before: '180', after: '130', changed: true });
+    assert.deepStrictEqual(rows.lines.slice(1), [{ text: '+25% Critical Damage', change: 'removed' }, { text: '+75% Critical Damage', change: 'added' }]);
+});
+
+test('refuses two stats with one label and too many currencies', () => {
+    assert.equal(lab.readWeapon(JSON.stringify({ ...WEAPON, stats: [WEAPON.stats[0], WEAPON.stats[0]] }), effects()), null);
+    const slots = [[{ cost: Array.from({ length: 11 }, (_, i) => ['c' + i, 1]), effects: [] }]];
+    assert.equal(lab.readWeapon(JSON.stringify({ ...WEAPON, slots }), effects()), null);
+});
+
 test('comparing marks what changes', () => {
     const before = lab.calculate(weapon(), effects(), NONE);
     const after = lab.calculate(weapon(), effects(), [1, -1, 1]);

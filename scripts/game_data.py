@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -62,6 +63,8 @@ def to_lua(value, indent: int = 0) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            raise ValueError(f"Cannot write the number {value} as Lua")
         return f"{value:g}" if isinstance(value, float) else str(value)
     if isinstance(value, str):
         return lua_string(value)

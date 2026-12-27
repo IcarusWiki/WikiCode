@@ -37,7 +37,7 @@
 }
 
 /* Until the script has started, the plain version scrolls in a box, so the page doesn't jump */
-html.client-js .iww-biolab:not(.is-ready) {
+html.client-js .iww-biolab:not(.is-ready):not(.is-plain) {
     max-height: 640px;
     overflow: auto;
 }
@@ -56,6 +56,20 @@ html.client-js .iww-biolab:not(.is-ready) {
 .iww-biolab [role="button"]:focus {
     outline: 3px solid var(--iww-biolab-art-line);
     outline-offset: 2px;
+}
+
+.iww-biolab-weapon:focus {
+    outline: none;
+}
+
+/* For screen readers only */
+.iww-biolab-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
 /* --- Store --- */
@@ -403,6 +417,18 @@ html.client-js .iww-biolab:not(.is-ready) {
 
 /* --- The stage with slots around the weapon --- */
 @media (min-width: 721px) {
+    /* Keeps the game's rows: five cards shrink next to the ads instead of wrapping */
+    .iww-biolab-store-row {
+        flex-wrap: nowrap;
+    }
+
+    .iww-biolab-card {
+        flex: 0 1 168px;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
     .iww-biolab.is-ready .iww-biolab-picture {
         position: absolute;
         max-width: none;

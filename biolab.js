@@ -2,16 +2,21 @@
  * Build planner for the Bio-Lab viewer of Module:BioLab. Published to MediaWiki:Gadgets/bioLab/main.js.
  *
  * Any editor can write the HTML that this script reads, and it runs with the reader's login. So everything read from the page is untrusted:
- * - text is only ever set as text, and pictures are copies of ones already on the page
- * - no HTML, link, address, style or class name is made from page data
+ * - parts of the page are never copied. New parts are built here, with text set as text and only the file and size of pictures on the page
+ * - a viewer's size and structure are checked before anything on the page changes. An editor could otherwise nest parts inside each other,
+ *   so that a small page makes the browser do endless work
  * - no requests, no storage, nothing on window
  */
 (function () {
     'use strict';
 
     // -- Reading the data -------------------------------------------------
-    // Real data stays far below these. Anything bigger is refused, so it can't freeze the page.
-    var MAX = { json: 200000, text: 300, amount: 1e9, effects: 500, entries: 40, slots: 12, upgrades: 12, weapons: 50, viewers: 60 };
+    // Real data stays far below these (the store has 2,200 elements). Anything bigger is refused, so it can't freeze the page.
+    var MAX = {
+        json: 200000, text: 300, description: 1000, amount: 1e9, effects: 500, entries: 40, currencies: 10, slots: 12, upgrades: 12, weapons: 50,
+        viewers: 20, elements: 8000, allText: 200000
+    };
+    var NO_WORDING = 'This should not be a negative value.'; // the game's note where an effect has no negative wording
     var KINDS = ['number', 'per minute', 'seconds', 'weight'];
 
     function fail() {
@@ -26,8 +31,8 @@
         return value && typeof value === 'object' && !Array.isArray(value) ? value : fail();
     }
 
-    function asText(value, allowEmpty) {
-        return typeof value === 'string' && value.length <= MAX.text && (allowEmpty || value) ? value : fail();
+    function asText(value, allowEmpty, max) {
+        return typeof value === 'string' && value.length <= (max || MAX.text) && (allowEmpty || value) ? value : fail();
     }
 
     function asNumber(value) {
@@ -79,8 +84,15 @@
             return asText(name) in effects ? name : fail();
         }
 
+        /** Refuses a list in which an entry's name comes twice. */
+        function unique(names, max) {
+            var seen = Object.create(null);
+            names.forEach(function (name) { seen[name] = true; });
+            return asList(Object.keys(seen), max || names.length, max ? 0 : names.length);
+        }
+
         return read(json, function (data) {
-            return {
+            var weapon = {
                 stats: asList(data.stats, MAX.entries).map(function (row) {
                     asObject(row);
                     var stat = {
@@ -104,6 +116,11 @@
                     });
                 })
             };
+            unique(weapon.stats.map(function (stat) { return stat.label; }));
+            weapon.currencies = unique([].concat.apply([], [].concat.apply([], weapon.slots).map(function (upgrade) {
+                return upgrade.cost.map(function (entry) { return entry[0]; });
+            })), MAX.currencies);
+            return weapon;
         });
     }
 
@@ -125,17 +142,19 @@
         }
     }
 
-    /** The game's wording for an effect, such as "+50% Critical Damage". */
+    /** The game's wording for an effect, such as "+50% Critical Damage". The same as effect_text in Module:BioLab. */
     function effectText(effect, amount) {
         var value = amount * effect.factor;
         var wording = effect.plus;
         var number = formatNumber(Math.abs(value), 2);
         if (value < 0) {
-            if (effect.minus.indexOf('{0}') >= 0) {
+            if (effect.minus.indexOf('{0}') >= 0 && effect.minus !== effect.plus) {
                 wording = effect.minus;
-            } else {
+            } else if (effect.plus.indexOf('{0}') >= 0) {
                 wording = wording.replace('+{0}', '{0}');
                 number = '-' + number;
+            } else if (effect.minus && effect.minus !== NO_WORDING) {
+                wording = effect.minus;
             }
         }
         return wording.split('{0}').join(number);
@@ -169,7 +188,7 @@
             if ((!stat.base && !flat) || speed <= 0) {
                 return;
             }
-            stats.push({ label: stat.label, text: formatStat(stat.kind, Math.max(0, (stat.base + flat) * factor / speed)) });
+            stats.push({ label: stat.label, text: formatStat(stat.kind, Math.max(0, stat.base + flat) * Math.max(0, factor) / speed) });
             [stat.flat, stat.percent, stat.divide].forEach(function (name) {
                 if (name) {
                     used[name] = true;
@@ -178,11 +197,7 @@
         });
 
         var cost = Object.create(null);
-        weapon.slots.forEach(function (slot) {
-            slot.forEach(function (upgrade) {
-                upgrade.cost.forEach(function (entry) { cost[entry[0]] = 0; });
-            });
-        });
+        weapon.currencies.forEach(function (name) { cost[name] = 0; });
         chosen.forEach(function (upgrade) { addUp(cost, upgrade.cost); });
 
         return {
@@ -200,11 +215,15 @@
     function compare(before, after) {
         // Pairs up the entries of both lists by key, in the order of the first list
         function pair(first, second, key) {
+            var others = Object.create(null);
+            var known = Object.create(null);
+            second.forEach(function (entry) { others[entry[key]] = entry; });
             var result = first.map(function (entry) {
-                return [entry, second.filter(function (other) { return other[key] === entry[key]; })[0]];
+                known[entry[key]] = true;
+                return [entry, others[entry[key]]];
             });
             second.forEach(function (entry) {
-                if (!first.some(function (other) { return other[key] === entry[key]; })) {
+                if (!known[entry[key]]) {
                     result.push([undefined, entry]);
                 }
             });
@@ -275,52 +294,153 @@
         });
     }
 
-    function textOf(el) {
-        return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    function textOf(part, max) {
+        return part ? asText(part.el.textContent.replace(/\s+/g, ' ').trim(), true, max) : '';
+    }
+
+    /** Joins texts for a screen reader, which would otherwise read them as one word. */
+    function sentence(texts) {
+        return texts.filter(Boolean).reduce(function (all, text) { return all + (!all ? '' : /[.!?]$/.test(all) ? ' ' : ', ') + text; }, '');
+    }
+
+    function isShown(el) {
+        return el.getClientRects().length > 0;
+    }
+
+    // The parts that Module:BioLab writes, and which part each may be in
+    var PARTS = {
+        store: ['viewer'], card: ['store'], 'card-name': ['card'],
+        weapon: ['viewer'], about: ['weapon'], title: ['about'], flavor: ['about'], description: ['about', 'details'],
+        stats: ['weapon'], total: ['weapon'], back: ['weapon'],
+        slot: ['weapon'], 'slot-button': ['slot'], upgrade: ['slot'], icon: ['upgrade'], details: ['upgrade'], 'upgrade-name': ['details'],
+        cost: ['store', 'card', 'details'], amount: ['cost'], currency: ['cost'], effect: ['stats', 'details']
+    };
+    var PREFIX = 'iww-biolab-';
+
+    /** Returns the viewer's parts as a tree. Refuses a viewer that is too big, or whose parts aren't where the module puts them. */
+    function readParts(root) {
+        var elements = root.getElementsByTagName('*');
+        if (elements.length > MAX.elements || root.textContent.length > MAX.allText) {
+            fail();
+        }
+        var tree = { el: root, name: 'viewer', parts: Object.create(null) };
+        var owners = new Map([[root, tree]]); // the part that each element is in, or is itself
+        Array.prototype.forEach.call(elements, function (el) {
+            var owner = owners.get(el.parentNode) || fail();
+            if (el.classList.contains('iww-biolab') || el.classList.contains(PREFIX + 'tip')) {
+                fail();
+            }
+            var names = Array.prototype.filter.call(el.classList, function (name) {
+                return name.indexOf(PREFIX) === 0 && has(PARTS, name.slice(PREFIX.length));
+            });
+            if (names.length) {
+                var name = names[0].slice(PREFIX.length);
+                if (names.length > 1 || PARTS[name].indexOf(owner.name) < 0) {
+                    fail();
+                }
+                var part = { el: el, name: name, parts: Object.create(null) };
+                owner.parts[name] = (owner.parts[name] || []).concat(part);
+                owner = part;
+            }
+            owners.set(el, owner);
+        });
+        return tree;
+    }
+
+    function all(part, name) {
+        return part.parts[name] || [];
+    }
+
+    /** The only part with this name. */
+    function one(part, name) {
+        return asList(all(part, name), 1, 1)[0];
+    }
+
+    /** A new picture that shows the same file as one on the page. */
+    function copyPicture(part) {
+        var from = part.el.querySelector('img');
+        var img = document.createElement('img');
+        if (from) {
+            ['src', 'srcset', 'width', 'height'].forEach(function (name) {
+                if (from.hasAttribute(name)) {
+                    img.setAttribute(name, from.getAttribute(name));
+                }
+            });
+        }
+        img.alt = '';
+        return img;
+    }
+
+    function readUpgrade(part, data, effects) {
+        var details = one(part, 'details');
+        return {
+            el: part.el, icon: one(part, 'icon'), cost: data.cost, costs: all(details, 'cost'),
+            name: textOf(one(details, 'upgrade-name')) || fail(),
+            description: textOf(all(details, 'description')[0], MAX.description),
+            // Written from the data, so the box always shows what a pick does
+            effects: data.effects.map(function (entry) { return effectText(effects[entry[0]], entry[1]); })
+        };
+    }
+
+    function readWeaponPart(part, effects) {
+        var data = readWeapon(part.el.getAttribute('data-iww-biolab-weapon'), effects) || fail();
+        var about = one(part, 'about');
+        var slots = asList(all(part, 'slot'), data.slots.length, data.slots.length).map(function (slot, index) {
+            var count = data.slots[index].length;
+            return {
+                el: slot.el, button: one(slot, 'slot-button').el,
+                upgrades: asList(all(slot, 'upgrade'), count, count).map(function (upgrade, number) {
+                    return readUpgrade(upgrade, data.slots[index][number], effects);
+                })
+            };
+        });
+        // What the page shows for each currency: its name, picture and color
+        var currencies = Object.create(null);
+        slots.forEach(function (slot) {
+            slot.upgrades.forEach(function (upgrade) {
+                upgrade.costs.forEach(function (cost) {
+                    var name = cost.el.getAttribute('data-iww-biolab-currency');
+                    if (data.currencies.indexOf(name) >= 0 && !currencies[name]) {
+                        currencies[name] = { part: cost, label: textOf(one(cost, 'currency')), color: cost.el.style.color };
+                    }
+                });
+            });
+        });
+        data.currencies.forEach(function (name) { return currencies[name] || fail(); });
+        return {
+            el: part.el, data: data, slots: slots, currencies: currencies, stats: one(part, 'stats').el, total: one(part, 'total').el, back: one(part, 'back').el,
+            title: textOf(one(about, 'title')) || fail(),
+            description: textOf(all(about, 'description')[0], MAX.description),
+            flavor: textOf(all(about, 'flavor')[0], MAX.description),
+            picks: slots.map(function () { return -1; })
+        };
+    }
+
+    function readCard(part, weapons) {
+        var number = Number(part.el.getAttribute('data-iww-biolab-card'));
+        var name = textOf(one(part, 'card-name'));
+        var weapon = weapons[number - 1] || fail();
+        return {
+            el: part.el,
+            // A card must open the weapon that it shows
+            weapon: weapon.title === name ? weapon : fail(),
+            label: sentence([name].concat(all(part, 'cost').map(function (cost) {
+                return textOf(one(cost, 'amount')) + ' ' + textOf(one(cost, 'currency'));
+            })))
+        };
     }
 
     function startViewer(root) {
-        // Only parts of this viewer, not of one written inside it
-        function all(parent, name) {
-            return Array.prototype.filter.call(parent.querySelectorAll('.iww-biolab-' + name), function (el) {
-                return el.parentNode.closest('.iww-biolab') === root;
-            });
-        }
-
-        function one(parent, name) {
-            return all(parent, name)[0] || fail();
-        }
-
+        var viewer = readParts(root);
         var effects = readEffects(root.getAttribute('data-iww-biolab')) || fail();
-        var weapons = asList(all(root, 'weapon'), MAX.weapons, 1).map(function (el) {
-            var data = readWeapon(el.getAttribute('data-iww-biolab-weapon'), effects) || fail();
-            var slots = all(el, 'slot').map(function (slot, index) {
-                var upgrades = all(slot, 'upgrade');
-                if (!data.slots[index] || upgrades.length !== data.slots[index].length) {
-                    fail();
-                }
-                return {
-                    el: slot,
-                    button: one(slot, 'slot-button'),
-                    upgrades: upgrades.map(function (upgrade) {
-                        return { el: upgrade, icon: one(upgrade, 'icon'), details: one(upgrade, 'details'), name: textOf(one(upgrade, 'upgrade-name')) };
-                    })
-                };
-            });
-            if (slots.length !== data.slots.length) {
-                fail();
-            }
-            return {
-                el: el, data: data, slots: slots, about: one(el, 'about'), stats: one(el, 'stats'), total: one(el, 'total'),
-                chips: all(el, 'cost'), picks: slots.map(function () { return -1; })
-            };
+        var weapons = asList(all(viewer, 'weapon'), MAX.weapons, 1).map(function (part) { return readWeaponPart(part, effects); });
+        var stores = asList(all(viewer, 'store'), 1);
+        var store = stores.length ? stores[0].el : null;
+        var cards = store ? asList(all(stores[0], 'card'), weapons.length, weapons.length).map(function (part) { return readCard(part, weapons); }) : [];
+        weapons.forEach(function (weapon) {
+            // Every weapon needs a way to it: its own card, or it's the only one
+            asList(store ? cards.filter(function (card) { return card.weapon === weapon; }) : weapons, 1, 1);
         });
-        var store = all(root, 'store')[0];
-        var cards = store ? all(store, 'card') : [];
-        var cardWeapons = cards.map(function (card) {
-            return weapons[Number(card.getAttribute('data-iww-biolab-card')) - 1] || fail();
-        });
-        var backs = weapons.map(function (weapon) { return one(weapon.el, 'back'); });
         // Nothing on the page was changed so far, so broken data leaves the plain version as it was
 
         // -- Hover box --
@@ -333,7 +453,7 @@
 
         function showTip(anchor, content) {
             tip.textContent = '';
-            content.forEach(function (node) { tip.appendChild(node); });
+            tip.appendChild(content);
             tip.classList.add('is-shown');
             hideOpenTip = hideTip;
             var EDGE = 8;
@@ -389,18 +509,38 @@
             return list;
         }
 
-        function costNodes(weapon, cost) {
-            return cost.map(function (entry) {
-                // A copy of the amount that the page shows for one of the upgrades, with its currency's picture
-                var chip = weapon.chips.filter(function (el) { return el.getAttribute('data-iww-biolab-currency') === entry[0]; })[0];
-                var number = chip && chip.querySelector('.iww-biolab-amount');
-                if (!number) {
-                    return element('span', 'iww-biolab-cost', formatNumber(entry[1], 0));
+        function costNode(weapon, entry) {
+            var currency = weapon.currencies[entry[0]];
+            var chip = element('span', 'iww-biolab-cost');
+            chip.style.color = currency.color;
+            chip.appendChild(copyPicture(currency.part));
+            chip.appendChild(element('span', 'iww-biolab-amount', formatNumber(entry[1], 0)));
+            chip.appendChild(element('span', 'iww-biolab-currency', currency.label));
+            return chip;
+        }
+
+        function costText(weapon, entry) {
+            return formatNumber(entry[1], 0) + ' ' + weapon.currencies[entry[0]].label;
+        }
+
+        /** Texts for the hover box, each as [class, text]. */
+        function textNodes(texts) {
+            var box = element('div', 'iww-biolab-details');
+            texts.forEach(function (entry) {
+                if (entry[1]) {
+                    box.appendChild(element('div', 'iww-biolab-' + entry[0], entry[1]));
                 }
-                chip = chip.cloneNode(true);
-                chip.querySelector('.iww-biolab-amount').textContent = formatNumber(entry[1], 0);
-                return chip;
             });
+            return box;
+        }
+
+        function upgradeNodes(weapon, upgrade) {
+            var box = textNodes([['upgrade-name', upgrade.name], ['description', upgrade.description]]);
+            var costs = element('div', 'iww-biolab-costs');
+            upgrade.cost.forEach(function (entry) { costs.appendChild(costNode(weapon, entry)); });
+            box.appendChild(costs);
+            upgrade.effects.forEach(function (text) { box.appendChild(element('div', 'iww-biolab-effect', text)); });
+            return box;
         }
 
         /** Shows a weapon's stats, compared with the ones it would have with other picks. */
@@ -410,15 +550,38 @@
             weapon.stats.textContent = '';
             weapon.stats.appendChild(statRows(compare(now, next)));
             weapon.total.textContent = '';
-            costNodes(weapon, next.cost).forEach(function (node) { weapon.total.appendChild(node); });
+            next.cost.forEach(function (entry) { weapon.total.appendChild(costNode(weapon, entry)); });
+        }
+
+        /** Tells a screen reader what a pick changed. */
+        function announce(weapon, before) {
+            var now = calculate(weapon.data, effects, weapon.picks);
+            var rows = compare(before, now);
+            weapon.status.textContent = sentence([].concat(
+                rows.stats.filter(function (row) { return row.changed; }).map(function (row) { return row.label + ' ' + row.after; }),
+                rows.lines.filter(function (row) { return row.change === 'added'; }).map(function (row) { return row.text; }),
+                now.cost.map(function (entry) { return costText(weapon, entry); })
+            ));
         }
 
         // -- Slots --
+        /** Moves a slot's upgrades so that they don't stick out of the stage. */
+        function keepInside(weapon, slot) {
+            var box = slot.upgrades[0].el.parentNode;
+            box.style.marginLeft = '';
+            if (slot.el.classList.contains('is-open') && isShown(slot.button)) {
+                var at = box.getBoundingClientRect();
+                var stage = (weapon.el.querySelector('.iww-biolab-stage') || weapon.el).getBoundingClientRect();
+                box.style.marginLeft = Math.round(Math.max(stage.left - at.left, Math.min(0, stage.right - at.right))) + 'px';
+            }
+        }
+
         function openSlot(weapon, slot) {
             weapon.slots.forEach(function (other) {
                 var open = other === slot;
                 other.el.classList.toggle('is-open', open);
                 other.button.setAttribute('aria-expanded', String(open));
+                keepInside(weapon, other);
             });
             hideTip();
         }
@@ -427,7 +590,11 @@
             var slot = weapon.slots[index];
             var picked = slot.upgrades[weapon.picks[index]];
             slot.button.textContent = '';
-            slot.button.appendChild(picked ? picked.icon.cloneNode(true) : element('span', 'iww-biolab-plus', '+'));
+            var content = element('span', picked ? 'iww-biolab-icon' : 'iww-biolab-plus', picked ? '' : '+');
+            if (picked) {
+                content.appendChild(copyPicture(picked.icon));
+            }
+            slot.button.appendChild(content);
             slot.button.setAttribute('aria-label', picked ? picked.name : EMPTY_SLOT);
             slot.button.classList.toggle('is-filled', Boolean(picked));
             slot.upgrades.forEach(function (upgrade, number) {
@@ -446,16 +613,19 @@
                 openSlot(weapon, slot.el.classList.contains('is-open') ? null : slot);
             });
             slot.upgrades.forEach(function (upgrade, number) {
-                setButton(upgrade.el, textOf(upgrade.details), function () {
+                var costs = upgrade.cost.map(function (entry) { return costText(weapon, entry); });
+                setButton(upgrade.el, sentence([upgrade.name, upgrade.description].concat(costs, upgrade.effects)), function () {
+                    var before = calculate(weapon.data, effects, weapon.picks);
                     weapon.picks = changed(weapon, index, number);
                     showPick(weapon, index);
                     showStats(weapon);
+                    announce(weapon, before);
                 });
                 onPoint(upgrade.el, function () {
                     if (weapon.picks[index] !== number) {
                         showStats(weapon, changed(weapon, index, number));
                     }
-                    showTip(upgrade.el, [upgrade.details.cloneNode(true)]);
+                    showTip(upgrade.el, upgradeNodes(weapon, upgrade));
                 }, function () {
                     showStats(weapon);
                     hideTip();
@@ -464,7 +634,7 @@
             onPoint(slot.button, function () {
                 var picked = slot.upgrades[weapon.picks[index]];
                 if (!slot.el.classList.contains('is-open')) {
-                    showTip(slot.button, [picked ? picked.details.cloneNode(true) : element('div', '', EMPTY_SLOT)]);
+                    showTip(slot.button, picked ? upgradeNodes(weapon, picked) : element('div', '', EMPTY_SLOT));
                 }
             }, hideTip);
             showPick(weapon, index);
@@ -482,37 +652,56 @@
             hideTip();
         }
 
-        weapons.forEach(function (weapon, number) {
+        weapons.forEach(function (weapon) {
+            weapon.status = element('div', 'iww-biolab-status');
+            weapon.status.setAttribute('role', 'status');
+            weapon.el.appendChild(weapon.status);
+            weapon.el.setAttribute('tabindex', '-1');
             weapon.slots.forEach(function (slot, index) { startSlot(weapon, slot, index); });
             showStats(weapon);
             if (store) {
-                setButton(backs[number], '', function () {
+                setButton(weapon.back, '', function () {
                     showWeapon(null);
-                    var card = cards[cardWeapons.indexOf(weapon)];
-                    if (card) {
-                        card.focus({ preventScroll: true });
-                        hideTip();
-                    }
+                    cards.filter(function (card) { return card.weapon === weapon; })[0].el.focus();
+                    hideTip();
                 });
             } else {
-                backs[number].parentNode.removeChild(backs[number]);
+                weapon.back.parentNode.removeChild(weapon.back);
             }
         });
-        cards.forEach(function (card, number) {
-            var weapon = cardWeapons[number];
-            setButton(card, textOf(card), function () {
+        cards.forEach(function (card) {
+            var weapon = card.weapon;
+            setButton(card.el, card.label, function () {
                 showWeapon(weapon);
-                weapon.slots[0].button.focus({ preventScroll: true });
+                // Phones have no slot buttons
+                var button = weapon.slots[0].button;
+                (isShown(button) ? button : weapon.el).focus({ preventScroll: true });
                 hideTip();
+                if (root.getBoundingClientRect().top < 0) {
+                    root.scrollIntoView();
+                }
             });
-            onPoint(card, function () {
+            onPoint(card.el, function () {
                 var none = calculate(weapon.data, effects, []);
-                showTip(card, [weapon.about.cloneNode(true), statRows(compare(none, none))]);
+                var box = textNodes([['title', weapon.title], ['description', weapon.description], ['flavor', weapon.flavor]]);
+                box.appendChild(statRows(compare(none, none)));
+                showTip(card.el, box);
             }, hideTip);
         });
 
         function closeSlots() {
-            weapons.forEach(function (weapon) { openSlot(weapon, null); });
+            weapons.forEach(function (weapon) {
+                weapon.slots.forEach(function (slot) {
+                    if (slot.el.classList.contains('is-open')) {
+                        // The upgrades disappear, so the focus can't stay on them, and neither can the stats of the one tried out
+                        if (isShown(slot.button) && slot.el.contains(document.activeElement)) {
+                            slot.button.focus({ preventScroll: true });
+                        }
+                        openSlot(weapon, null);
+                        showStats(weapon);
+                    }
+                });
+            });
         }
 
         root.addEventListener('click', closeSlots);
@@ -527,20 +716,22 @@
     }
 
     function start(content) {
-        var scope = content && content[0] || document;
-        var viewers = Array.prototype.slice.call(scope.querySelectorAll('.iww-biolab'), 0, MAX.viewers);
-        if (scope.matches && scope.matches('.iww-biolab')) {
-            viewers.unshift(scope);
-        }
-        viewers.forEach(function (root) {
-            if (started.has(root)) {
+        var viewers = [];
+        Array.prototype.forEach.call(content && content.length ? content : [document], function (scope) {
+            viewers = viewers.concat(scope.matches && scope.matches('.iww-biolab') ? scope : [], Array.prototype.slice.call(scope.querySelectorAll('.iww-biolab'), 0, MAX.viewers));
+        });
+        viewers.slice(0, MAX.viewers).forEach(function (root) {
+            if (started.has(root) || root.parentNode && root.parentNode.closest && root.parentNode.closest('.iww-biolab')) {
                 return;
             }
-            started.add(root);
             try {
                 startViewer(root);
+                started.add(root);
+                root.classList.remove('is-plain');
             } catch (e) {
                 // Broken data: the page keeps the plain version, which shows everything
+                root.classList.add('is-plain');
+                mw.log.warn('Bio-Lab: ' + e.message);
             }
         });
     }
