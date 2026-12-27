@@ -14,7 +14,7 @@
     // Real data stays far below these (the store has 2,200 elements). Anything bigger is refused, so it can't freeze the page.
     var MAX = {
         json: 200000, text: 300, description: 1000, amount: 1e9, effects: 500, entries: 40, currencies: 10, slots: 12, upgrades: 12, weapons: 50,
-        viewers: 20, elements: 8000, allText: 200000
+        viewers: 20, found: 200, elements: 8000, allText: 200000
     };
     var NO_WORDING = 'This should not be a negative value.'; // the game's note where an effect has no negative wording
     var KINDS = ['number', 'per minute', 'seconds', 'weight'];
@@ -33,6 +33,11 @@
 
     function asText(value, allowEmpty, max) {
         return typeof value === 'string' && value.length <= (max || MAX.text) && (allowEmpty || value) ? value : fail();
+    }
+
+    /** An effect's wording. Each {0} becomes a number, so many of them would make a long text out of a short one. */
+    function asWording(value, allowEmpty) {
+        return asText(value, allowEmpty).split('{0}').length <= 4 ? value : fail();
     }
 
     function asNumber(value) {
@@ -63,8 +68,8 @@
             names.forEach(function (name) {
                 var row = asObject(source[name]);
                 effects[asText(name)] = {
-                    plus: asText(row.plus),
-                    minus: asText(row.minus, true),
+                    plus: asWording(row.plus),
+                    minus: asWording(row.minus, true),
                     factor: row.factor === undefined ? 1 : asNumber(row.factor)
                 };
             });
@@ -339,7 +344,10 @@
                     fail();
                 }
                 var part = { el: el, name: name, parts: Object.create(null) };
-                owner.parts[name] = (owner.parts[name] || []).concat(part);
+                if (!owner.parts[name]) {
+                    owner.parts[name] = [];
+                }
+                owner.parts[name].push(part);
                 owner = part;
             }
             owners.set(el, owner);
@@ -371,18 +379,21 @@
         return img;
     }
 
-    function readUpgrade(part, data, effects) {
+    /** budget.text: how many characters this viewer's upgrades may still have. */
+    function readUpgrade(part, data, effects, budget) {
         var details = one(part, 'details');
-        return {
+        var upgrade = {
             el: part.el, icon: one(part, 'icon'), cost: data.cost, costs: all(details, 'cost'),
             name: textOf(one(details, 'upgrade-name')) || fail(),
             description: textOf(all(details, 'description')[0], MAX.description),
             // Written from the data, so the box always shows what a pick does
             effects: data.effects.map(function (entry) { return effectText(effects[entry[0]], entry[1]); })
         };
+        budget.text -= sentence([upgrade.name, upgrade.description].concat(upgrade.effects)).length;
+        return budget.text >= 0 ? upgrade : fail();
     }
 
-    function readWeaponPart(part, effects) {
+    function readWeaponPart(part, effects, budget) {
         var data = readWeapon(part.el.getAttribute('data-iww-biolab-weapon'), effects) || fail();
         var about = one(part, 'about');
         var slots = asList(all(part, 'slot'), data.slots.length, data.slots.length).map(function (slot, index) {
@@ -390,7 +401,7 @@
             return {
                 el: slot.el, button: one(slot, 'slot-button').el,
                 upgrades: asList(all(slot, 'upgrade'), count, count).map(function (upgrade, number) {
-                    return readUpgrade(upgrade, data.slots[index][number], effects);
+                    return readUpgrade(upgrade, data.slots[index][number], effects, budget);
                 })
             };
         });
@@ -433,7 +444,8 @@
     function startViewer(root) {
         var viewer = readParts(root);
         var effects = readEffects(root.getAttribute('data-iww-biolab')) || fail();
-        var weapons = asList(all(viewer, 'weapon'), MAX.weapons, 1).map(function (part) { return readWeaponPart(part, effects); });
+        var budget = { text: MAX.allText };
+        var weapons = asList(all(viewer, 'weapon'), MAX.weapons, 1).map(function (part) { return readWeaponPart(part, effects, budget); });
         var stores = asList(all(viewer, 'store'), 1);
         var store = stores.length ? stores[0].el : null;
         var cards = store ? asList(all(stores[0], 'card'), weapons.length, weapons.length).map(function (part) { return readCard(part, weapons); }) : [];
@@ -565,14 +577,21 @@
         }
 
         // -- Slots --
-        /** Moves a slot's upgrades so that they don't stick out of the stage. */
+        /** Moves a slot's upgrades so that they don't stick out of the stage or cover the slot's button. */
         function keepInside(weapon, slot) {
             var box = slot.upgrades[0].el.parentNode;
-            box.style.marginLeft = '';
+            box.style.marginLeft = box.style.marginTop = '';
             if (slot.el.classList.contains('is-open') && isShown(slot.button)) {
                 var at = box.getBoundingClientRect();
                 var stage = (weapon.el.querySelector('.iww-biolab-stage') || weapon.el).getBoundingClientRect();
-                box.style.marginLeft = Math.round(Math.max(stage.left - at.left, Math.min(0, stage.right - at.right))) + 'px';
+                var shift = Math.round(Math.max(stage.left - at.left, Math.min(0, stage.right - at.right)));
+                var button = slot.button.getBoundingClientRect();
+                box.style.marginLeft = shift + 'px';
+                if (at.left + shift < button.right && at.right + shift > button.left) {
+                    // No room beside the button: above or below it, where the stage has more room
+                    var away = Math.round((button.height + at.height) / 2) + 6;
+                    box.style.marginTop = (button.top - stage.top > stage.bottom - button.bottom ? -away : away) + 'px';
+                }
             }
         }
 
@@ -718,12 +737,12 @@
     function start(content) {
         var viewers = [];
         Array.prototype.forEach.call(content && content.length ? content : [document], function (scope) {
-            viewers = viewers.concat(scope.matches && scope.matches('.iww-biolab') ? scope : [], Array.prototype.slice.call(scope.querySelectorAll('.iww-biolab'), 0, MAX.viewers));
+            viewers = viewers.concat(scope.matches && scope.matches('.iww-biolab') ? scope : [], Array.prototype.slice.call(scope.querySelectorAll('.iww-biolab'), 0, MAX.found));
         });
-        viewers.slice(0, MAX.viewers).forEach(function (root) {
-            if (started.has(root) || root.parentNode && root.parentNode.closest && root.parentNode.closest('.iww-biolab')) {
-                return;
-            }
+        viewers.filter(function (root, index) {
+            var nested = root.parentNode && root.parentNode.closest && root.parentNode.closest('.iww-biolab');
+            return !started.has(root) && !nested && viewers.indexOf(root) === index;
+        }).slice(0, MAX.viewers).forEach(function (root) {
             try {
                 startViewer(root);
                 started.add(root);

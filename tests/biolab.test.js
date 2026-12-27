@@ -153,7 +153,7 @@ test('refuses broken data without an error', () => {
     ];
     changes.forEach((change, i) => assert.equal(bad(change), null, 'change ' + i));
     for (const text of [null, '', '{', 'null', '[]', '5', '{"effects":[]}', '{"effects":{"a":5}}', '{"effects":{"a":{"plus":5}}}', '{"effects":{"a":{"plus":"","minus":""}}}',
-        '{"effects":{"a":{"plus":"x","minus":"","factor":"2"}}}', ' '.repeat(1e6)]) {
+        '{"effects":{"a":{"plus":"x","minus":"","factor":"2"}}}', '{"effects":{"a":{"plus":"{0}{0}{0}{0}","minus":""}}}', '{"effects":{"a":{"plus":"x","minus":"{0}{0}{0}{0}"}}}', ' '.repeat(1e6)]) {
         assert.equal(lab.readEffects(text), null, String(text).slice(0, 40));
     }
     assert.equal(lab.readWeapon('{', effects()), null);

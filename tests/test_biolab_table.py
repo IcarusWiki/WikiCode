@@ -136,6 +136,9 @@ def test_slot_positions_and_corrected_points(tmp_path, tables):
 def test_corrected_points_must_fit_the_slots(tmp_path, tables):
     with pytest.raises(ValueError, match="Club"):
         biolab.build(game(tmp_path, tables), {"Club": {"pins": [[0, 50], [1, 1]]}})
+    for point_ in (["left", 5], [5], [5, False]):
+        with pytest.raises(ValueError, match="Club"):
+            biolab.build(game(tmp_path, tables), {"Club": {"pins": [point_]}})
 
 
 def test_rows_put_dlc_weapons_first_and_split_by_expansion(tmp_path, tables):
@@ -166,6 +169,10 @@ def infinite_effect(t): t["Alterations/D_Alterations.json"][0]["Stats"]['(Value=
 def text_stat(t): t["Tools/D_ToolDamage.json"][0]["Melee_Damage"] = "130"
 def bad_color(t): t["Currency/D_MetaCurrency.json"][1]["Color"]["G"] = 1000
 def bad_position(t): t["Traits/D_LivingItem.json"][0]["UpgradeSlots"][0]["SlotPosition2D"]["X"] = "500"
+def zero_divisor(t): t["Stats/D_Stats.json"][2]["DisplayOperations"][0]["Value"] = 0
+def text_factor(t): t["Stats/D_Stats.json"][2]["DisplayOperations"][0]["Value"] = "2"
+def endless_factor(t): t["Stats/D_Stats.json"][2]["DisplayOperations"][0]["Value"] = float("inf")
+def huge_cost(t): t["LivingItems/D_LivingItemUpgrades.json"][0]["UpgradeCost"][0]["Amount"] = 1e9 + 1
 def bad_picture(t): t["Alterations/D_Alterations.json"][0]["Icon"] = "/Game/UI/A.A|link=evil]]"
 
 
@@ -173,7 +180,7 @@ def bad_picture(t): t["Alterations/D_Alterations.json"][0]["Icon"] = "/Game/UI/A
     (no_slots, "slots"), (no_upgrades, "upgrades"), (unknown_upgrade, "Plate"), (no_name, "name"), (no_cost, "cost"), (unknown_currency, "Gold"),
     (unknown_operation, "Modulo"), (unknown_effect, "BaseMeleeDamage_"), (diagonal, "Club"), (no_licence_price, "[Ll]icence"), (no_shop, "weapons"),
     (bad_picture, "picture"), (dangling_trait, "Renamed"), (text_amount, "Amount"), (infinite_effect, "BaseMeleeDamage_"), (text_stat, "Melee_Damage"),
-    (bad_color, "color"), (bad_position, "Club"),
+    (bad_color, "color"), (bad_position, "Club"), (zero_divisor, "Radius_"), (text_factor, "Radius_"), (endless_factor, "Radius_"), (huge_cost, "Amount"),
 ])
 def test_stops_on_data_it_does_not_understand(tmp_path, tables, change, message):
     change(tables)

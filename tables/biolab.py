@@ -50,7 +50,8 @@ def row_name(row: dict, name: str) -> str:
 
 def number(row: dict, name: str, owner: str) -> float:
     value = field(row, name)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    # biolab.js refuses bigger numbers
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or abs(value) > 1e9:
         raise ValueError(f"{owner} has no usable number in {name}: {value!r}")
     return value
 
@@ -118,7 +119,10 @@ class BioLab:
         for step in row.get("DisplayOperations", []):
             if step["Operation"] not in OPERATIONS:
                 raise ValueError(f"Effect {name} is shown with the unknown operation {step['Operation']}")
-            factor *= OPERATIONS[step["Operation"]](step["Value"])
+            value = number(step, "Value", f"Effect {name}")
+            if not value:
+                raise ValueError(f"Effect {name} is shown multiplied or divided by 0")
+            factor *= OPERATIONS[step["Operation"]](value)
         return {"plus": plus, "minus": minus, **({"factor": factor} if factor != 1 else {})}
 
     def read_effects(self, values: dict[str, float]) -> list[list]:
@@ -163,7 +167,10 @@ class BioLab:
                 sideways_first = True
             else:
                 raise ValueError(f"The connector of a slot of {weapon} isn't made of a horizontal and a vertical line")
-            pin = corrected or pin
+            if corrected is not None:
+                if len(corrected) != 2:
+                    raise ValueError(f"{PICTURES_FILE.name} has a point for {weapon} that isn't [x, y]")
+                pin = [number(dict(zip("XY", corrected)), axis, f"A point for {weapon}") for axis in "XY"]
             bend = [pin[0], at[1]] if sideways_first else [at[0], pin[1]]
             if not row.get("AvailableUpgrades"):
                 raise ValueError(f"A slot of {weapon} has no upgrades")
