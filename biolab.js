@@ -621,6 +621,7 @@
             slot.upgrades.forEach(function (upgrade, number) {
                 upgrade.el.setAttribute('aria-pressed', String(number === weapon.picks[index]));
             });
+            slot.empty.setAttribute('aria-pressed', String(!picked));
         }
 
         function changed(weapon, index, number) {
@@ -633,25 +634,37 @@
             setButton(slot.button, '', function () {
                 openSlot(weapon, slot.el.classList.contains('is-open') ? null : slot);
             });
-            slot.upgrades.forEach(function (upgrade, number) {
-                var costs = upgrade.cost.map(function (entry) { return costText(weapon, entry); });
-                setButton(upgrade.el, sentence([upgrade.name, upgrade.description].concat(costs, upgrade.effects)), function () {
+            /** Makes el pick an upgrade of the slot, or none with -1. */
+            function startChoice(el, label, number, tipContent) {
+                setButton(el, label, function () {
                     var before = calculate(weapon.data, effects, weapon.picks);
                     weapon.picks = changed(weapon, index, number);
                     showPick(weapon, index);
                     showStats(weapon);
                     announce(weapon, before);
                 });
-                onPoint(upgrade.el, function () {
+                onPoint(el, function () {
                     if (weapon.picks[index] !== number) {
                         showStats(weapon, changed(weapon, index, number));
                     }
-                    showTip(upgrade.el, upgradeNodes(weapon, upgrade));
+                    showTip(el, tipContent());
                 }, function () {
                     showStats(weapon);
                     hideTip();
                 });
+            }
+            slot.upgrades.forEach(function (upgrade, number) {
+                var costs = upgrade.cost.map(function (entry) { return costText(weapon, entry); });
+                startChoice(upgrade.el, sentence([upgrade.name, upgrade.description].concat(costs, upgrade.effects)), number, function () {
+                    return upgradeNodes(weapon, upgrade);
+                });
             });
+            // The first choice leaves the slot empty
+            slot.empty = element('div', 'iww-biolab-upgrade is-empty');
+            slot.empty.appendChild(element('div', 'iww-biolab-icon', '\u00d7'));
+            slot.empty.appendChild(textNodes([['upgrade-name', EMPTY_SLOT]]));
+            startChoice(slot.empty, EMPTY_SLOT, -1, function () { return element('div', '', EMPTY_SLOT); });
+            slot.upgrades[0].el.parentNode.insertBefore(slot.empty, slot.upgrades[0].el);
             onPoint(slot.button, function () {
                 var picked = slot.upgrades[weapon.picks[index]];
                 if (!slot.el.classList.contains('is-open')) {

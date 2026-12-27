@@ -344,6 +344,20 @@ html.client-js .iww-biolab:not(.is-ready):not(.is-plain) {
     object-fit: contain;
 }
 
+/* The choice that leaves a slot empty */
+.iww-biolab-upgrade.is-empty .iww-biolab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--iww-biolab-art-text);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.iww-biolab-upgrade.is-empty .iww-biolab-details {
+    align-self: center;
+}
+
 .iww-biolab-icon span {
     display: block;
     width: 100%;
@@ -489,6 +503,10 @@ html.client-js .iww-biolab:not(.is-ready):not(.is-plain) {
     }
 
     .iww-biolab-slot-button .iww-biolab-icon {
+        /* Outside the flow, so a tall picture doesn't stretch the button */
+        position: absolute;
+        top: 0;
+        left: 0;
         width: 100%;
         height: 100%;
         border: 0;
