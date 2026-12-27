@@ -69,7 +69,7 @@ def write_table(entry: dict, scripts: Path, game: GameFiles, out_dir: Path, acce
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate the Lua data of the tables in articles.")
     parser.add_argument("--in-dir", type=Path, required=True, help="The InGameFiles folder of IcarusWiki/Data")
-    parser.add_argument("--out-dir", type=Path, required=True, help="The TreeUI folder; the list's file names start there")
+    parser.add_argument("--out-dir", type=Path, required=True, help="This repo's folder; the list's file names start there")
     parser.add_argument("--tables", type=Path, default=TABLES_FILE, help="The list of tables. Their scripts are next to it")
     parser.add_argument("--only", metavar="TABLE", help="Generate only this table")
     parser.add_argument("--accept-smaller", metavar="TABLE", help="Accept that this table lost more than half its content")

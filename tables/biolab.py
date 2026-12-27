@@ -1,6 +1,6 @@
 """The legendary weapons of the Bio-Lab with their upgrades, for Module:BioLab.
 
-A weapon's stats name the effects that change them: flat is added, percent multiplies, divide shortens a time. biolab.js calculates them.
+A weapon's stats name the effects that change them: flat is added, percent multiplies, divide shortens a time. bioLab.js calculates them.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def row_name(row: dict, name: str) -> str:
 
 def number(row: dict, name: str, owner: str) -> float:
     value = field(row, name)
-    # biolab.js refuses bigger numbers
+    # bioLab.js refuses bigger numbers
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or abs(value) > 1e9:
         raise ValueError(f"{owner} has no usable number in {name}: {value!r}")
     return value

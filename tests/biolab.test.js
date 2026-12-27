@@ -2,7 +2,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const lab = require('../biolab.js');
+const lab = require('../gadgets/bioLab.js');
 
 const EFFECTS = {
     'Melee_+': { plus: '+{0} Melee Damage', minus: '-{0} Melee Damage' },

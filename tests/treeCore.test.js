@@ -1,8 +1,8 @@
-// Tests for the part of common.js that needs no browser. Run: node --test tests/common.test.js
+// Tests for the part of gadgets/treeCore.js that needs no browser. Run: node --test tests/treeCore.test.js
 
 const test = require('node:test');
 const assert = require('node:assert');
-const tree = require('../common.js');
+const tree = require('../gadgets/treeCore.js');
 
 test('a real list is kept as it is', () => {
     assert.deepStrictEqual(tree.tipList(['+5%', '+10%'], 50), ['+5%', '+10%']);

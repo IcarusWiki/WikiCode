@@ -4,7 +4,7 @@ Publish generated Lua modules to wiki module pages through the MediaWiki API.
 
 Usage:
     python scripts/publish_wiki_modules.py \
-        --summary "Automated update from https://github.com/IcarusWiki/TreeUI <sha>" \
+        --summary "Automated update from https://github.com/IcarusWiki/WikiCode <sha>" \
         --map "generated/TalentData.lua=Module:TalentTree/TalentData"
 
 Environment (the workflows fill these from the org bot secrets
@@ -30,7 +30,7 @@ from typing import NoReturn
 DEFAULT_API_URL = "https://icarus.wiki.gg/api.php"
 USERNAME_ENV = "WIKIGG_USERNAME"
 PASSWORD_ENV = "WIKIGG_APP_PASSWORD"
-USER_AGENT = "TreeUIWikiPublisher/1.0 (GitHub Actions; github.com/IcarusWiki/TreeUI)"
+USER_AGENT = "WikiCodePublisher/1.0 (GitHub Actions; github.com/IcarusWiki/WikiCode)"
 REQUEST_TIMEOUT_SECONDS = 30
 
 

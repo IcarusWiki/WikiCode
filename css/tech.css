@@ -207,7 +207,7 @@
         display: none !important;
     }
 
-    /* common.js makes the tiles 64px */
+    /* treeCore.js makes the tiles 64px */
     .iww-tree-tier-ui-wrapper.js-ready .iww-tree-name-plate {
         width: 100px;
         min-height: 24px;

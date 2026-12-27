@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Checkout TreeUI
+      - name: Checkout WikiCode
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -58,10 +58,10 @@ jobs:
         run: |
           python scripts/publish_wiki_modules.py \
             --api-url "$WIKI_API_URL" \
-            --summary "Manual update from https://github.com/IcarusWiki/TreeUI ${GITHUB_SHA}" \
+            --summary "Manual update from https://github.com/IcarusWiki/WikiCode ${GITHUB_SHA}" \
             --map "lua/TreeCore.lua=${TREE_CORE_LUA_PAGE}" \
             --map "css/shared.css=${TREE_CORE_CSS_PAGE}" \
-            --map "common.js=${TREE_CORE_JS_PAGE}" \
+            --map "gadgets/treeCore.js=${TREE_CORE_JS_PAGE}" \
             --map "lua/TalentTree.lua=${TALENT_LUA_PAGE}" \
             --map "css/talent.css=${TALENT_CSS_PAGE}" \
             --map "lua/AnimalTalentTree.lua=${ANIMAL_TALENT_LUA_PAGE}" \
@@ -75,7 +75,7 @@ jobs:
             --map "lua/GameTable.lua=${GAME_TABLE_LUA_PAGE}" \
             --map "lua/BioLab.lua=${BIOLAB_LUA_PAGE}" \
             --map "css/biolab.css=${BIOLAB_CSS_PAGE}" \
-            --map "biolab.js=${BIOLAB_JS_PAGE}" \
+            --map "gadgets/bioLab.js=${BIOLAB_JS_PAGE}" \
             --map "gadgets/bioLab.json=${BIOLAB_GADGET_PAGE}" \
             --map "gadgets/druidTabberSync.js=${TABBER_SYNC_JS_PAGE}" \
             --map "gadgets/uploadMultipleFiles.js=${UPLOAD_JS_PAGE}" \

@@ -158,7 +158,7 @@ local function make_mission_node(node_id, data)
     return node
 end
 
---- Zoom, search and Back. common.js makes them work and puts a text field in the search box.
+--- Zoom, search and Back. treeCore.js makes them work and puts a text field in the search box.
 local function add_toolbar(parent)
     local toolbar = parent:tag("div"):addClass("iww-mission-tree-toolbar")
 

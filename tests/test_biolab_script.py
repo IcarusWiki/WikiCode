@@ -1,4 +1,4 @@
-"""Run the tests of biolab.js. They need Node."""
+"""Run the tests of gadgets/bioLab.js. They need Node."""
 
 import shutil
 import subprocess

@@ -46,7 +46,7 @@ local STAT_FORMATS = {
 -- The game's note where an effect has no negative wording
 local NO_WORDING = "This should not be a negative value."
 
---- The game's wording for an effect. The same as effectText in biolab.js.
+--- The game's wording for an effect. The same as effectText in bioLab.js.
 local function effect_text(name, amount)
     local effect = data.effects[name]
     local value = amount * (effect.factor or 1)

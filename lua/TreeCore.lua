@@ -310,7 +310,7 @@ function core.add_connection_fallback(canvas, canvas_w, canvas_h, nodes, connect
     return true
 end
 
---- Add the search box. common.js puts the text field in it and hides it until then.
+--- Add the search box. treeCore.js puts the text field in it and hides it until then.
 function core.add_search(parent)
     local box = parent:tag("div"):addClass("iww-tree-search")
     box:tag("span"):addClass("iww-tree-search-field")
@@ -331,7 +331,7 @@ function core.add_symbol(node, class, symbol, size)
     end
 end
 
---- Give common.js the content of a node's hover box.
+--- Give treeCore.js the content of a node's hover box.
 -- @param info  { name, kind, desc, items, made_at, source, dlc, expansion, costs }
 function core.set_hover_info(node, info)
     node:attr("data-iww-tree-info", mw.text.jsonEncode(info))

@@ -1,6 +1,7 @@
 """Run with: python -m pytest tests"""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -117,3 +118,18 @@ def test_missing_table_file_does_not_stop_the_others(publish, tables, capsys):
         publish({"Module:New/Data": "old"}, *option)
     assert stopped.value.code == 1 and "Gone.lua" in capsys.readouterr().err
     assert [edit["title"] for edit in publish.edits] == ["Module:New/Data", "Module:T/B"]
+
+
+def test_guide_lists_every_published_page():
+    root = Path(__file__).resolve().parents[1]
+    guide = (root / "docs" / "publishing.md").read_text(encoding="utf-8")
+    pages = {}
+    for name in ("publish-lua-data.yml", "publish-lua-js-css.yml"):
+        workflow = (root / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        titles = dict(re.findall(r'^  (\w+): "(.+)"$', workflow, re.M))
+        pages.update({file: titles[variable] for file, variable in re.findall(r'--map "([^"=]+)=\$\{(\w+)\}"', workflow)})
+    assert "gadgets/treeCore.js" in pages
+
+    rows = [line for line in guide.splitlines() if line.startswith("| `")]
+    for file, page in pages.items():
+        assert any(f"`{file}`" in row and (f"[{page}]" in row or f"`{page}`" in row) for row in rows), f"{file} -> {page}"

@@ -1,5 +1,5 @@
 --- Tables and pictures from the game's data. Used through Template:Game table, which documents the parameters.
--- The data of each table is in Module:GameTable/<Name>, written by tables/*.py in IcarusWiki/TreeUI.
+-- The data of each table is in Module:GameTable/<Name>, written by tables/*.py in IcarusWiki/WikiCode.
 local p = {}
 
 local function trimmed(value)
