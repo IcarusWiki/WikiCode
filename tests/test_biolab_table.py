@@ -216,4 +216,5 @@ def test_real_game_files():
     assert [[data["weapons"][index - 1]["name"] for index in row] for row in data["store"]][0] == ["Anti-materiel Rifle", "Tactical Bow", "Mining Armature"]
     assert len(weapons) >= 9 and all(weapon["slots"] for weapon in weapons.values())
     assert weapons["Frontier Revolver"]["effects"] == [["WeaponDamage", 50], ["BaseCriticalDamage_+%", 25]]
+    assert data["effects"]["BaseHardenedPointPenetration_%"]["max"] == 100
     assert set(biolab.read_pictures()) <= {weapon["id"] for weapon in data["weapons"]}

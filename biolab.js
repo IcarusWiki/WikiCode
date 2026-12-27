@@ -70,7 +70,8 @@
                 effects[asText(name)] = {
                     plus: asWording(row.plus),
                     minus: asWording(row.minus, true),
-                    factor: row.factor === undefined ? 1 : asNumber(row.factor)
+                    factor: row.factor === undefined ? 1 : asNumber(row.factor),
+                    max: row.max === undefined ? MAX.amount : asNumber(row.max)
                 };
             });
             return effects;
@@ -183,6 +184,7 @@
         var totals = Object.create(null);
         addUp(totals, weapon.effects);
         chosen.forEach(function (upgrade) { addUp(totals, upgrade.effects); });
+        Object.keys(totals).forEach(function (name) { totals[name] = Math.min(totals[name], effects[name].max); });
 
         var used = Object.create(null);
         var stats = [];

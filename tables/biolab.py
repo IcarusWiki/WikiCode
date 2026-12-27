@@ -37,6 +37,8 @@ TRAIT_FILES = {
 }
 # A firearm's own damage bonus. The game shows it like an upgrade's, but doesn't add them up
 WEAPON_DAMAGE = "WeaponDamage"
+# The game shows no more than this: a Javelin Launcher (50%) with Piercing Attachment (100%) has 100% (seen on 2026-12-27). Not in its files
+MAXIMA = {"BaseHardenedPointPenetration_%": 100}
 OPERATIONS = {"Division": lambda value: 1 / value, "Multiply": lambda value: value}
 
 
@@ -123,7 +125,7 @@ class BioLab:
             if not value:
                 raise ValueError(f"Effect {name} is shown multiplied or divided by 0")
             factor *= OPERATIONS[step["Operation"]](value)
-        return {"plus": plus, "minus": minus, **({"factor": factor} if factor != 1 else {})}
+        return {"plus": plus, "minus": minus, **({"factor": factor} if factor != 1 else {}), **({"max": MAXIMA[name]} if name in MAXIMA else {})}
 
     def read_effects(self, values: dict[str, float]) -> list[list]:
         effects = []

@@ -21,7 +21,7 @@ return {
         ["BaseAttacksCauseImmobilise_%"] = { ["plus"] = "{0}% chance to Immobilize on Hit with Attacks", ["minus"] = "" },
         ["BaseMovementSpeed_+%"] = { ["plus"] = "+{0}% Movement Speed", ["minus"] = "-{0}% Movement Speed" },
         ["BaseAimingMovementSpeed_+%"] = { ["plus"] = "+{0}% Movement Speed while Aiming Down Sights", ["minus"] = "-{0}% Movement Speed while Aiming Down Sights" },
-        ["BaseHardenedPointPenetration_%"] = { ["plus"] = "{0}% Hardened Point Penetration", ["minus"] = "-{0}% Hardened Point Penetration" },
+        ["BaseHardenedPointPenetration_%"] = { ["plus"] = "{0}% Hardened Point Penetration", ["minus"] = "-{0}% Hardened Point Penetration", ["max"] = 100 },
         ["BaseHardenedPointDamage_+%"] = { ["plus"] = "+{0}% Over Penetration Damage", ["minus"] = "-{0}% Over Penetration Damage" },
         ["BaseElementalDamage_+%"] = { ["plus"] = "+{0}% Elemental Damage (Fire, Frost, Electric, Poison)", ["minus"] = "-{0}% Elemental Damage (Fire, Frost, Electric, Poison)" },
         ["BaseAmmoCapacity_+"] = { ["plus"] = "+{0} Ammo Capacity", ["minus"] = "-{0} Ammo Capacity" },

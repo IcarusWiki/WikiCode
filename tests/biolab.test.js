@@ -92,6 +92,13 @@ test('writes a negative effect without a number, or without a sign of its own', 
     assert.equal(lab.effectText({ plus: '{0}% Screenshake', minus: '{0}% Screenshake', factor: 1 }, -75), '-75% Screenshake');
 });
 
+test('an effect with a limit stops there, as penetration does in the game', () => {
+    const e = lab.readEffects(JSON.stringify({ effects: { Pierce: { plus: '{0}% Penetration', minus: '', max: 100 } } }));
+    const w = lab.readWeapon(JSON.stringify({ stats: [], effects: [['Pierce', 50]], slots: [[up([['Pierce', 100]])]] }), e);
+    assert.deepStrictEqual([-1, 0].map((pick) => lab.calculate(w, e, [pick]).lines[0].text), ['50% Penetration', '100% Penetration']);
+    assert.equal(lab.readEffects('{"effects":{"a":{"plus":"x","minus":"","max":"5"}}}'), null);
+});
+
 test('two negative parts never make a positive stat', () => {
     const w = lab.readWeapon(JSON.stringify({ ...WEAPON, effects: [['Melee_+', -200], ['Melee_+%', -150]] }), effects());
     assert.equal(lab.calculate(w, effects(), NONE).stats.find((s) => s.label === 'Melee Damage').text, '0');

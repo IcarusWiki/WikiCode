@@ -166,7 +166,7 @@ local function effects_json(weapons)
     local function add(entries)
         for _, entry in ipairs(entries) do
             local effect = data.effects[entry[1]]
-            effects[entry[1]] = { plus = effect.plus, minus = effect.minus, factor = effect.factor }
+            effects[entry[1]] = { plus = effect.plus, minus = effect.minus, factor = effect.factor, max = effect.max }
         end
     end
     for _, weapon in ipairs(weapons) do
