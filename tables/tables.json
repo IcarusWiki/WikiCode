@@ -18,5 +18,10 @@
         "script": "ores",
         "file": "generated/OreDistributionData.lua",
         "page": "Module:OreDistribution/Data"
+    },
+    "BioLab": {
+        "script": "biolab",
+        "file": "generated/BioLabData.lua",
+        "page": "Module:BioLab/Data"
     }
 }
