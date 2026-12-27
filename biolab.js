@@ -260,9 +260,49 @@
         };
     }
 
+    // -- Placing a slot's upgrades ----------------------------------------
+    function overlap(a, b) {
+        var width = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left);
+        var height = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
+        return width > 0 && height > 0 ? width * height : 0;
+    }
+
+    /**
+     * Where a menu goes, as { left, top }: beside its button if that is free, else the nearest place inside the stage that covers no other slot.
+     * All boxes have left, top, width and height. toLeft: the menu belongs on the left side.
+     */
+    function placeMenu(menu, button, others, stage, toLeft) {
+        var GAP = 10;
+        var right = button.left + button.width + GAP;
+        var left = button.left - GAP - menu.width;
+        var middle = button.top + (button.height - menu.height) / 2;
+        var above = button.top - GAP - menu.height;
+        var below = button.top + button.height + GAP;
+        var center = button.left + (button.width - menu.width) / 2;
+        var sides = toLeft ? [left, right] : [right, left];
+        var places = [[sides[0], middle], [sides[1], middle]];
+        [below, above].forEach(function (top) {
+            [center, button.left, button.left + button.width - menu.width].concat(sides).forEach(function (x) { places.push([x, top]); });
+        });
+        var best = null;
+        places.forEach(function (place) {
+            var box = {
+                left: Math.max(stage.left, Math.min(place[0], stage.left + stage.width - menu.width)),
+                top: Math.max(stage.top, Math.min(place[1], stage.top + stage.height - menu.height)),
+                width: menu.width, height: menu.height
+            };
+            // Its own button must stay free, so that it can close the menu
+            var covered = others.reduce(function (sum, other) { return sum + overlap(box, other); }, overlap(box, button) * 1000);
+            if (!best || covered < best.covered) {
+                best = { left: box.left, top: box.top, covered: covered };
+            }
+        });
+        return { left: best.left, top: best.top };
+    }
+
     // For the tests, which run without a page
     if (typeof module === 'object' && module) {
-        module.exports = { readEffects: readEffects, readWeapon: readWeapon, calculate: calculate, compare: compare, effectText: effectText };
+        module.exports = { readEffects: readEffects, readWeapon: readWeapon, calculate: calculate, compare: compare, effectText: effectText, placeMenu: placeMenu };
     }
     if (typeof document === 'undefined' || typeof mw === 'undefined') {
         return;
@@ -579,21 +619,17 @@
         }
 
         // -- Slots --
-        /** Moves a slot's upgrades so that they don't stick out of the stage or cover the slot's button. */
+        /** Moves a slot's upgrades so that they don't stick out of the stage or cover a slot's button. */
         function keepInside(weapon, slot) {
             var box = slot.upgrades[0].el.parentNode;
             box.style.marginLeft = box.style.marginTop = '';
             if (slot.el.classList.contains('is-open') && isShown(slot.button)) {
                 var at = box.getBoundingClientRect();
                 var stage = (weapon.el.querySelector('.iww-biolab-stage') || weapon.el).getBoundingClientRect();
-                var shift = Math.round(Math.max(stage.left - at.left, Math.min(0, stage.right - at.right)));
-                var button = slot.button.getBoundingClientRect();
-                box.style.marginLeft = shift + 'px';
-                if (at.left + shift < button.right && at.right + shift > button.left) {
-                    // No room beside the button: above or below it, where the stage has more room
-                    var away = Math.round((button.height + at.height) / 2) + 6;
-                    box.style.marginTop = (button.top - stage.top > stage.bottom - button.bottom ? -away : away) + 'px';
-                }
+                var others = weapon.slots.filter(function (other) { return other !== slot; }).map(function (other) { return other.button.getBoundingClientRect(); });
+                var place = placeMenu(at, slot.button.getBoundingClientRect(), others, stage, box.classList.contains('is-left'));
+                box.style.marginLeft = Math.round(place.left - at.left) + 'px';
+                box.style.marginTop = Math.round(place.top - at.top) + 'px';
             }
         }
 

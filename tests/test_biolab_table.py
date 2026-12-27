@@ -122,8 +122,8 @@ def test_effects_have_the_games_wording_and_leave_out_internal_ones(tmp_path, ta
     assert data["effects"]["Radius_+"] == {"plus": "{0}m Radius", "minus": "", "factor": 0.01}
     assert "Hidden_?" not in data["effects"]
     # The weapon's own damage bonus comes from another field and must not be added to those of the upgrades
-    assert club["effects"] == [["WeaponDamage", 50], ["Slam_?", 1]]
-    assert data["effects"]["WeaponDamage"] == data["effects"].get("BaseProjectileDamage_+%", {"plus": "+{0}% Projectile Damage", "minus": "-{0}% Projectile Damage"})
+    assert club["effects"] == [["BaseProjectileDamage_+%", 50], ["Slam_?", 1]]
+    assert data["effects"]["BaseProjectileDamage_+%"] == {"plus": "+{0}% Projectile Damage", "minus": "-{0}% Projectile Damage"}
 
 
 def test_slot_positions_and_corrected_points(tmp_path, tables):
@@ -215,6 +215,6 @@ def test_real_game_files():
     weapons = {weapon["name"]: weapon for weapon in data["weapons"]}
     assert [[data["weapons"][index - 1]["name"] for index in row] for row in data["store"]][0] == ["Anti-materiel Rifle", "Tactical Bow", "Mining Armature"]
     assert len(weapons) >= 9 and all(weapon["slots"] for weapon in weapons.values())
-    assert weapons["Frontier Revolver"]["effects"] == [["WeaponDamage", 50], ["BaseCriticalDamage_+%", 25]]
+    assert weapons["Frontier Revolver"]["effects"] == [["BaseProjectileDamage_+%", 50], ["BaseCriticalDamage_+%", 25]]
     assert data["effects"]["BaseHardenedPointPenetration_%"]["max"] == 100
     assert set(biolab.read_pictures()) <= {weapon["id"] for weapon in data["weapons"]}

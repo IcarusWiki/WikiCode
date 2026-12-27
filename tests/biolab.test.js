@@ -99,6 +99,30 @@ test('an effect with a limit stops there, as penetration does in the game', () =
     assert.equal(lab.readEffects('{"effects":{"a":{"plus":"x","minus":"","max":"5"}}}'), null);
 });
 
+const box = (left, top, width, height) => ({ left, top, width, height });
+const STAGE = box(0, 0, 480, 320), MENU = { width: 214, height: 58 };
+const place = (button, others, left) => lab.placeMenu(MENU, button, others, STAGE, left);
+const covers = (at, other) => at.left < other.left + other.width && at.left + MENU.width > other.left && at.top < other.top + other.height && at.top + MENU.height > other.top;
+
+test('a menu opens beside its button, on the side it belongs to', () => {
+    assert.deepStrictEqual(place(box(100, 140, 40, 40), []), { left: 150, top: 131 });
+    assert.deepStrictEqual(place(box(400, 140, 40, 40), [], true), { left: 176, top: 131 });
+});
+
+test('a menu goes elsewhere when another slot is in the way', () => {
+    // The Frontier Revolver next to the ads: cylinder and barrel
+    const button = box(183, 45, 40, 40), barrel = box(320, 50, 40, 40);
+    const at = place(button, [barrel]);
+    assert.ok(!covers(at, barrel) && !covers(at, button), JSON.stringify(at));
+    assert.ok(at.left >= 0 && at.top >= 0 && at.left + MENU.width <= 480 && at.top + MENU.height <= 320, JSON.stringify(at));
+});
+
+test('a menu without any free place stays inside and off its own button', () => {
+    const button = box(220, 140, 40, 40);
+    const at = place(button, [box(0, 0, 480, 130), box(0, 190, 480, 130)]);
+    assert.ok(!covers(at, button) && at.left >= 0 && at.left + MENU.width <= 480, JSON.stringify(at));
+});
+
 test('two negative parts never make a positive stat', () => {
     const w = lab.readWeapon(JSON.stringify({ ...WEAPON, effects: [['Melee_+', -200], ['Melee_+%', -150]] }), effects());
     assert.equal(lab.calculate(w, effects(), NONE).stats.find((s) => s.label === 'Melee Damage').text, '0');

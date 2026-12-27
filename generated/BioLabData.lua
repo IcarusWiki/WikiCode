@@ -26,7 +26,6 @@ return {
         ["BaseElementalDamage_+%"] = { ["plus"] = "+{0}% Elemental Damage (Fire, Frost, Electric, Poison)", ["minus"] = "-{0}% Elemental Damage (Fire, Frost, Electric, Poison)" },
         ["BaseAmmoCapacity_+"] = { ["plus"] = "+{0} Ammo Capacity", ["minus"] = "-{0} Ammo Capacity" },
         ["BaseReloadSpeed_+%"] = { ["plus"] = "+{0}% Reload Speed", ["minus"] = "-{0}% Reload Speed" },
-        ["WeaponDamage"] = { ["plus"] = "+{0}% Projectile Damage", ["minus"] = "-{0}% Projectile Damage" },
         ["BaseBowItemWear_+%"] = { ["plus"] = "+{0}% Wear Rate of Bows/Crossbows", ["minus"] = "-{0}% Wear Rate of Bows/Crossbows" },
         ["BaseBowProjectileAccuracy_+%"] = { ["plus"] = "+{0}% Accuracy with Bows/Crossbows", ["minus"] = "-{0}% Accuracy with Bows/Crossbows" },
         ["IceSledgeHammerBlock_?"] = { ["plus"] = "Alternate Fire Blocks Attacks", ["minus"] = "" },
@@ -353,7 +352,7 @@ return {
                 { ["label"] = "Launch Force", ["kind"] = "number", ["base"] = 700 },
             },
             ["effects"] = {
-                { "WeaponDamage", 100 },
+                { "BaseProjectileDamage_+%", 100 },
             },
             ["slots"] = {
                 {
@@ -743,7 +742,7 @@ return {
                 { ["label"] = "Launch Force", ["kind"] = "number", ["base"] = 600 },
             },
             ["effects"] = {
-                { "WeaponDamage", 50 },
+                { "BaseProjectileDamage_+%", 50 },
                 { "BaseCriticalDamage_+%", 25 },
             },
             ["slots"] = {
@@ -1139,7 +1138,7 @@ return {
                 { ["label"] = "Launch Force", ["kind"] = "number", ["base"] = 5000 },
             },
             ["effects"] = {
-                { "WeaponDamage", 25 },
+                { "BaseProjectileDamage_+%", 25 },
                 { "BaseHardenedPointPenetration_%", 50 },
                 { "BaseMovementSpeedWhileReloading_+%", -50 },
                 { "BaseMovementSpeed_+%", -10 },

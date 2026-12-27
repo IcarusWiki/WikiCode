@@ -35,8 +35,9 @@ TRAIT_FILES = {
     "ToolDamage": "Tools/D_ToolDamage.json",
     "FirearmData": "Tools/D_FirearmData.json",
 }
-# A firearm's own damage bonus. The game shows it like an upgrade's, but doesn't add them up
-WEAPON_DAMAGE = "WeaponDamage"
+# A firearm's own damage bonus comes from another field, but is shown as this effect, so the planner adds an upgrade's to it.
+# The game's panel shows neither, so nobody has seen yet whether the game adds or multiplies them
+WEAPON_DAMAGE = "BaseProjectileDamage_+%"
 # The game shows no more than this: a Javelin Launcher (50%) with Piercing Attachment (100%) has 100% (seen on 2026-12-27). Not in its files
 MAXIMA = {"BaseHardenedPointPenetration_%": 100}
 OPERATIONS = {"Division": lambda value: 1 / value, "Multiply": lambda value: value}
@@ -197,8 +198,9 @@ class BioLab:
         effects = self.read_effects(static.get("AdditionalStats", {}))
         bonus = round((number({"DamageMultiplier": 1, **firearm}, "DamageMultiplier", name) - 1) * 100)
         if bonus:
-            self.effects[WEAPON_DAMAGE] = self.effect_text("BaseProjectileDamage_+%")
-            effects.insert(0, [WEAPON_DAMAGE, bonus])
+            self.effects[WEAPON_DAMAGE] = self.effect_text(WEAPON_DAMAGE)
+            bonus += sum(amount for effect, amount in effects if effect == WEAPON_DAMAGE)
+            effects = [[WEAPON_DAMAGE, bonus]] + [entry for entry in effects if entry[0] != WEAPON_DAMAGE]
         return {
             "id": name,
             "name": label(itemable, name),
