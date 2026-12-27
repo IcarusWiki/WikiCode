@@ -26,9 +26,6 @@ env:
   BIOLAB_CSS_PAGE: "Module:BioLab/styles.css"
   BIOLAB_JS_PAGE: "MediaWiki:Gadgets/bioLab/main.js"
   BIOLAB_GADGET_PAGE: "MediaWiki:Gadgets/bioLab"
-  TABBER_SYNC_JS_PAGE: "MediaWiki:Gadgets/druidTabberSync/druidTabberSync.js"
-  UPLOAD_JS_PAGE: "MediaWiki:Gadgets/uploadMultipleFiles/main.js"
-  SITE_JS_PAGE: "MediaWiki:Common.js"
 
 concurrency:
   group: publish-lua-js-css
@@ -77,9 +74,6 @@ jobs:
             --map "css/biolab.css=${BIOLAB_CSS_PAGE}" \
             --map "gadgets/bioLab.js=${BIOLAB_JS_PAGE}" \
             --map "gadgets/bioLab.json=${BIOLAB_GADGET_PAGE}" \
-            --map "gadgets/druidTabberSync.js=${TABBER_SYNC_JS_PAGE}" \
-            --map "gadgets/uploadMultipleFiles.js=${UPLOAD_JS_PAGE}" \
-            --map "site/Common.js=${SITE_JS_PAGE}" \
             --allow-create "${GAME_TABLE_LUA_PAGE}" \
             --allow-create "${BIOLAB_LUA_PAGE}" \
             --allow-create "${BIOLAB_CSS_PAGE}" \

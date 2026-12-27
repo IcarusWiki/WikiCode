@@ -38,9 +38,8 @@ So a change to `generated/` on `main` is live within minutes. Browsers can keep 
 | `lua/BioLab.lua`, `css/biolab.css` | `Module:BioLab`, `Module:BioLab/styles.css` |
 | `generated/BioLabData.lua` | `Module:BioLab/Data`, as listed in `tables/tables.json` |
 | `gadgets/bioLab.js`, `gadgets/bioLab.json` | `MediaWiki:Gadgets/bioLab/main.js`, `MediaWiki:Gadgets/bioLab` |
-| `gadgets/druidTabberSync.js` | `MediaWiki:Gadgets/druidTabberSync/druidTabberSync.js` |
-| `gadgets/uploadMultipleFiles.js` | `MediaWiki:Gadgets/uploadMultipleFiles/main.js` |
-| `site/Common.js` | `MediaWiki:Common.js` |
+
+`MediaWiki:Common.js` and the wiki's other gadgets are edited on the wiki, not here.
 
 ## Adding a page
 

@@ -1,15 +1,6 @@
-# Other wiki scripts
+# Rules for gadget scripts
 
-Three scripts that belong to no other part are kept here too, so that changes are tested and tracked. The scripts of the [trees](trees.md) and the [Bio-Lab](bio-lab.md) have their own guides.
-
-- `gadgets/druidTabberSync.js` keeps the tabs of an article in step with those of its infobox. It clicks tabs by itself, so it must ignore tabs inside links to
-  other addresses: an editor could otherwise send every reader to another site. Its tests need Node: `node --test tests/tabber_sync.test.js` (`pytest` runs them too).
-- `gadgets/uploadMultipleFiles.js` adds the upload of several files to `Special:Upload`. File names are untrusted and must never be inserted as HTML.
-- `site/Common.js` runs on every page for everyone. Put new code in a gadget that loads only where it's needed instead.
-
-Their gadget definitions and styles are still edited on the wiki.
-
-## Rules for all scripts
+The scripts of the [trees](trees.md) and the [Bio-Lab](bio-lab.md) are published from here. The wiki's other gadgets are edited on the wiki.
 
 These scripts run with the login of whoever opens the page, and any editor can write the HTML they read.
 
