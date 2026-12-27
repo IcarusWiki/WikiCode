@@ -1,5 +1,14 @@
 /* JavaScript for Tree UI - Tab Switching + Tooltips */
-mw.loader.using(['jquery'], function () {
+
+// Anyone can write the data of a hover box in a page: use only real lists, up to a limit
+function tipList(value, limit) {
+    return Array.isArray(value) ? value.slice(0, limit) : [];
+}
+
+// For the tests, which run without a browser
+if (typeof document === 'undefined') {
+    module.exports = { tipList: tipList };
+} else mw.loader.using(['jquery'], function () {
     $(function() {
         var MOBILE_BP = 768;  // Must match CSS @media breakpoint
         // Not Special:Redirect/file: the wiki sometimes answers it with 403
@@ -737,17 +746,18 @@ mw.loader.using(['jquery'], function () {
             }
 
             // Levels section (accent text separated by horizontal lines)
-            if (info.levels && info.levels.length > 0) {
+            var levels = tipList(info.levels, 50);
+            if (levels.length > 0) {
                 var hr1 = document.createElement('hr');
                 hr1.className = 'iww-talent-tree-tip-hr';
                 frag.appendChild(hr1);
 
                 var levelsEl = document.createElement('div');
                 levelsEl.className = 'iww-talent-tree-tip-levels';
-                for (var i = 0; i < info.levels.length; i++) {
+                for (var i = 0; i < levels.length; i++) {
                     var levelEl = document.createElement('div');
                     levelEl.className = 'iww-talent-tree-tip-level';
-                    levelEl.textContent = String(info.levels[i] || '');
+                    levelEl.textContent = String(levels[i] || '');
                     levelsEl.appendChild(levelEl);
                 }
                 frag.appendChild(levelsEl);
@@ -797,20 +807,21 @@ mw.loader.using(['jquery'], function () {
             if (info.desc) {
                 add(text, 'iww-tree-tip-desc', info.desc);
             }
-            if (info.items && info.items.length) {
+            var items = tipList(info.items, 200);
+            if (items.length) {
                 var group = add(text, 'iww-tree-tip-group');
                 add(group, 'iww-tree-tip-label', 'Unlocks blueprints');
-                var size = info.items.length > 16 ? ' is-large' : (info.items.length > 6 ? ' is-medium' : '');
+                var size = items.length > 16 ? ' is-large' : (items.length > 6 ? ' is-medium' : '');
                 var list = add(group, 'iww-tree-tip-list' + size, '', 'ul');
-                info.items.forEach(function(item) {
+                items.forEach(function(item) {
                     add(list, '', item, 'li');
                 });
             }
-            (info.costs || []).forEach(function(cost) {
+            tipList(info.costs, 20).forEach(function(cost) {
                 var row = add(text, 'iww-tree-tip-group');
                 add(row, 'iww-tree-tip-label', cost.label);
                 var amounts = add(row, 'iww-tree-tip-costs');
-                cost.entries.forEach(function(entry) {
+                tipList(cost.entries, 20).forEach(function(entry) {
                     var chip = add(amounts, 'iww-tree-tip-cost');
                     chip.style.color = entry.color || '';
                     if (entry.icon) {
@@ -823,7 +834,7 @@ mw.loader.using(['jquery'], function () {
                 });
             });
             [
-                ['Crafted at', (info.made_at || []).join(', ')],
+                ['Crafted at', tipList(info.made_at, 100).join(', ')],
                 ['Unlocked by', info.source],
                 ['DLC', info.dlc],
                 ['Expansion', info.expansion]
