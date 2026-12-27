@@ -30,6 +30,9 @@ Interactive tree viewers for [icarus.wiki.gg](https://icarus.wiki.gg) showing th
 | `lua/BioLab.lua`, `css/biolab.css` | `Module:BioLab`, `Module:BioLab/styles.css` |
 | `generated/BioLabData.lua` | `Module:BioLab/Data`, as listed in `tables/tables.json` |
 | `biolab.js`, `gadgets/bioLab.json` | `MediaWiki:Gadgets/bioLab/main.js`, `MediaWiki:Gadgets/bioLab` |
+| `gadgets/druidTabberSync.js` | `MediaWiki:Gadgets/druidTabberSync/druidTabberSync.js` |
+| `gadgets/uploadMultipleFiles.js` | `MediaWiki:Gadgets/uploadMultipleFiles/main.js` |
+| `site/Common.js` | `MediaWiki:Common.js` |
 
 The shared CSS and JS are loaded as a MediaWiki gadget (`treeCore`) on all pages. Tree-specific CSS is loaded with TemplateStyles only when the corresponding Lua module is invoked.
 
@@ -45,6 +48,17 @@ a new weapon works without an entry.
 The planner is a gadget of its own, loaded on pages in `Category:Pages using Bio-Lab`, which the module adds. It shares no code with `common.js`.
 Editors can write the HTML it reads, so it treats page data as untrusted. Keep the rules at the top of `biolab.js`.
 Its tests need Node: `node --test tests/biolab.test.js` (`pytest` runs them too).
+
+## Other Wiki Scripts
+
+Three scripts that have nothing to do with the trees are kept here too, so that changes are tested and tracked:
+
+- `gadgets/druidTabberSync.js` keeps the tabs of an article in step with those of its infobox. It clicks tabs by itself, so it must ignore tabs inside links to
+  other addresses: an editor could otherwise send every reader to another site. Its tests need Node: `node --test tests/tabber_sync.test.js` (`pytest` runs them too).
+- `gadgets/uploadMultipleFiles.js` adds the upload of several files to `Special:Upload`. File names are untrusted and must never be inserted as HTML.
+- `site/Common.js` runs on every page for everyone. Put new code in a gadget that loads only where it's needed instead.
+
+Their gadget definitions and styles are still edited on the wiki.
 
 ## Tables in Articles
 
