@@ -1,4 +1,3 @@
-/* Published from https://github.com/IcarusWiki/WikiCode. Do not edit manually. */
 /* Modified version of https://dev.fandom.com/wiki/UploadMultipleFiles
  * from https://terraria.wiki.gg/wiki/MediaWiki:Gadget-uploadMultipleFiles.js */
 mw.loader.using(["site", "mediawiki.util"]).then(function() {

@@ -1,4 +1,3 @@
-/* Published from https://github.com/IcarusWiki/WikiCode. Do not edit manually. */
 /**
  * Synchronize DRUID Infobox tabs with all matching <tabber> tabs on the same page.
  * Tabbers are automatically synced when they follow a DRUID infobox that has the
