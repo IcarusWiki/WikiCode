@@ -26,6 +26,8 @@ env:
   BIOLAB_CSS_PAGE: "Module:BioLab/styles.css"
   BIOLAB_JS_PAGE: "MediaWiki:Gadgets/bioLab/main.js"
   BIOLAB_GADGET_PAGE: "MediaWiki:Gadgets/bioLab"
+  CREATURE_SOUND_LUA_PAGE: "Module:CreatureSound"
+  CREATURE_SOUND_CSS_PAGE: "Module:CreatureSound/styles.css"
 
 concurrency:
   group: publish-lua-js-css
@@ -74,8 +76,12 @@ jobs:
             --map "css/biolab.css=${BIOLAB_CSS_PAGE}" \
             --map "gadgets/bioLab.js=${BIOLAB_JS_PAGE}" \
             --map "gadgets/bioLab.json=${BIOLAB_GADGET_PAGE}" \
+            --map "lua/CreatureSound.lua=${CREATURE_SOUND_LUA_PAGE}" \
+            --map "css/creature-sound.css=${CREATURE_SOUND_CSS_PAGE}" \
             --allow-create "${GAME_TABLE_LUA_PAGE}" \
             --allow-create "${BIOLAB_LUA_PAGE}" \
             --allow-create "${BIOLAB_CSS_PAGE}" \
             --allow-create "${BIOLAB_JS_PAGE}" \
-            --allow-create "${BIOLAB_GADGET_PAGE}"
+            --allow-create "${BIOLAB_GADGET_PAGE}" \
+            --allow-create "${CREATURE_SOUND_LUA_PAGE}" \
+            --allow-create "${CREATURE_SOUND_CSS_PAGE}"

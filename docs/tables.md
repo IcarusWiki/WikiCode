@@ -35,7 +35,7 @@ for a first column that stays visible) and `align` (such as `center`).
 ## Tables with their own layout
 
 A table that needs a layout of its own can have `lua(game)` instead, which returns the whole Lua file, and its own display module.
-The ore tables (`tables/ores.py`, `Module:OreDistribution`, shown with `{{Ore Distribution}}`) do that, and so does the [Bio-Lab](bio-lab.md).
+The ore tables (`tables/ores.py`, `Module:OreDistribution`, shown with `{{Ore Distribution}}`) do that, and so do the [Bio-Lab](bio-lab.md) and the [creature sounds](creature-sounds.md).
 `tables/ores.py` takes the ore lists from `World/D_VoxelDistributionRegion.json`, but only those of maps that the wiki has (`LIST_PREFIXES`), and stops if an ore has no item name.
 `generated/OreDistributionData.lua` holds these `lists` with the weight of each ore, and `lua/OreDistribution.lua` displays them.
 

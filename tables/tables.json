@@ -23,5 +23,10 @@
         "script": "biolab",
         "file": "generated/BioLabData.lua",
         "page": "Module:BioLab/Data"
+    },
+    "CreatureSounds": {
+        "script": "creature_sounds",
+        "file": "generated/CreatureSoundData.lua",
+        "page": "Module:CreatureSound/Data"
     }
 }

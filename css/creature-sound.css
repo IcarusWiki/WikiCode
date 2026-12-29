@@ -1,0 +1,59 @@
+/* === CREATURE SOUND - the button in the corner of an infobox picture === */
+/* Colors follow the wiki theme. */
+
+.druid-main-image,
+.druid-main-images-file {
+    position: relative;
+}
+
+/* An <infobox> can't hold anything inside its picture, so a row without height follows the picture. */
+.portable-infobox .pi-item[data-source='creature_sound'] {
+    position: relative;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+}
+
+.portable-infobox .pi-item[data-source='creature_sound'] .pi-data-value {
+    padding: 0;
+}
+
+.iww-creature-sound a.ext-audiobutton {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--wiki-content-border-color, currentColor);
+    border-radius: 50%;
+    background-color: var(--wiki-content-background-color, #222);
+    color: var(--wiki-content-text-color, #fff);
+    font-size: 0; /* hides the emoji inside the button until the page's scripts have run */
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.iww-creature-sound a.ext-audiobutton:hover {
+    color: var(--wiki-accent-color, #fff);
+}
+
+.iww-creature-sound a.ext-audiobutton[data-state='play']:before,
+.iww-creature-sound a.ext-audiobutton[data-state='pause']:before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    clip-path: polygon(0% 35%, 20% 35%, 45% 12%, 45% 88%, 20% 65%, 0% 65%, 0% 35%, 55% 34%, 65% 50%, 55% 66%, 62% 72%, 76% 50%, 62% 28%, 55% 34%, 0% 35%, 72% 16%, 88% 50%, 72% 84%, 80% 90%, 100% 50%, 80% 10%, 72% 16%, 0% 35%);
+}
+
+.iww-creature-sound a.ext-audiobutton[data-state='pause']:before {
+    clip-path: polygon(15% 10%, 40% 10%, 40% 90%, 15% 90%, 15% 10%, 60% 10%, 85% 10%, 85% 90%, 60% 90%, 60% 10%, 15% 10%);
+}

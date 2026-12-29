@@ -38,6 +38,8 @@ So a change to `generated/` on `main` is live within minutes. Browsers can keep 
 | `lua/BioLab.lua`, `css/biolab.css` | `Module:BioLab`, `Module:BioLab/styles.css` |
 | `generated/BioLabData.lua` | `Module:BioLab/Data`, as listed in `tables/tables.json` |
 | `gadgets/bioLab.js`, `gadgets/bioLab.json` | `MediaWiki:Gadgets/bioLab/main.js`, `MediaWiki:Gadgets/bioLab` |
+| `lua/CreatureSound.lua`, `css/creature-sound.css` | `Module:CreatureSound`, `Module:CreatureSound/styles.css` |
+| `generated/CreatureSoundData.lua` | `Module:CreatureSound/Data`, as listed in `tables/tables.json` |
 
 `MediaWiki:Common.js` and the wiki's other gadgets are edited on the wiki, not here.
 

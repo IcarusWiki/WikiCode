@@ -12,6 +12,7 @@ This repository was called TreeUI until December 2026.
 | Trees | Viewers for talents, creature talents, blueprints, the workshop and missions | [docs/trees.md](docs/trees.md) |
 | Tables | Tables of game data in articles: weather, food, phenotypes, ores | [docs/tables.md](docs/tables.md) |
 | Bio-Lab | The Bio-Lab's store and a build planner for its legendary weapons | [docs/bio-lab.md](docs/bio-lab.md) |
+| Creature sounds | The button in creature infoboxes that plays the bestiary sound | [docs/creature-sounds.md](docs/creature-sounds.md) |
 
 ## How changes reach the wiki
 
