@@ -16,3 +16,10 @@ It shows nothing if the title isn't in the list or the file isn't on the wiki. W
 
 If a new creature has no button, compare the title of its article with the name in `generated/CreatureSoundData.lua`.
 Where the wiki uses another name than the bestiary, add it to `ARTICLES` in `tables/creature_sounds.py`.
+
+## Order and limits
+
+- `Module:CreatureSound`, its `/Data` and its `/styles.css` must exist before a template calls the module. Otherwise every page with that template shows a script error.
+- Browsers that can't play OGG files show no button.
+- The button comes from the wiki's AudioButton extension. It can't be reached with the keyboard, and the module can't change that.
+- A caption in `Lifeform` (`caption1`) would be partly covered by the button. No creature article had one in December 2026.

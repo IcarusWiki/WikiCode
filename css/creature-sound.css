@@ -57,3 +57,14 @@
 .iww-creature-sound a.ext-audiobutton[data-state='pause']:before {
     clip-path: polygon(15% 10%, 40% 10%, 40% 90%, 15% 90%, 15% 10%, 60% 10%, 85% 10%, 85% 90%, 60% 90%, 60% 10%, 15% 10%);
 }
+
+/* The browser can't play the file. The button would only open it. */
+.iww-creature-sound a.ext-audiobutton[data-state='error'] {
+    display: none;
+}
+
+@media print {
+    .iww-creature-sound {
+        display: none;
+    }
+}

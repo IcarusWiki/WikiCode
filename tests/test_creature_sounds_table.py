@@ -65,6 +65,13 @@ def test_no_sounds_at_all_is_an_error(tmp_path):
         build(tmp_path, ("Fox", None))
 
 
+def test_files_are_named_after_the_sound_event_as_assetsync_does():
+    bestiary = json.loads((GAME_FILES / "Bestiary" / "D_BestiaryData.json").read_text(encoding="utf-8-sig"))["Rows"]
+    events = {row["CreatureSound"].rsplit("/", 1)[1].split(".")[0] for row in bestiary if row.get("CreatureSound", "None") != "None"}
+    files = set(creature_sounds.build(GameFiles(GAME_FILES)).values())
+    assert files and files <= {f"{event}.ogg" for event in events}
+
+
 def test_real_game_files():
     sounds = creature_sounds.build(GameFiles(GAME_FILES))
     assert sounds["Wolf"] == "UI_BESTIARY_CRE_WOLF.ogg" and len(sounds) > 90
