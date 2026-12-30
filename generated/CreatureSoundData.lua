@@ -42,7 +42,7 @@ return {
     ["Giant Scorpion"] = "UI_BESTIARY_CRE_SCORPION_BOSS.ogg",
     ["Glaci"] = "UI_BESTIARY_CRE_SLUG.ogg",
     ["Gribbler"] = "UI_BESTIARY_CRE_MONKEY.ogg",
-    ["Hammerhead"] = "UI_BESTIARY_CRE_HAMMERHEAD_SLUG.ogg",
+    ["Hammerhead Slug"] = "UI_BESTIARY_CRE_HAMMERHEAD_SLUG.ogg",
     ["Hopper"] = "UI_BESTIARY_CRE_HOPPING_CRE.ogg",
     ["Horse"] = "UI_BESTIARY_CRE_ZEBRA.ogg",
     ["Hyena"] = "UI_BESTIARY_CRE_HYENA.ogg",

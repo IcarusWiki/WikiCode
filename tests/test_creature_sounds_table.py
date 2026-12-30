@@ -39,7 +39,8 @@ def test_creature_without_a_sound_and_unreleased_ones_are_left_out(tmp_path):
 
 
 def test_articles_with_another_name_than_in_the_bestiary(tmp_path):
-    assert list(build(tmp_path, ("Mammoth", "S_M"), ("Lava Broodlings", "S_L"))) == ["Lava Broodling", "Woolly Mammoth"]
+    creatures = ("Mammoth", "S_M"), ("Lava Broodlings", "S_L"), ("Hammerhead", "S_H")
+    assert list(build(tmp_path, *creatures)) == ["Hammerhead Slug", "Lava Broodling", "Woolly Mammoth"]
 
 
 def test_two_sounds_for_one_article_are_an_error(tmp_path):
@@ -65,7 +66,8 @@ def test_no_sounds_at_all_is_an_error(tmp_path):
         build(tmp_path, ("Fox", None))
 
 
-def test_files_are_named_after_the_sound_event_as_assetsync_does():
+def test_files_are_named_after_the_sound_event():
+    # AssetSync must use the same names. It is another repo, so this test can't notice a change there.
     bestiary = json.loads((GAME_FILES / "Bestiary" / "D_BestiaryData.json").read_text(encoding="utf-8-sig"))["Rows"]
     events = {row["CreatureSound"].rsplit("/", 1)[1].split(".")[0] for row in bestiary if row.get("CreatureSound", "None") != "None"}
     files = set(creature_sounds.build(GameFiles(GAME_FILES)).values())
@@ -78,3 +80,15 @@ def test_real_game_files():
     lua = creature_sounds.lua(GameFiles(GAME_FILES))
     assert '    ["Wolf"] = "UI_BESTIARY_CRE_WOLF.ogg",\n' in lua
     assert len(re.findall(r'^    \["', lua, re.M)) == len(sounds)
+
+
+def hidden(css):
+    """The selectors of the rules that only hide something."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return {" ".join(selector.split()) for selector in re.findall(r"([^{}]+)\{\s*display:\s*none;?\s*\}", css)}
+
+
+def test_button_is_hidden_when_it_cannot_play_and_in_print():
+    screen, printed = (ROOT / "css" / "creature-sound.css").read_text(encoding="utf-8").split("@media print {")
+    assert ".iww-creature-sound a.ext-audiobutton[data-state='error']" in hidden(screen)
+    assert ".iww-creature-sound" in hidden(printed)

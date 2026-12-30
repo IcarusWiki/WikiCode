@@ -10,6 +10,7 @@ from generate_tree_data import lua_string
 
 # Articles whose title differs from the name in the game's bestiary.
 ARTICLES = {
+    "Hammerhead": "Hammerhead Slug",
     "Lava Broodlings": "Lava Broodling",
     "Mammoth": "Woolly Mammoth",
 }
